@@ -12,6 +12,7 @@
   --green-dark: #243e2e;
   --lime: #deebba;
   --line: #dfe4d9;
+  --line-strong: #a9b89a;
   --pale: #edf1e6;
 
   --mono: var(--font-mono), "DM Mono", ui-monospace, monospace;
@@ -20,6 +21,9 @@
 
   --t-body: 1.0625rem;
   --t-min: 0.8125rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 *,
@@ -827,12 +831,13 @@ h2 em {
   line-height: 1.5;
 }
 
-/* Hero art: the board, a real screenshot in a browser frame, two floating
-   cards, and a serif annotation. */
+/* Hero art: the board behind the money-in-motion journey. The art area
+   sizes to the journey content now that the journey is in-flow, not an
+   absolutely positioned screenshot. */
 .hero-art {
   position: relative;
   width: 100%;
-  height: 475px;
+  height: auto;
   isolation: isolate;
 }
 
@@ -888,227 +893,298 @@ h2 em {
   vertical-align: 1px;
 }
 
-.browser-window {
-  position: absolute;
+
+/* ---------- Hero journey: money in motion ---------- */
+
+/*
+ * A Lighnib payment travelling and settling into a receipt, simulated on
+ * test sats. The panel sits on the existing art board. The receipt is the
+ * end state and stays on screen; the coin travels once per send, using
+ * WAAPI in the component, so this file carries only the static styles
+ * and the stamp transition. Transform and opacity only, never layout.
+ */
+.journey {
+  position: relative;
   z-index: 2;
-  top: 85px;
-  left: 1px;
-  width: calc(100% - 25px);
-  background: #fff;
-  border: 1px solid #d7ded2;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow:
-    0 17px 36px -18px rgba(43, 68, 35, 0.33),
-    0 4px 8px rgba(43, 68, 35, 0.04);
-  transform: rotate(-3deg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 58px 26px 18px;
 }
 
-.browser-chrome {
-  height: 32px;
+.journey-wallet {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 12px;
-  border-bottom: 1px solid #edf0e8;
-  background: #fafbf8;
+  gap: 11px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+  box-shadow: 0 9px 25px -12px rgba(44, 71, 33, 0.25);
 }
 
-.window-dots {
-  display: flex;
-  gap: 4px;
-}
-
-.window-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #d1d8ca;
-}
-
-.window-dots i:first-child {
-  background: #ddc4b6;
-}
-
-.window-dots i:nth-child(2) {
-  background: #e2d7ac;
-}
-
-.browser-address {
-  width: 53%;
-  margin: auto;
-  padding: 3px 0;
-  border: 1px solid #e7ebe1;
-  border-radius: 3px;
-  color: #66735a;
-  background: #f4f6f0;
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 13px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.browser-chrome > .icon {
-  width: 12px;
-  height: 12px;
-  color: #8a947f;
-}
-
-.browser-shot {
-  display: block;
-  width: 100%;
-  height: 239px;
-  object-fit: cover;
-  object-position: top center;
-  background: #eef1e8;
-}
-
-.deploy-card {
-  position: absolute;
-  z-index: 5;
-  right: -13px;
-  bottom: 116px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 181px;
-  padding: 13px 12px;
-  border: 1px solid #e0e6d8;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 9px 25px -10px rgba(44, 71, 33, 0.23);
-  transform: rotate(3deg);
-  animation: gentle-float 5s ease-in-out infinite;
-}
-
-.deploy-check {
+.journey-wallet-icon {
   display: grid;
   place-items: center;
-  width: 29px;
-  height: 29px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #eef5e5;
-  color: #648c45;
+  background: var(--lime);
+  color: var(--green);
 }
 
-.deploy-check .icon {
-  width: 15px;
-  height: 15px;
-  stroke-width: 2;
+.journey-wallet-icon .icon {
+  width: 16px;
+  height: 16px;
 }
 
-.deploy-card strong {
+.journey-wallet strong {
   display: block;
-  font-size: 13px;
+  font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.3;
 }
 
-.deploy-card small {
+.journey-wallet span {
   display: block;
-  margin-top: 4px;
-  color: #6e7862;
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.4;
 }
 
-.code-card {
-  position: absolute;
-  z-index: 4;
-  left: 25px;
-  bottom: 2px;
-  width: 278px;
-  padding: 13px 17px 15px;
-  border: 1px solid #385b40;
-  border-radius: 9px;
-  background: #293f30;
-  color: #dae5d3;
-  box-shadow: 0 16px 27px -15px rgba(29, 55, 31, 0.35);
-  transform: rotate(2deg);
+.journey-rail {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 6px 8px 0;
 }
 
-.code-header {
+.journey-track {
+  position: absolute;
+  top: 22px;
+  left: 12%;
+  right: 12%;
+  border-top: 2px dashed var(--line-strong);
+}
+
+.journey-coin {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 14px;
+  background: var(--green);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 12px;
+  transform: translateY(-50%);
+  box-shadow: 0 6px 14px -4px rgba(29, 55, 31, 0.45);
+}
+
+.journey-station {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.journey-station-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--muted);
+  transition:
+    background 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+
+.journey-station-mark .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.journey-station.is-done .journey-station-mark {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--green);
+}
+
+.journey-receipt {
+  align-self: flex-end;
+  width: min(300px, 100%);
+  padding: 14px 16px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+  box-shadow: 0 9px 25px -12px rgba(44, 71, 33, 0.25);
+}
+
+.journey-receipt-head {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 11px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid #3d5142;
-  color: #b0c1a5;
-  font-family: var(--mono);
-  font-size: 13px;
+  gap: 8px;
 }
 
-.code-header > i {
-  width: 6px;
-  height: 6px;
+.journey-receipt-check {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #a0b974;
-  flex-shrink: 0;
+  background: var(--lime);
+  color: var(--green);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
 }
 
-.code-card pre {
-  margin: 0;
-  font-family: var(--mono);
+.journey-receipt-check .icon {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2;
+}
+
+.journey-receipt.is-pending .journey-receipt-check {
+  opacity: 0.35;
+  transform: scale(0.9);
+}
+
+.journey-receipt-head strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.journey-receipt-amount {
+  margin-top: 8px;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.journey-receipt-amount span {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.journey-receipt-status {
+  margin-top: 4px;
+  color: var(--green);
   font-size: 13px;
-  line-height: 1.8;
-  overflow-x: auto;
+  line-height: 1.5;
 }
 
-.code-line-num {
-  display: inline-block;
-  width: 20px;
-  color: #96ab94;
-  user-select: none;
+.journey-receipt-fine {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.code-purple {
-  color: #d3bade;
+.journey-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
-.code-yellow {
-  color: #e2d6a3;
+.journey-amounts {
+  display: flex;
+  gap: 8px;
 }
 
-.code-green {
-  color: #c2d99f;
+.journey-chip {
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition:
+    background 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
 }
 
-.art-note {
-  position: absolute;
-  z-index: 2;
-  bottom: 21px;
-  right: 11px;
-  width: 142px;
-  color: #5c7151;
-  font-family: var(--serif);
-  font-size: 21px;
-  font-style: italic;
-  line-height: 1.12;
-  text-align: center;
-  transform: rotate(-7deg);
+.journey-chip[aria-pressed="true"] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--green-dark);
+  font-weight: 500;
 }
 
-.note-arrow {
-  position: absolute;
-  top: -34px;
-  left: 33px;
-  width: 58px;
-  height: 31px;
-  fill: none;
-  stroke: #8a9e76;
-  stroke-width: 1.2;
+.journey-chip:disabled,
+.journey-send:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
-@keyframes gentle-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(3deg);
+.journey-send {
+  min-height: 40px;
+  padding: 8px 18px;
+  white-space: nowrap;
+}
+
+.journey-honesty {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.journey-drawbound {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.journey-drawbound a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-coin {
+    display: none;
   }
-  50% {
-    transform: translateY(-5px) rotate(3deg);
+}
+
+@media (max-width: 480px) {
+  .journey {
+    padding: 54px 16px 16px;
+  }
+  .journey-station {
+    font-size: 12px;
   }
 }
 
@@ -3079,29 +3155,8 @@ h2 em {
     font-size: 3.875rem;
     letter-spacing: -3px;
   }
-  .hero-art {
-    height: 450px;
-  }
-  .browser-window {
-    width: calc(100% - 5px);
-  }
   .art-label {
     left: 39px;
-  }
-  .deploy-card {
-    right: -4px;
-    width: 165px;
-    bottom: 99px;
-    padding: 11px;
-  }
-  .code-card {
-    width: 248px;
-    left: 3px;
-  }
-  .art-note {
-    right: 3px;
-    width: 111px;
-    font-size: 18px;
   }
   .toolkit-label {
     font-size: 13px;
@@ -3167,16 +3222,6 @@ h2 em {
 @media (max-width: 900px) and (min-width: 781px) {
   .hero h1 {
     font-size: 3.375rem;
-  }
-  .hero-art {
-    height: 430px;
-  }
-  .code-card {
-    width: 229px;
-  }
-  .art-note {
-    width: 98px;
-    font-size: 16px;
   }
   .toolkit {
     gap: 16px;
@@ -3319,23 +3364,6 @@ h2 em {
     width: 100%;
     max-width: 515px;
     height: 460px;
-  }
-  .browser-window {
-    top: 82px;
-    width: calc(100% - 20px);
-  }
-  .deploy-card {
-    right: -3px;
-    bottom: 103px;
-    width: 182px;
-  }
-  .code-card {
-    left: 23px;
-    width: 278px;
-  }
-  .art-note {
-    width: 143px;
-    right: 8px;
   }
   /*
    * Phone: the strip becomes a grid so the label sits above a centred row of
@@ -3574,9 +3602,6 @@ h2 em {
   .hero-stats dd {
     grid-row: span 2;
   }
-  .hero-art {
-    height: 390px;
-  }
   .art-board {
     inset: 0 0 16px 6px;
     border-radius: 13px;
@@ -3585,46 +3610,6 @@ h2 em {
     top: 25px;
     left: 22px;
     letter-spacing: 0.7px;
-  }
-  .browser-window {
-    top: 70px;
-    left: 1px;
-    width: calc(100% - 5px);
-  }
-  .browser-chrome {
-    height: 28px;
-  }
-  .browser-shot {
-    height: 214px;
-  }
-  .code-card {
-    width: 228px;
-    left: 0;
-    bottom: 0;
-    padding: 11px 13px 12px;
-  }
-  .deploy-card {
-    width: 151px;
-    right: -4px;
-    bottom: 100px;
-    padding: 10px 9px;
-    gap: 7px;
-  }
-  .deploy-check {
-    width: 25px;
-    height: 25px;
-  }
-  .art-note {
-    right: 0;
-    bottom: 24px;
-    width: 98px;
-    font-size: 16px;
-  }
-  .note-arrow {
-    left: 23px;
-    top: -27px;
-    width: 41px;
-    height: 25px;
   }
   .toolkit {
     gap: 22px 18px;
@@ -3842,13 +3827,6 @@ h2 em {
     padding-left: 10px;
     padding-right: 10px;
     gap: 7px;
-  }
-  .code-card {
-    width: 213px;
-  }
-  .art-note {
-    width: 74px;
-    font-size: 14px;
   }
 }
 
