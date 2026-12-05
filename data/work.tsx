@@ -589,7 +589,7 @@ export const LAB: LabItem[] = [
     name: "Cynex",
     year: "2026",
     tagline:
-      "A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
+      "Joint build with Jayaang (Johnson). I owned Lane B, he owned Lane A. A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
     stack: ["Rust", "NEAR", "TypeScript", "Intel TDX", "VRF"],
     note: "NEAR testnet · Lane B",
     live: "https://cynex-nine.vercel.app",
@@ -601,7 +601,7 @@ export const LAB: LabItem[] = [
     name: "NutCheck",
     year: "2026",
     tagline:
-      "The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label. 293 tests pass, and a real residue collision it catches is filed as cashu.me issue 629.",
+      "Joint build with Johnson (Jayaang). The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label. 293 tests pass, and a real residue collision it catches is filed as cashu.me issue 629.",
     stack: ["TypeScript", "Cashu", "Node"],
     note: "Nut November 2026 · submitted, winners pending",
     live: "https://nutcheck.vercel.app",
