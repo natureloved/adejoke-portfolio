@@ -426,7 +426,7 @@ export const FLAGSHIPS: Flagship[] = [
     name: "Verdict",
     year: "2026",
     role: "Smart contract & full-stack engineer",
-    context: "Tari November Build Contest. Track B, with Johnson on Track A. Submitted 30 Nov 2026.",
+    context: "Joint build with Jayaang (Johnson). I owned Track B, he owned Track A. Tari November Build Contest, submitted 30 Nov 2026.",
     headline: "Three bonded strangers rule. The loser pays.",
     problem: (
       <>
