@@ -154,7 +154,7 @@ components/
   Toolkit.tsx            The tool strip
   Work.tsx               Seven flagship case studies, filters, case-study dialog
   Capabilities.tsx       Dark services panel plus the four process steps
-  Lab.tsx                Filterable grid of 11 further builds
+  Lab.tsx                Tiered lab: 3 featured cards with proof chips, 8 more as a filterable compact list
   Story.tsx              Background, workspace illustration, signature
   FAQ.tsx                Eight working-together questions plus the glossary
   Contact.tsx            Lime panel, copy-email, dialog form, toast

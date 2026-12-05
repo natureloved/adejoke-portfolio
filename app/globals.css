@@ -1501,6 +1501,222 @@ h2 em {
   color: #fff;
 }
 
+/* ---------- Lab, tiered ---------- */
+
+/*
+ * Sliding pill for the lab filter, from Lucian #039. The pill glides to
+ * the active button; until the first measurement lands the container has
+ * no has-pill class and the active button keeps its white background, so
+ * the control is never left without a visible active state.
+ */
+.filters {
+  position: relative;
+}
+
+.filter-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  border-radius: 4px;
+  /*
+   * Lime, not the black pill of Lucian #039: the active label stays ink
+   * on lime, which keeps AA contrast against the filter's own pale
+   * background. A dark pill with white text fails the contrast audit
+   * because the button itself is transparent, so the checker reads the
+   * pale container behind the white text, not the pill behind it.
+   */
+  background: var(--lime);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1),
+    width 0.5s cubic-bezier(0.34, 1.45, 0.64, 1),
+    opacity 0.2s;
+  z-index: 0;
+}
+
+.filters.has-pill .filter-pill {
+  opacity: 1;
+}
+
+.filters.has-pill .filter-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  box-shadow: none;
+}
+
+.filters.has-pill .filter-btn.is-active {
+  color: var(--ink);
+  background: transparent;
+}
+
+.filters.has-pill .filter-btn.is-active .filter-count {
+  color: var(--green);
+}
+
+/*
+ * Featured lab cards. Larger than the old grid cards: a hairline border
+ * and white surface set them apart from the page, the same border and
+ * radius the flagship media frames already use.
+ */
+.lab-featured-grid {
+  margin-bottom: 48px;
+}
+
+.lab-featured {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.lab-featured .project-status {
+  top: 24px;
+  right: 24px;
+}
+
+.lab-featured .project-title {
+  font-size: 1.4375rem;
+  letter-spacing: -0.8px;
+}
+
+.lab-featured .project-action {
+  min-height: 40px;
+}
+
+.lab-proof-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.lab-proof,
+.lab-joint {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lab-proof {
+  background: var(--pale);
+  color: var(--green);
+}
+
+.lab-joint {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/*
+ * Compact list. Rows, not cards: a hairline above the first row and below
+ * each one, name and one line on the left, status and links on the right.
+ */
+.lab-subhead {
+  margin: 0 0 4px;
+  font-size: 1.4375rem;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+}
+
+.lab-list {
+  border-top: 1px solid var(--line);
+}
+
+.lab-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  animation: appear 0.3s ease-out;
+}
+
+.lab-row-main {
+  min-width: 0;
+}
+
+.lab-row-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.lab-row-line {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.lab-row-tags {
+  margin-top: 10px;
+}
+
+.lab-row-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.lab-row-status {
+  color: #5f6b55;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+.lab-row .project-actions {
+  margin-top: 0;
+}
+
+.lab-row .project-action {
+  min-height: 40px;
+}
+
+.lab-empty {
+  padding: 24px 0;
+  color: var(--muted);
+}
+
+.lab-empty-reset {
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .lab-row {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-row-side {
+    align-items: flex-start;
+  }
+
+  .lab-row-side .project-actions {
+    width: 100%;
+  }
+
+  .lab-row .project-action {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 .work-bottom {
   display: flex;
   align-items: center;

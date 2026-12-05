@@ -55,7 +55,9 @@ test.describe("lab builds", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const cards = page.locator("#lab .project-card");
+    // The lab is tiered: 3 featured cards and 8 compact list rows, all
+    // carrying the lab-entry class. The repo rule applies to both tiers.
+    const cards = page.locator("#lab .lab-entry");
     const count = await cards.count();
     expect(count).toBeGreaterThanOrEqual(7);
 
@@ -66,7 +68,8 @@ test.describe("lab builds", () => {
     // test fail on purpose, so it is named and excluded.
     for (let i = 0; i < count; i++) {
       const card = cards.nth(i);
-      const name = (await card.locator(".project-title").textContent())?.trim() ?? "";
+      const name =
+        (await card.locator(".project-title, .lab-row-title").first().textContent())?.trim() ?? "";
       const hrefs = await card.locator("a[href]").evaluateAll((els) =>
         els.map((e) => (e as HTMLAnchorElement).href),
       );
@@ -107,24 +110,24 @@ test.describe("lab builds", () => {
     // this asserts. The hero's "open-source projects" stat is one lower: 17,
     // because ELARSAGE's repository is private and carries no public link.
     const flagships = await page.locator("[data-case-opener]").count();
-    const labCards = await page.locator("#lab .project-card").count();
-    expect(flagships + labCards).toBe(18);
+    const labEntries = await page.locator("#lab .lab-entry").count();
+    expect(flagships + labEntries).toBe(18);
 
-    // The lab cards carry their links on the card itself. The flagships carry
+    // The lab entries carry their links on the entry itself. The flagships carry
     // theirs inside the case-study dialog, so the repo count is the lab
     // total minus ELARSAGE (private repo, deliberately unlinked), plus one per
     // flagship opened.
-    const labRepos = await page.locator("#lab .project-card a[href*='github.com']").count();
-    expect(labRepos).toBe(labCards - 1);
+    const labRepos = await page.locator("#lab .lab-entry a[href*='github.com']").count();
+    expect(labRepos).toBe(labEntries - 1);
 
     // Every lab entry has a primary action pointing at something a visitor can
     // open. For most that is the live demo; SatsLoom has no deployment so its
     // repository takes the slot, and ELARSAGE's repository is private so its
     // live deployment does.
     const labPrimary = await page
-      .locator("#lab .project-card a.project-action-primary[href^='http']")
+      .locator("#lab .lab-entry a.project-action-primary[href^='http']")
       .count();
-    expect(labPrimary).toBe(labCards);
+    expect(labPrimary).toBe(labEntries);
   });
 
   test("every flagship's dialog links to a live site and a repository", async ({ page }) => {
@@ -349,12 +352,16 @@ test.describe("lab cards link to their live demos", () => {
     // from this page", but the cards only ever linked to GitHub, so a visitor
     // had to go to the repo, read the README and hunt for the URL.
     const cards = await page.evaluate(() =>
-      [...document.querySelectorAll("#lab .project-card")].map((c) => {
+      [...document.querySelectorAll("#lab .lab-entry")].map((c) => {
         const links = [...c.querySelectorAll("a.project-action")].map((a) => ({
           text: (a.textContent || "").trim(),
           href: a.getAttribute("href") || "",
         }));
-        return { name: c.querySelector(".project-title")?.textContent?.trim() ?? "", links };
+        return {
+          name:
+            c.querySelector(".project-title, .lab-row-title")?.textContent?.trim() ?? "",
+          links,
+        };
       }),
     );
 
@@ -393,7 +400,7 @@ test.describe("lab cards link to their live demos", () => {
 
     // The old card's only click target was a bare </> circle with no text.
     const unlabelled = await page.evaluate(() =>
-      [...document.querySelectorAll("#lab .project-card a")]
+      [...document.querySelectorAll("#lab .lab-entry a")]
         .filter((a) => !(a.textContent || "").trim() && !a.getAttribute("aria-label"))
         .map((a) => a.getAttribute("href") || ""),
     );
@@ -405,15 +412,16 @@ test.describe("lab cards link to their live demos", () => {
     await gotoHomeFresh(page);
 
     const statuses = await page.evaluate(() =>
-      [...document.querySelectorAll("#lab .project-card")].map((c) => ({
+      [...document.querySelectorAll("#lab .lab-entry")].map((c) => ({
         live: c.getAttribute("data-live"),
-        text: c.querySelector(".project-status-text")?.textContent?.trim() ?? "",
+        text:
+          c.querySelector(".project-status-text, .lab-row-status")?.textContent?.trim() ?? "",
       })),
     );
     expect(statuses.length).toBeGreaterThan(0);
     for (const s of statuses) {
       expect(["Live", "Source only"]).toContain(s.text);
-      // The dot and the data attribute must agree, or the grid lies.
+      // The word and the data attribute must agree, or the section lies.
       expect(s.live).toBe(s.text === "Live" ? "true" : "false");
     }
   });
@@ -425,7 +433,7 @@ test.describe("lab cards link to their live demos", () => {
     // Every entry read "2026", so the chip carried zero information while
     // taking a tag slot. Keep the data, drop the display.
     const years = await page.evaluate(() =>
-      [...document.querySelectorAll("#lab .project-card .project-tags span")]
+      [...document.querySelectorAll("#lab .lab-entry .project-tags span")]
         .map((s) => (s.textContent || "").trim())
         .filter((t) => /^20\d\d$/.test(t)),
     );
@@ -438,7 +446,8 @@ test.describe("lab cards link to their live demos", () => {
 
     // Measured against the text box, not the padded box: the title reserves
     // room with padding-right, so a box-level comparison reports a collision
-    // that is not there.
+    // that is not there. Only the featured cards carry the status text; the
+    // list rows state it inline instead.
     const bad = await page.evaluate(() => {
       const out: string[] = [];
       for (const c of document.querySelectorAll<HTMLElement>("#lab .project-card")) {
@@ -621,7 +630,7 @@ test.describe("the narrative matches reality", () => {
     // (Solidity/Foundry)"), which are not projects and must not be matched.
     const known = await page.evaluate(() => {
       const names = new Set<string>();
-      for (const el of document.querySelectorAll("#lab .project-title, #work [data-case-opener]")) {
+      for (const el of document.querySelectorAll("#lab .project-title, #lab .lab-row-title, #work [data-case-opener]")) {
         const t = (el.textContent || "").trim();
         if (t) names.add(t.toLowerCase());
       }

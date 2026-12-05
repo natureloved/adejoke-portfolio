@@ -46,6 +46,16 @@ export interface LabItem {
   live?: string;
   repo?: string;
   category: "Protocol" | "Product" | "Agent" | "Tooling";
+  /**
+   * A featured lab entry carries a proof chip: one verifiable fact, nothing
+   * invented. Only the three featured entries have one; the rest are
+   * compact list rows.
+   */
+  proof?: string;
+  /** A joint build: the tagline names the partner, the badge flags it. */
+  joint?: boolean;
+  /** One-sentence line for the compact list. Featured entries use tagline. */
+  short?: string;
 }
 
 export const FLAGSHIPS: Flagship[] = [
@@ -491,6 +501,7 @@ export const LAB: LabItem[] = [
     tagline:
       "Lock a stake to start a work session. Stop on time and reclaim it; run over and lose part. The cool-down is enforced by the contract.",
     stack: ["Solidity", "Monad"],
+    short: "Lock a stake to start a work session. Stop on time and reclaim it, run over and lose part.",
     note: "Monad Playground",
     live: "https://proof-of-rest.vercel.app",
     repo: "https://github.com/natureloved/Proof-of-Rest",
@@ -503,6 +514,7 @@ export const LAB: LabItem[] = [
     tagline:
       "Where should your Bitcoin sit? A yield view for Bitcoin DeFi on Stacks, scored by an open rubric that admits when its numbers disagree with DefiLlama.",
     stack: ["Clarity", "Stacks"],
+    short: "Where should your Bitcoin sit? A yield view for Bitcoin DeFi on Stacks, scored by an open rubric.",
     live: "https://staxiq.vercel.app",
     repo: "https://github.com/natureloved/Staxiq",
     category: "Product",
@@ -514,6 +526,7 @@ export const LAB: LabItem[] = [
     tagline:
       "Cross-border shipping for people moving country: instant duty-inclusive quote, generated customs invoice, live route map. It labels what is computed and what is sample data.",
     stack: ["React", "Vite", "Supabase"],
+    short: "Cross-border shipping for people moving country: instant duty-inclusive quote and live route map.",
     live: "https://expatship.vercel.app",
     repo: "https://github.com/natureloved/ExpatShip",
     category: "Product",
@@ -525,6 +538,7 @@ export const LAB: LabItem[] = [
     tagline:
       "A proof-of-life treasury. Check in on schedule and your funds stay put; stop and they move to the people you chose.",
     stack: ["Stacks", "Clarity"],
+    short: "A proof-of-life treasury. Check in on schedule and your funds stay put.",
     live: "https://deadman-vault-eta.vercel.app",
     repo: "https://github.com/natureloved/DeadMan-Vault",
     category: "Protocol",
@@ -536,6 +550,7 @@ export const LAB: LabItem[] = [
     tagline:
       "A mining terminal that reads chain state and gives a straight answer: claim now, or wait. Plus a three-move playbook for your risk profile.",
     stack: ["Next.js", "Avalanche"],
+    short: "A mining terminal that reads chain state and gives a straight answer: claim now, or wait.",
     live: "https://hashpilot-taupe.vercel.app",
     repo: "https://github.com/natureloved/HashPilot",
     category: "Tooling",
@@ -547,6 +562,7 @@ export const LAB: LabItem[] = [
     tagline:
       "A Telegram bot where you describe what you want done with your wallet in plain language, and it does it. No dashboard, no dApp.",
     stack: ["TypeScript", "TON"],
+    short: "A Telegram bot where you describe what you want done with your wallet in plain language.",
     live: "https://tonpilot.vercel.app",
     repo: "https://github.com/natureloved/TonPilot",
     category: "Agent",
@@ -558,6 +574,7 @@ export const LAB: LabItem[] = [
     tagline:
       "A merchant payment product on Bitcoin signet that issues real BOLT11 invoices on its own Lightning node and credits a payment only when the node reveals a preimage that hashes to the invoice's payment hash. Live mode, pushed 2 Dec, splits real invoices from simulation-only routes and lets a customer connect their own Xverse or UniSat wallet, with keys staying in the wallet. 179 tests pass.",
     stack: ["TypeScript", "Fastify", "LND", "Lightning", "Tachi signet", "Xverse"],
+    proof: "179 tests, live mode",
     note: "Live mode · 179 tests · signet",
     repo: "https://github.com/natureloved/SatsLoom",
     category: "Protocol",
@@ -569,6 +586,7 @@ export const LAB: LabItem[] = [
     tagline:
       "Goal-based savings where the goal is the point: name an amount, watch it fill up, earn yield the whole time.",
     stack: ["Next.js 16", "LI.FI"],
+    short: "Goal-based savings where the goal is the point: name an amount, watch it fill up.",
     live: "https://stashflow-two.vercel.app",
     repo: "https://github.com/natureloved/StashFlow",
     category: "Product",
@@ -580,6 +598,7 @@ export const LAB: LabItem[] = [
     tagline:
       "A gadget shop for a real storefront in Computer Village, Ikeja. Guests browse and check out without an account, the order reaches the shop on WhatsApp, and a printable receipt with the device IMEI waits behind the admin.",
     stack: ["Next.js 16", "TypeScript", "Prisma", "Supabase"],
+    short: "A gadget shop for a real storefront in Computer Village, Ikeja. Guests check out without an account.",
     note: "Client build · live shop",
     live: "https://elarsage-gadgets.vercel.app",
     category: "Product",
@@ -591,6 +610,8 @@ export const LAB: LabItem[] = [
     tagline:
       "Joint build with Jayaang (Johnson). I owned Lane B, he owned Lane A. A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
     stack: ["Rust", "NEAR", "TypeScript", "Intel TDX", "VRF"],
+    proof: "41 receipts verified",
+    joint: true,
     note: "NEAR testnet · Lane B",
     live: "https://cynex-nine.vercel.app",
     repo: "https://github.com/Jayanng/Cynex",
@@ -603,6 +624,8 @@ export const LAB: LabItem[] = [
     tagline:
       "Joint build with Johnson (Jayaang). The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label. 293 tests pass, and a real residue collision it catches is filed as cashu.me issue 629.",
     stack: ["TypeScript", "Cashu", "Node"],
+    proof: "293 tests",
+    joint: true,
     note: "Nut November 2026 · submitted, winners pending",
     live: "https://nutcheck.vercel.app",
     repo: "https://github.com/Jayanng/nutcheck",

@@ -187,24 +187,47 @@ test.describe("copy email", () => {
 });
 
 test.describe("lab filter", () => {
-  test("filters to a category and counts correctly", async ({ page }) => {
+  test("filters the list and leaves the featured row alone", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const cards = page.locator("#lab .project-card");
-    const total = await cards.count();
-    expect(total).toBe(11);
+    // The filter applies to the compact list only: 8 rows. The 3 featured
+    // cards above it never filter away.
+    const rows = page.locator("#lab .lab-row");
+    await expect(rows).toHaveCount(8);
+    await expect(page.locator("#lab .lab-featured")).toHaveCount(3);
 
     await page.locator("#lab .filter-btn", { hasText: "Agent" }).click();
     // The filter announces its own result, which is the number a screen-reader
     // user gets, so assert against that rather than counting DOM nodes.
     await expect(page.locator("#lab [role='status']")).toContainText(
-      `Showing ${await page.locator("#lab .project-card").count()} of ${total} lab projects.`,
+      "Showing 1 of 8 more lab builds.",
     );
-    expect(await page.locator("#lab .project-card").count()).toBeLessThan(total);
+    await expect(rows).toHaveCount(1);
+    await expect(page.locator("#lab .lab-featured")).toHaveCount(3);
+
+    // The sliding pill lands on the active button once its glide finishes.
+    await page.waitForTimeout(700);
+    const pill = await page.locator("#lab .filter-pill").boundingBox();
+    const btn = await page.locator("#lab .filter-btn.is-active").boundingBox();
+    expect(Math.abs((pill?.x ?? 0) - (btn?.x ?? 0))).toBeLessThan(2);
+    expect(Math.abs((pill?.width ?? 0) - (btn?.width ?? 0))).toBeLessThan(2);
 
     await page.locator("#lab .filter-btn", { hasText: "All" }).click();
-    await expect(page.locator("#lab .project-card")).toHaveCount(total);
+    await expect(rows).toHaveCount(8);
+  });
+
+  test("arrow keys move between filters", async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await gotoHomeFresh(page);
+
+    await page.locator("#lab .filter-btn", { hasText: "All" }).click();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#lab .filter-btn.is-active")).toContainText("Product");
+    await expect(page.locator("#lab .lab-row")).toHaveCount(4);
+    await page.keyboard.press("ArrowLeft");
+    await expect(page.locator("#lab .filter-btn.is-active")).toContainText("All");
+    await expect(page.locator("#lab .lab-row")).toHaveCount(8);
   });
 });
 
