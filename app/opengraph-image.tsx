@@ -27,9 +27,9 @@ const PAPER = "#fbfcf5";
 const LINE = "#dfe4d2";
 
 const PROOF = [
-  { value: "12", label: "live demos" },
-  { value: "19", label: "open source" },
-  { value: "109", label: "tests shipped" },
+  { value: "17", label: "live demos" },
+  { value: "17", label: "open source" },
+  { value: "225", label: "tests shipped" },
 ];
 
 /**

@@ -43,17 +43,17 @@ export const POSITIONING = {
 
 export const HERO_PROOF = [
   {
-    value: "109",
+    value: "225",
     label: "automated tests",
     note: "in the flagship credit protocol",
   },
   {
-    value: "13",
+    value: "17",
     label: "live demos",
     note: "each one loads, checked from this page",
   },
   {
-    value: "13",
+    value: "17",
     label: "open-source projects",
     note: "each one linked to its repository",
   },

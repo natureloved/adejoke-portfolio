@@ -49,12 +49,14 @@ flash.
 
 | Project | Year | What it is |
 | --- | --- | --- |
-| **DrawBound** | 2026 | Self-custodial BTC credit where loan health is re-proven on every action. 109 tests. |
+| **DrawBound** | 2026 | Self-custodial BTC credit where loan health is re-proven on every action. 225 tests. |
 | **Acadex** | 2026 | Academic calendar system for Lagos State University, with an append-only revision trail. |
 | **PegWatch** | 2026 | Autonomous risk agent covering the ~65-hour weekend gap in tokenised-equity price feeds. |
 | **Voz** | 2026 | Voice-to-voice cross-border remittance. The recipient never reads an address. |
+| **Lighnib** | 2026 | Lightning merchant payments for Lagos traders: the wallet login is the spending permission, every payment is a verifiable receipt. |
+| **Verdict** | 2026 | Bonded-jury court for Ootle escrow disputes on Tari: three bonded strangers rule, the loser pays, the court never touches the money. |
 
-Plus 16 further builds in the lab, each with a live demo or repository.
+Plus 11 further builds in the lab, each with a live demo or repository.
 
 ## Getting started
 
@@ -117,7 +119,7 @@ axe with zero WCAG 2.1 AA violations, and a contrast check that walks every
 rendered text node rather than the ones listed in the design tokens.
 `npm run test:links` additionally requests every external link the page
 renders and fails on a dead one; it is kept out of the default run because
-nineteen third-party deployments make it slow and turn a transient outage
+the third-party deployments make it slow and turn a transient outage
 into a red build. LinkedIn answers those probes with 999, which is its block
 code rather than a missing profile, so it is reported rather than failed.
 
@@ -150,9 +152,9 @@ app/
 components/
   Nav.tsx                Sticky blurred header, active section dot, mobile menu  Hero.tsx               Headline, proof stats, art board with a real screenshot
   Toolkit.tsx            The tool strip
-  Work.tsx               Four flagship case studies, filters, case-study dialog
+  Work.tsx               Seven flagship case studies, filters, case-study dialog
   Capabilities.tsx       Dark services panel plus the four process steps
-  Lab.tsx                Filterable grid of 16 further builds
+  Lab.tsx                Filterable grid of 11 further builds
   Story.tsx              Background, workspace illustration, signature
   FAQ.tsx                Eight working-together questions plus the glossary
   Contact.tsx            Lime panel, copy-email, dialog form, toast

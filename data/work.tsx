@@ -69,9 +69,10 @@ export const FLAGSHIPS: Flagship[] = [
       "You lock Bitcoin into a vault that stays under your control. No company holds it.",
       "Every borrow, repay and withdrawal needs a fresh loan-health proof. Stale or unhealthy evidence means no new borrowing.",
       "Repaying and withdrawing stay open even when a draw is frozen, and the same request can never execute twice.",
+      "A draw pays out to your own key, never to a vault address nobody can spend from.",
     ],
     proof: [
-      { value: "109", label: "unit and integration tests" },
+      { value: "225", label: "unit and integration tests" },
       { value: "5", label: "verification scripts: typecheck, lint, test, build, end-to-end smoke" },
       { value: "0", label: "custodians between you and your Bitcoin" },
     ],
@@ -357,6 +358,129 @@ export const FLAGSHIPS: Flagship[] = [
     accent: "#f4a259",
     category: "Product",
   },
+  {
+    id: "lighnib",
+    number: "06",
+    name: "Lighnib",
+    year: "2026",
+    role: "Product & Lightning engineer",
+    context: "Dakar Bitcoin Hack 2026. Submitted 20 Nov 2026.",
+    headline: "Your wallet is the key. Lighnib it.",
+    problem: (
+      <>
+        A Lagos market trader pays a supplier in cash or by transfer, and when money goes missing
+        nobody can prove what was paid. Passwords get shared, receipts are screenshots, and a
+        dispute is one person's word against another's. Lighnib makes the payment itself the proof:
+        the wallet login carries the budget, every payment is bound to the purchase as a receipt, and
+        a named mediator settles disputes from that receipt.
+      </>
+    ),
+    does: [
+      "Connect a Lightning wallet and the connection itself is the login, with a daily budget of ₦50,000 set in the wallet.",
+      "Every payment is bound to the purchase as a verifiable receipt, explained by AI and spoken aloud in Pidgin.",
+      "Disputes go to one named mediator, who settles from the bound receipt rather than from screenshots.",
+    ],
+    proof: [
+      { value: "113", label: "unit and integration tests, green 21 Nov" },
+      { value: "13", label: "live end-to-end checks pass" },
+      { value: "₦50,000", label: "daily demo budget per merchant login" },
+    ],
+    tech: {
+      stack: ["TypeScript", "Next.js 16", "NWC", "LNbits", "Lightning"],
+      how: [
+        {
+          title: "The connection is the credential",
+          body: "The Nostr Wallet Connect connection is the login, and its budget is the permission scope. Revoke the connection inside the wallet and spending from that login dies instantly.",
+        },
+        {
+          title: "The receipt is the proof",
+          body: "Every payment is bound to the purchase it pays for, so the receipt can be checked instead of trusted. The receipt is explained in plain language and spoken aloud in Pidgin.",
+        },
+        {
+          title: "Test sats, labelled honestly",
+          body: "The demo runs on Mutinynet test sats, and the naira rate is a dated snapshot rather than a live feed. There is no real-network payment evidence yet, and the page does not claim otherwise.",
+        },
+      ],
+      hard: [
+        "Enforcing a budget the wallet owns, when the wallet never reports its own budget back, so the app tracks spend itself.",
+        "Making the supplier allowlist auditable, when the wallet enforces budget only and not payee.",
+        "Keeping the demo honest about what is real: labelled test sats, a snapshot rate, and no claim of mainnet payments yet.",
+      ],
+    },
+    shot: {
+      src: "/shots/lighnib.webp",
+      alt: "Lighnib home page: a dark card reading 'Lighnib, the login is the spending permission, your wallet is the key', with the trust problem explained below.",
+      caption: "The Lighnib home page: the login is the spending permission.",
+    },
+    links: {
+      live: "https://lighnib.vercel.app/",
+      liveLabel: "Open the demo",
+      repo: "https://github.com/natureloved/Lighnib",
+    },
+    accent: "#eab308",
+    category: "Product",
+  },
+  {
+    id: "verdict",
+    number: "07",
+    name: "Verdict",
+    year: "2026",
+    role: "Smart contract & full-stack engineer",
+    context: "Tari November Build Contest. Track B, with Johnson on Track A. Submitted 30 Nov 2026.",
+    headline: "Three bonded strangers rule. The loser pays.",
+    problem: (
+      <>
+        When an escrow deal breaks, the money sits stuck while the two sides argue, and whoever
+        holds it decides the outcome. Verdict hands the decision to three strangers picked at
+        random, each bonded with their own money, who vote in secret. The court never touches the
+        money: the escrow itself carries out the ruling.
+      </>
+    ),
+    does: [
+      "A payer and a payee lock funds in an escrow that names Verdict as its court at creation.",
+      "Three jurors are drawn at random, each bonds 30,000 micro-Tari before they can sit, and they commit their votes in secret before revealing them.",
+      "The ruling is executed by the escrow's own ownerless code, and the loser pays, including the jurors' fees.",
+    ],
+    proof: [
+      { value: "485,000", label: "micro-Tari refunded to the payer in the first mainnet dispute" },
+      { value: "5,000", label: "micro-Tari fee each of the three jurors claimed" },
+      { value: "2", label: "escrow templates ship with the court built in: milestone and single-payment" },
+    ],
+    tech: {
+      stack: ["Rust", "Tari", "Ootle", "TypeScript", "Sapient wallet"],
+      how: [
+        {
+          title: "The court never touches the money",
+          body: "The court issues a ruling, and the escrow's own ownerless code executes it. Its settlement method accepts calls from exactly one component: the court.",
+        },
+        {
+          title: "Bonded, secret votes",
+          body: "Jurors bond 30,000 micro-Tari before they can sit, then commit their vote before revealing it, so nobody can copy the first vote they see.",
+        },
+        {
+          title: "Two escrows, one interface",
+          body: "A milestone escrow and a single-payment escrow both implement the same two-method adapter and name the court at creation, so any escrow can ship with a court built in.",
+        },
+      ],
+      hard: [
+        "Making every settlement path conserve micro-Tari exactly, so a ruling can never create or destroy value.",
+        "Fitting a full dispute, draw, commit, reveal, settle, into about five epochs on a chain where one epoch is about 20 minutes.",
+        "Building the court as an adapter any escrow can adopt, instead of a court that only works with one escrow.",
+      ],
+    },
+    shot: {
+      src: "/shots/verdict.webp",
+      alt: "Verdict home page: 'Three bonded strangers rule. The loser pays.', live on mainnet, with the settled first case file beside it.",
+      caption: "Verdict, live on Tari mainnet: the first ruling, settled, beside the pitch.",
+    },
+    links: {
+      live: "https://verdict-tari.vercel.app/",
+      liveLabel: "Open the court",
+      repo: "https://github.com/Jayanng/verdict",
+    },
+    accent: "#bcff2f",
+    category: "Protocol",
+  },
 ];
 
 export const LAB: LabItem[] = [
@@ -432,9 +556,9 @@ export const LAB: LabItem[] = [
     name: "SatsLoom",
     year: "2026",
     tagline:
-      "A merchant payment product on Bitcoin signet that issues real BOLT11 invoices on its own Lightning node and credits a payment only when the node reveals a preimage that hashes to the invoice's payment hash. Settlement is real; the simulation surface is labelled as simulation in every response envelope.",
-    stack: ["TypeScript", "Fastify", "LND", "Lightning", "React"],
-    note: "Lightning rail · signet",
+      "A merchant payment product on Bitcoin signet that issues real BOLT11 invoices on its own Lightning node and credits a payment only when the node reveals a preimage that hashes to the invoice's payment hash. Live mode, pushed 2 Dec, splits real invoices from simulation-only routes and lets a customer connect their own Xverse or UniSat wallet, with keys staying in the wallet. 179 tests pass.",
+    stack: ["TypeScript", "Fastify", "LND", "Lightning", "Tachi signet", "Xverse"],
+    note: "Live mode · 179 tests · signet",
     repo: "https://github.com/natureloved/SatsLoom",
     category: "Protocol",
   },
@@ -459,6 +583,30 @@ export const LAB: LabItem[] = [
     note: "Client build · live shop",
     live: "https://elarsage-gadgets.vercel.app",
     category: "Product",
+  },
+  {
+    id: "cynex",
+    name: "Cynex",
+    year: "2026",
+    tagline:
+      "A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
+    stack: ["Rust", "NEAR", "TypeScript", "Intel TDX", "VRF"],
+    note: "NEAR testnet · Lane B",
+    live: "https://cynex-nine.vercel.app",
+    repo: "https://github.com/Jayanng/Cynex",
+    category: "Protocol",
+  },
+  {
+    id: "nutcheck",
+    name: "NutCheck",
+    year: "2026",
+    tagline:
+      "The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label. 293 tests pass, and a real residue collision it catches is filed as cashu.me issue 629.",
+    stack: ["TypeScript", "Cashu", "Node"],
+    note: "Nut November 2026 · submitted, winners pending",
+    live: "https://nutcheck.vercel.app",
+    repo: "https://github.com/Jayanng/nutcheck",
+    category: "Tooling",
   },
 ];
 

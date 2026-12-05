@@ -3,7 +3,7 @@ import { DESKTOP, expectNoHorizontalOverflow, gotoHomeFresh } from "./helpers";
 
 /**
  * Data integrity. The site claims "no project described without a live demo or
- * a repository" and states hard numbers (109 tests, 13 demos, 13 repos). Those
+ * a repository" and states hard numbers (225 tests, 17 demos, 17 repos). Those
  * are checkable against the content files and the rendered page, so they get
  * asserted rather than taken on trust.
  */
@@ -16,12 +16,12 @@ test.describe("flagship case studies", () => {
     await page.locator("[data-case-opener='drawbound']").click();
     const dialog = page.locator("dialog.case-modal");
 
-    // Four flagships, each with both links, verified inside the dialog where
+    // Seven flagships, each with both links, verified inside the dialog where
     // the links actually render.
     const ids = await page.evaluate(() =>
       [...document.querySelectorAll("[data-case-opener]")].map((el) => el.getAttribute("data-case-opener")),
     );
-    expect(ids).toEqual(["drawbound", "acadex", "pegwatch", "voz", "tipwall"]);
+    expect(ids).toEqual(["drawbound", "acadex", "pegwatch", "voz", "tipwall", "lighnib", "verdict"]);
 
     for (const id of ids) {
       await page.keyboard.press("Escape");
@@ -45,7 +45,7 @@ test.describe("flagship case studies", () => {
     // number checkable.
     await page.locator("[data-case-opener='drawbound']").click();
     const dialog = page.locator("dialog.case-modal");
-    await expect(dialog).toContainText("109");
+    await expect(dialog).toContainText("225");
     await expect(dialog).toContainText("unit and integration tests");
   });
 });
@@ -82,10 +82,10 @@ test.describe("lab builds", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // 14 projects on the page = 5 flagships + 9 lab builds. Of those, 13 are
+    // 18 projects on the page = 7 flagships + 11 lab builds. Of those, 17 are
     // open-source and carry a repository link: ELARSAGE's repository is
     // private, so it is the one entry with no Source link.
-    // 13 live demos: every flagship and every lab entry except SatsLoom, which
+    // 17 live demos: every flagship and every lab entry except SatsLoom, which
     // runs against a local signet Lightning node and has no public deployment
     // to link. Deriving rather than hardcoding keeps this honest - a project
     // added or removed without touching the hero stat fails here instead of
@@ -96,19 +96,19 @@ test.describe("lab builds", () => {
         label: el.querySelector("dt")?.textContent ?? "",
       })),
     );
-    expect(heroStats.map((s) => s.value)).toEqual(["109", "13", "13"]);
+    expect(heroStats.map((s) => s.value)).toEqual(["225", "17", "17"]);
     expect(heroStats.map((s) => s.label)).toEqual([
       "automated tests",
       "live demos",
       "open-source projects",
     ]);
 
-    // 14 projects on the page = 5 flagships + 9 lab builds, which is what
-    // this asserts. The hero's "open-source projects" stat is one lower: 13,
+    // 18 projects on the page = 7 flagships + 11 lab builds, which is what
+    // this asserts. The hero's "open-source projects" stat is one lower: 17,
     // because ELARSAGE's repository is private and carries no public link.
     const flagships = await page.locator("[data-case-opener]").count();
     const labCards = await page.locator("#lab .project-card").count();
-    expect(flagships + labCards).toBe(14);
+    expect(flagships + labCards).toBe(18);
 
     // The lab cards carry their links on the card itself. The flagships carry
     // theirs inside the case-study dialog, so the repo count is the lab

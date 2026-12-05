@@ -91,7 +91,16 @@ test.describe("images", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
     // Images are lazy except the hero, so wait for each to settle before
-    // checking naturalWidth, which is 0 until the file has decoded.
+    // checking naturalWidth, which is 0 until the file has decoded. Lazy
+    // images do not start loading until they approach the viewport, and
+    // seven flagship cards push the last thumbnails below the fold, so
+    // scroll each image into view first or the wait below never resolves.
+    const imgs = page.locator("img");
+    const count = await imgs.count();
+    for (let i = 0; i < count; i++) {
+      await imgs.nth(i).scrollIntoViewIfNeeded();
+    }
+
     const broken = await page.evaluate(async () => {
       const imgs = [...document.querySelectorAll("img")];
       await Promise.all(
