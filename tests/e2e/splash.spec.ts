@@ -15,15 +15,15 @@ test.describe("opening boot check", () => {
 
     const splash = page.locator(".splash");
     await expect(splash).toBeVisible();
-    // One expectation for all the copy: the splash lifts about a second
-    // after it appears, so seven separate assertions would race it.
+    // One expectation for all the copy: the splash stays up for ten
+    // seconds, so seven separate assertions would be slow but not racy.
     await expect(splash).toHaveText(
       /Akinola Adejoke.*225 automated tests.*green.*17 live demos.*17 open-source projects.*linked.*Every claim on this page links to something you can check\./s,
     );
     await expect(splash.getByRole("button", { name: "Skip" })).toBeVisible();
 
-    // It lifts on its own in about a second.
-    await expect(splash).toBeHidden({ timeout: 5_000 });
+    // It lifts on its own after ten seconds.
+    await expect(splash).toBeHidden({ timeout: 15_000 });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
@@ -32,8 +32,8 @@ test.describe("opening boot check", () => {
     const splash = page.locator(".splash");
     await expect(splash).toBeVisible();
 
-    // Act at once: the splash lifts on its own about a second after it
-    // appears, so any assertion before the click would race it.
+    // Act at once: the splash stays up for ten seconds, so there is no
+    // race with the timer here.
     await splash.getByRole("button", { name: "Skip" }).click();
     await expect(splash).toBeHidden({ timeout: 5_000 });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -61,7 +61,11 @@ test.describe("opening boot check", () => {
 
   test("shows once per session", async ({ page }) => {
     await page.goto("/?splash=1", { waitUntil: "domcontentloaded" });
-    await expect(page.locator(".splash")).toBeHidden({ timeout: 5_000 });
+    // Assert visible first: toBeHidden passes at once when the splash has
+    // not hydrated in yet, which would skip the dismiss and leave the
+    // session flag unset, so the second load would show it again.
+    await expect(page.locator(".splash")).toBeVisible();
+    await expect(page.locator(".splash")).toBeHidden({ timeout: 15_000 });
 
     // A second load in the same session opens straight onto the content.
     await page.goto("/", { waitUntil: "domcontentloaded" });

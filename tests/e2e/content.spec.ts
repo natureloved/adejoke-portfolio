@@ -182,7 +182,7 @@ test.describe("glossary links", () => {
 test.describe("case study deep links", () => {
   test("a shared link opens the case study on load", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/#case-pegwatch", { waitUntil: "domcontentloaded" });
+    await page.goto("/?splash=0#case-pegwatch", { waitUntil: "domcontentloaded" });
 
     // The dialog is a client component, so it opens after hydration rather
     // than being in the served HTML.
@@ -193,7 +193,7 @@ test.describe("case study deep links", () => {
 
   test("closing clears the fragment so a reload does not reopen it", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/#case-voz", { waitUntil: "domcontentloaded" });
+    await page.goto("/?splash=0#case-voz", { waitUntil: "domcontentloaded" });
     await expect(page.locator("dialog.case-modal")).toBeVisible();
 
     await page.keyboard.press("Escape");
@@ -214,7 +214,7 @@ test.describe("case study deep links", () => {
 
   test("an unknown fragment is ignored rather than opening an empty dialog", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/#case-does-not-exist", { waitUntil: "domcontentloaded" });
+    await page.goto("/?splash=0#case-does-not-exist", { waitUntil: "domcontentloaded" });
     await expect(page.locator("dialog.case-modal")).toBeHidden();
     // The page itself still loads: the fragment only ever affects the dialog.
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

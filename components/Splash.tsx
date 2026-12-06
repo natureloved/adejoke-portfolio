@@ -5,7 +5,7 @@ import { HERO_PROOF, SITE } from "@/lib/site";
 import { Icon } from "./ui";
 
 const STORAGE_KEY = "splash-seen";
-const AUTO_DISMISS_MS = 1800;
+const AUTO_DISMISS_MS = 10000;
 const LEAVE_MS = 220;
 const LINE_STAGGER_MS = 120;
 

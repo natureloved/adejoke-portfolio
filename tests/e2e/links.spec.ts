@@ -88,7 +88,7 @@ test.describe("images", () => {
 
   test("every image actually loads", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/?splash=0", { waitUntil: "domcontentloaded" });
 
     // Images are lazy except the hero, so wait for each to settle before
     // checking naturalWidth, which is 0 until the file has decoded. Lazy

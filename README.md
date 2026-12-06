@@ -27,7 +27,7 @@ software, a Web3 protocol team, and a prospective client. So it rests on two pri
 Before the content displays, a first-time visitor in a session sees a short
 boot check: the site's own proof numbers, 225 automated tests, 17 live
 demos, 17 open-source projects, each with what the number means on this
-page. It lifts in about two seconds. It never appears twice in a session,
+page. It stays up for ten seconds. It never appears twice in a session,
 never appears under reduced motion or without JavaScript, and a Skip
 button, Escape, or a tap anywhere dismisses it at once. `?splash=1`
 forces it on for testing, `?splash=0` forces it off.

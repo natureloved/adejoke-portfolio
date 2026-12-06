@@ -22,9 +22,9 @@ The interface recedes: no navigation, no hero, just the check.
 ## Workflow
 
 Visitor lands -> splash covers the viewport -> lines check in over about
-0.9 seconds -> splash lifts and the content is revealed. Tap anywhere,
-Escape, or Skip dismisses it at once. Returning visitors in the same
-session see no splash.
+0.9 seconds -> splash holds for ten seconds -> splash lifts and the
+content is revealed. Tap anywhere, Escape, or Skip dismisses it at once.
+Returning visitors in the same session see no splash.
 
 ## Check lines (verbatim, from lib/site.ts HERO_PROOF, nothing invented)
 
@@ -39,13 +39,12 @@ open. They are not live network probes, and they do not claim to be.
 ## Timing
 
 Lines appear at roughly 0ms, 120ms, 240ms. The splash lifts at about
-1,800ms and is gone by about 2 seconds. That is longer than the first
-draft's 1.2 second budget, and the change is deliberate: with a 950ms
-timer the three lines are visible together for about half a second, which
-no visitor can read and no test can act on (the Skip control unmounted
-mid-click under parallel load). The splash still never traps the visitor:
-Skip, Escape, or a tap dismisses it at once, and it shows once per
-session.
+10,000ms and is gone by about 10.2 seconds. That is the user's call
+(2026-12-06): the opening should show for at least ten seconds, so the
+lines are read, not glimpsed. It replaces the first draft's 1.2 second
+budget and the 1.8 second build that followed it. The splash still never
+traps the visitor: Skip, Escape, or a tap dismisses it at once, and it
+shows once per session.
 
 ## Allowed components
 
