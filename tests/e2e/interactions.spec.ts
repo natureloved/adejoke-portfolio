@@ -43,29 +43,6 @@ test.describe("reading mode", () => {
   });
 });
 
-test.describe("hero journey", () => {
-  test("send replays the payment and ends settled again", async ({ page }) => {
-    await page.setViewportSize(DESKTOP);
-    await gotoHomeFresh(page);
-
-    const receipt = page.locator(".hero-art .journey-receipt");
-    // Wait out the opening play so the replay starts from settled.
-    await expect(receipt).toContainText("Settled. Bound to the purchase.");
-
-    // A different amount, chosen and sent by keyboard.
-    await page.locator(".journey-chip", { hasText: "500 sats" }).click();
-    await expect(receipt).toContainText("500 sats (₦420)");
-    const send = page.locator(".journey-send");
-    await send.focus();
-    await page.keyboard.press("Enter");
-    await expect(receipt).toContainText("Travelling on the Lightning rail.");
-    await expect(receipt).toContainText("Settled. Bound to the purchase.");
-    await expect(page.locator(".hero-art .journey-honesty")).toContainText(
-      "A simulation. No real money moves.",
-    );
-  });
-});
-
 test.describe("case study dialog", () => {
   test("opens, shows the project and closes on Escape", async ({ page }) => {
     await page.setViewportSize(DESKTOP);

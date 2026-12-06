@@ -1,10 +1,16 @@
+import Image from "next/image";
+import { FLAGSHIPS } from "@/data/work";
 import { HERO_PROOF, POSITIONING, SITE } from "@/lib/site";
 import { ContactTrigger } from "./ContactContext";
-import HeroJourney from "./HeroJourney";
 import { Eyebrow, Icon } from "./ui";
 import ReadingToggle from "./ReadingToggle";
 
 export default function Hero() {
+  // The art board frames a real screenshot of a real deployment rather than an
+  // invented dashboard, so the largest visual on the page is also evidence.
+  const shot = FLAGSHIPS[0].shot;
+  const host = FLAGSHIPS[0].links.live;
+
   return (
     <section className="container hero" id="top" aria-labelledby="hero-heading">
       <div className="hero-copy">
@@ -71,10 +77,67 @@ export default function Hero() {
         </dl>
       </div>
 
-      <div className="hero-art">
+      <div className="hero-art" aria-hidden="true">
         <div className="art-board" />
-        <span className="art-label">Lighnib, settling a payment</span>
-        <HeroJourney />
+        <span className="art-label">REAL CODE. REAL DEPLOYMENTS.</span>
+
+        <div className="browser-window">
+          <div className="browser-chrome">
+            <div className="window-dots">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="browser-address">
+              {host ? host.replace(/^https?:\/\//, "").replace(/\/$/, "") : "drawbound.app"}
+            </div>
+            <Icon name="i-plus" />
+          </div>
+          <Image
+            className="browser-shot"
+            src={shot.src}
+            alt=""
+            width={1200}
+            height={750}
+            sizes="(max-width: 780px) 100vw, 560px"
+            priority
+          />
+        </div>
+
+        <div className="deploy-card">
+          <span className="deploy-check">
+            <Icon name="i-check" />
+          </span>
+          <div>
+            <strong>Borrow without handing over.</strong>
+            <small>DrawBound, live on signet.</small>
+          </div>
+        </div>
+
+        <div className="code-card">
+          <div className="code-header">
+            <i />
+            loan-health.ts
+            <Icon name="i-code" />
+          </div>
+          <pre>
+            <span className="code-line-num">1</span>
+            <span className="code-purple">const</span> health ={' '}
+            <span className="code-yellow">verify</span>({'{'}
+            {'\n'}
+            <span className="code-line-num">2</span> proof, vault, action
+            {'\n'}
+            <span className="code-line-num">3</span>
+            {'}'});
+          </pre>
+        </div>
+
+        <div className="art-note">
+          <svg className="note-arrow" viewBox="0 0 65 36">
+            <path d="M52 32C58 13 32 1 8 11m0 0 9-1M8 11l6 7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Nice on the surface. Solid underneath.
+        </div>
       </div>
     </section>
   );

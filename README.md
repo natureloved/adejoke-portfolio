@@ -40,7 +40,8 @@ horizontal overflow down to 360px.
 | Lime | `#dff3a4` | Accent fills |
 | Line | `#e6ead9` | Hairlines |
 
-The hero art board runs a simulated Lighnib payment that settles into a receipt, so the opening demonstrates the headline instead of only stating it. The largest image on the page is still evidence: the flagship cards carry real screenshots of the live demos. Icons are a single inline
+The hero art board frames a real screenshot of a live deployment rather than a mock
+dashboard, so the largest image on the page is also evidence. Icons are a single inline
 SVG sprite drawn with `currentColor`, so there is no second request and no icon-font
 flash.
 
@@ -149,7 +150,7 @@ app/
   opengraph-image.tsx    Social card, rendered at the edge
   page.tsx               Section order
 components/
-  Nav.tsx                Sticky blurred header, active section dot, mobile menu  Hero.tsx               Headline, proof stats, money-in-motion journey (HeroJourney.tsx)
+  Nav.tsx                Sticky blurred header, active section dot, mobile menu  Hero.tsx               Headline, proof stats, art board with a real screenshot
   Toolkit.tsx            The tool strip
   Work.tsx               Seven flagship case studies, filters, case-study dialog
   Capabilities.tsx       Dark services panel plus the four process steps

@@ -118,34 +118,22 @@ test.describe("images", () => {
     expect(broken).toEqual([]);
   });
 
-  test("hero journey ends on a settled receipt, and the DrawBound shot is still a real capture", async ({ page }) => {
+  test("hero screenshot is a real capture, not a placeholder", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // The hero art is now the money-in-motion journey, not a screenshot:
-    // the receipt must end settled, with the amount, the naira equivalent
-    // at the snapshot rate, and the test-sats label, all visible. The
-    // journey plays once on load and rests on the receipt, so the
-    // settled text is asserted with the usual retry, not a fixed wait.
-    const receipt = page.locator(".hero-art .journey-receipt");
-    await expect(receipt).toContainText("100 sats");
-    await expect(receipt).toContainText("₦84");
-    await expect(receipt).toContainText("Test sats on Mutinynet");
-    await expect(receipt).toContainText("Settled. Bound to the purchase.");
-
-    // The real screenshot did not disappear, it moved: the DrawBound
-    // flagship card still carries its 1200x750 capture.
-    const shot = page.locator("#work img[alt^='DrawBound']");
-    await shot.scrollIntoViewIfNeeded();
+    // next/image serves an optimised derivative, so naturalWidth is the
+    // resized width, not the source. The claim under test is that the image is
+    // a genuine capture rather than a blank or tiny placeholder, so assert on
+    // the aspect ratio and that it decoded at a usable size.
+    const shot = page.locator(".hero-art .browser-shot");
     await expect(shot).toBeVisible();
     const dims = await shot.evaluate((el: HTMLImageElement) => ({
       w: el.naturalWidth,
       h: el.naturalHeight,
     }));
-    // The card image is served at its 380px display width, so the
-    // thresholds follow the derivative, not the 1200px source.
-    expect(dims.w).toBeGreaterThan(300);
-    expect(dims.h).toBeGreaterThan(150);
+    expect(dims.w).toBeGreaterThan(500);
+    expect(dims.h).toBeGreaterThan(300);
     // drawbound.webp is 1200x750; the optimised copy keeps the same ratio.
     expect(dims.w / dims.h).toBeCloseTo(1200 / 750, 1);
   });
