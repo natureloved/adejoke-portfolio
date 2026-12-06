@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Mono, DM_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import Splash from "@/components/Splash";
 import { SITE, SITE_URL } from "@/lib/site";
 
 const sans = DM_Sans({
@@ -104,6 +105,21 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} data-reading="plain">
       <body>
+        {/*
+          Pre-hydration splash gate. If the opening check is due, this hides
+          the page before first paint so the visitor never sees the content
+          flash in underneath the splash. It only ever runs when JavaScript
+          runs: with scripting off the attribute is never set and the content
+          shows at once. The 2.5s fallback removes the attribute even if the
+          app never hydrates, so a failed bundle cannot strand the page
+          hidden. The decision here mirrors Splash's shouldShow exactly.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var q=new URLSearchParams(location.search);if(q.get("splash")==="0")return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(q.get("splash")!=="1"&&sessionStorage.getItem("splash-seen"))return;document.documentElement.setAttribute("data-splash","pending");setTimeout(function(){document.documentElement.removeAttribute("data-splash")},2500);}catch(e){}})();',
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -114,7 +130,8 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        <Splash />
+        <div data-splash-content>{children}</div>
       </body>
     </html>
   );

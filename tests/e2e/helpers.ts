@@ -20,7 +20,10 @@ export const SECTIONS = [
 ] as const;
 
 export async function gotoHome(page: Page) {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  // ?splash=0 keeps the opening check out of every other spec: the splash
+  // is tested in splash.spec.ts, and the rest of the suite asserts on the
+  // page itself rather than waiting out a 1.2s opening on every navigation.
+  await page.goto("/?splash=0", { waitUntil: "domcontentloaded" });
   // The hero is server-rendered, so the headline is present in the HTML before
   // hydration. Waiting on it and not on "networkidle" keeps the suite from
   // timing out on the font and image fetches.
@@ -29,7 +32,7 @@ export async function gotoHome(page: Page) {
 
 /** The reading toggle writes to localStorage; tests start from a clean slate. */
 export async function gotoHomeFresh(page: Page) {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/?splash=0", { waitUntil: "domcontentloaded" });
   await page.evaluate(() => window.localStorage.clear());
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

@@ -22,6 +22,16 @@ software, a Web3 protocol team, and a prospective client. So it rests on two pri
    Hard numbers come from the projects' own test suites and READMEs, not from invented
    dashboards.
 
+## The opening
+
+Before the content displays, a first-time visitor in a session sees a short
+boot check: the site's own proof numbers, 225 automated tests, 17 live
+demos, 17 open-source projects, each with what the number means on this
+page. It lifts in about two seconds. It never appears twice in a session,
+never appears under reduced motion or without JavaScript, and a Skip
+button, Escape, or a tap anywhere dismisses it at once. `?splash=1`
+forces it on for testing, `?splash=0` forces it off.
+
 Accessibility and legibility are requirements, not polish: a 13px type floor for real
 content, a 17px body size, visible 2px focus rings, 40px minimum tap targets,
 `prefers-reduced-motion` support, WCAG AA text contrast (verified, 0 failures), and zero
