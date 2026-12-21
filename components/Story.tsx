@@ -84,7 +84,7 @@ export default function Story() {
           </SectionTitle>
         </div>
         <div className="about-head-copy">
-          <p className="about-lead">{STORY.lead}</p>
+          <p className="about-lead" data-motion="rise" data-motion-delay="120">{STORY.lead}</p>
           <p>{STORY.middle}</p>
         </div>
       </div>
@@ -97,7 +97,7 @@ export default function Story() {
           this person" with four specific examples a reader can check, rather
           than asserting an attitude.
         */}
-        <div className="about-drive">
+        <div className="about-drive" data-motion="settle">
           <h3>{STORY.drive.title}</h3>
           <p>{STORY.drive.body}</p>
           <p>

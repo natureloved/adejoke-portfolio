@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FLAGSHIPS, LAB, type Flagship } from "@/data/work";
+import ShopPreview from "./ShopPreview";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
 const FILTERS = [
@@ -230,7 +231,7 @@ export default function Work() {
           <SectionTitle id="workHeading">
             Less talk. <em>More building.</em>
           </SectionTitle>
-          <p className="section-description">
+          <p className="section-description hire-for" data-motion="rise" data-motion-delay="120">
             Hire me for full-stack product engineering: web apps, payments and
             protocols, shipped end to end. The five builds below are the evidence,
             and every claim links to something you can check.
@@ -269,10 +270,11 @@ export default function Work() {
       {(() => {
         const shop = LAB.find((l) => l.id === "elarsage")!;
         return (
-          <article className="project-card lab-featured live-shop" data-live="true">
+          <article className="project-card lab-featured live-shop" data-live="true" data-motion="settle">
             <span className="project-status">
               <span className="project-status-text">Live</span>
             </span>
+            <div className="live-shop-copy">
             <h3 className="project-title">{shop.name}</h3>
             <p className="lab-proof-row">
               <span className="lab-proof">Live client build</span>
@@ -302,13 +304,15 @@ export default function Work() {
                 Live
               </a>
             </div>
+            </div>
+            <ShopPreview />
           </article>
         );
       })()}
 
-      <div className="projects-grid">
+      <div className="projects-grid" data-motion-group>
         {shown.map((p) => (
-          <article className="project-card" key={p.id}>
+          <article className="project-card" key={p.id} data-motion="rise">
             <button
               type="button"
               className="project-media"

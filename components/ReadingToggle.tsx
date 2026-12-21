@@ -31,6 +31,9 @@ export default function ReadingToggle({ compact = false }: { compact?: boolean }
   const choose = (next: "plain" | "technical") => {
     setMode(next);
     document.documentElement.dataset.reading = next;
+    // Marks that a human switched, so the crossfade only plays on a real
+    // switch and never on first paint.
+    document.documentElement.dataset.readingSwitched = "true";
     window.localStorage.setItem(KEY, next);
   };
 
@@ -49,7 +52,7 @@ export default function ReadingToggle({ compact = false }: { compact?: boolean }
   );
 
   return (
-    <div className="reading-switch" role="group" aria-label="Reading mode">
+    <div className="reading-switch" role="group" aria-label="Reading mode" data-mode={mode}>
       {button("Plain", "i-message")}
       {button("Technical", "i-code")}
     </div>

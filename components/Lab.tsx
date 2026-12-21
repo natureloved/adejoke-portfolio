@@ -50,7 +50,7 @@ export default function Lab() {
           <SectionTitle id="labHeading">
             More work, <em>with the proof.</em>
           </SectionTitle>
-          <p className="section-description">
+          <p className="section-description" data-motion="rise" data-motion-delay="120">
             Three more builds, each carrying proof a visitor can check:
             receipts on chain, tests passing, a live mode that shipped.
             Their testnet and signet status is stated on each card, in the
@@ -59,10 +59,11 @@ export default function Lab() {
         </div>
       </div>
 
-      <div className="projects-grid lab-featured-grid">
+      <div className="projects-grid lab-featured-grid" data-motion-group>
         {FEATURED.map((l) => (
           <article
             className="project-card lab-entry lab-featured"
+            data-motion="rise"
             key={l.id}
             data-live={l.live ? "true" : "false"}
           >

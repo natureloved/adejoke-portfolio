@@ -23,9 +23,9 @@ export default function Toolkit() {
   return (
     <div className="container toolkit">
       <p className="toolkit-label">The toolkit</p>
-      <ul>
+      <ul data-motion-group>
         {TOOLS.map((t) => (
-          <li className="tool" key={t.label}>
+          <li className="tool" key={t.label} data-motion="fade">
             {"mark" in t && t.mark ? (
               <span className="next-mark" aria-hidden="true">
                 {t.mark}

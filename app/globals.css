@@ -20,6 +20,16 @@
 
   --t-body: 1.0625rem;
   --t-min: 0.8125rem;
+
+  /* Motion tokens. Premium personality (motion-design): arrivals
+     decelerate on a long quiet tail; UI feedback uses the strong
+     ease-out and stays under 300ms (emil-design-eng). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-premium: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-quick: 160ms;
+  --dur-standard: 280ms;
+  --dur-reveal: 560ms;
 }
 
 *,
@@ -1269,19 +1279,7 @@ h2 em {
 
 .project-card {
   min-width: 0;
-  animation: appear 0.3s ease-out;
   position: relative;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0.2;
-    transform: translateY(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /*
@@ -3970,5 +3968,460 @@ body.splash-open {
      belt to its braces, so a stray render still shows nothing. */
   .splash {
     display: none;
+  }
+}
+
+/* ---------- Live shop preview ---------- */
+
+/*
+ * ELARSAGE is the one build with a real shop behind it, so the callout
+ * shows the shop itself: a live embed in a browser frame, beside the
+ * copy. The frame reserves its aspect box before the iframe mounts, so
+ * nothing shifts when it loads.
+ */
+.live-shop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 30px;
+  align-items: center;
+}
+
+/* The preview chrome already carries the Live signal; the card pill
+   would sit on top of it. */
+.live-shop .project-status {
+  display: none;
+}
+
+.shop-preview {
+  min-width: 0;
+  transform: translateY(var(--parallax-y, 0px));
+  will-change: transform;
+}
+
+.shop-preview-chrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid #d7ded2;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #f2f4ec;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #5f6a51;
+}
+
+.shop-preview-host {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.shop-preview-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #729a50;
+  animation: shop-live-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes shop-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
+
+.shop-preview-live {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--green-dark);
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+.shop-preview-frame {
+  position: relative;
+  aspect-ratio: 1200 / 750;
+  overflow: hidden;
+  border: 1px solid #d7ded2;
+  border-radius: 0 0 12px 12px;
+  background: var(--pale);
+  box-shadow: 0 18px 44px rgba(32, 45, 36, 0.1);
+  transition: box-shadow var(--dur-standard) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .live-shop:hover .shop-preview-frame {
+    box-shadow: 0 26px 60px rgba(32, 45, 36, 0.16);
+  }
+}
+
+/*
+ * The slow pan: the embedded shop drifts upward inside its frame and
+ * back, sine-eased, so it feels open rather than photographed. The
+ * iframe is rendered taller than the frame, so the pan never reveals
+ * an edge. Ambient layer only; it never demands attention.
+ */
+.shop-preview-pan {
+  position: absolute;
+  inset: 0;
+  animation: shop-pan 16s ease-in-out infinite alternate;
+}
+
+@keyframes shop-pan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4.5%);
+  }
+}
+
+.shop-preview-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: top left;
+  pointer-events: none;
+  background: #fff;
+}
+
+.shop-preview-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  text-align: center;
+  font-family: var(--mono);
+  letter-spacing: 1.5px;
+  color: var(--green);
+}
+
+.shop-preview-loading small {
+  font-family: var(--sans);
+  letter-spacing: 0;
+  color: #4c5a45;
+}
+
+@media (max-width: 860px) {
+  .live-shop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+/*
+ * One entrance grammar for the whole page. Markup renders in its final
+ * state; components/Motion.tsx arms [data-motion] elements only when
+ * JavaScript runs and reduced motion is off, so no-JS and reduced-motion
+ * visitors simply see the finished page. Pre-states are transform,
+ * opacity and clip-path only: no layout shift, ever.
+ */
+[data-motion].motion-armed {
+  transition:
+    opacity var(--dur-reveal) var(--ease-premium),
+    transform var(--dur-reveal) var(--ease-premium),
+    clip-path 700ms var(--ease-premium);
+}
+
+[data-motion].motion-armed:not(.is-in) {
+  opacity: 0;
+}
+
+[data-motion="rise"].motion-armed:not(.is-in) {
+  transform: translateY(26px);
+}
+
+[data-motion="fade"].motion-armed:not(.is-in) {
+  transform: translateY(8px);
+}
+
+[data-motion="settle"].motion-armed:not(.is-in) {
+  transform: translateY(20px) scale(0.98);
+}
+
+[data-motion="mask"].motion-armed:not(.is-in) {
+  /* Not 100%: IntersectionObserver accounts for clip-path, so a fully
+     clipped element never intersects and would never reveal. A sliver
+     stays visible, like a curtain already lifting. */
+  clip-path: inset(0 0 90% 0);
+  transform: translateY(34px);
+}
+
+[data-motion].is-in {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Once landed, hand the element back to UI timing so hover stays snappy. */
+[data-motion].motion-done {
+  transition:
+    opacity var(--dur-standard) var(--ease-out),
+    transform var(--dur-standard) var(--ease-out),
+    box-shadow var(--dur-standard) var(--ease-out);
+}
+
+/* The eyebrow rule draws as its section arrives. */
+.eyebrow-line {
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-premium) 120ms;
+}
+
+.eyebrow.motion-armed:not(.is-in) .eyebrow-line {
+  transform: scaleX(0);
+}
+
+/*
+ * The hire-for line is underlined by motion: a lime rule draws left to
+ * right under the claim as it lands. Final state is drawn, so no-JS and
+ * reduced-motion readers still see it.
+ */
+.hire-for {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.hire-for::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(220px, 60%);
+  height: 3px;
+  border-radius: 2px;
+  background: var(--lime);
+  transform-origin: left center;
+  transition: transform 720ms var(--ease-premium) 260ms;
+}
+
+.hire-for.motion-armed:not(.is-in)::after {
+  transform: scaleX(0);
+}
+
+/* Cards lift on hover, screenshots breathe inside their frames. */
+@media (hover: hover) and (pointer: fine) {
+  .project-card.motion-done:hover,
+  .lab-entry.motion-done:hover {
+    transform: translateY(-4px);
+  }
+
+  .lab-entry {
+    transition:
+      transform var(--dur-standard) var(--ease-out),
+      box-shadow var(--dur-standard) var(--ease-out);
+  }
+
+  .lab-entry:hover {
+    box-shadow: 0 18px 40px rgba(32, 45, 36, 0.1);
+  }
+}
+
+.project-media img {
+  transition: transform 480ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-media:hover img,
+  .project-media:focus-visible img {
+    transform: scale(1.045);
+  }
+}
+
+.project-media:active {
+  transform: scale(0.995);
+}
+
+.media-hint {
+  transition:
+    opacity var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+/* Proof chips pop after their card lands: the secondary layer. */
+.lab-entry.is-in .lab-proof {
+  animation: chip-pop 420ms var(--ease-out) 200ms both;
+}
+
+@keyframes chip-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/*
+ * Filter remounts re-enter with @starting-style, gated on the motion
+ * system being live so first paint is never double-animated. Transitions
+ * retarget mid-flight, so rapid filtering never restarts from zero.
+ */
+html[data-motion-ready] .projects-grid .project-card {
+  transition:
+    opacity 380ms var(--ease-out),
+    transform 380ms var(--ease-out),
+    box-shadow var(--dur-standard) var(--ease-out);
+}
+
+@starting-style {
+  html[data-motion-ready] .projects-grid .project-card {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+}
+
+/* Buttons answer the press. */
+.btn {
+  transition:
+    background var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out),
+    border-color var(--dur-quick) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn .icon {
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .icon {
+    transform: translate(1px, -1px);
+  }
+}
+
+.filter-btn,
+.project-action {
+  transition:
+    color var(--dur-quick) var(--ease-out),
+    background var(--dur-quick) var(--ease-out),
+    box-shadow var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.filter-btn:active,
+.project-action:active {
+  transform: scale(0.97);
+}
+
+/* The modal settles, centered, on the premium curve. */
+.modal[open] {
+  animation: modal-in 260ms var(--ease-premium);
+}
+
+.modal::backdrop {
+  animation: backdrop-in 260ms var(--ease-out);
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Reading toggle: a thumb slides between Plain and Technical instead of
+ * the background teleporting, and the swapped paragraphs crossfade with
+ * a 2px blur mask so the two registers read as one text transforming.
+ * The crossfade only plays after a human switch, never on first paint.
+ */
+.reading-switch {
+  position: relative;
+}
+
+.reading-switch::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 3px #223c2510;
+  transform: translateX(0);
+  transition: transform 240ms var(--ease-in-out);
+}
+
+.reading-switch[data-mode="technical"]::before {
+  transform: translateX(100%);
+}
+
+.reading-switch button {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  transition: color var(--dur-quick) var(--ease-out);
+}
+
+.reading-switch button[aria-pressed="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-reading-switched="true"][data-reading="plain"] [data-plain],
+html[data-reading-switched="true"][data-reading="technical"] [data-tech] {
+  animation: reading-in 260ms var(--ease-out) both;
+}
+
+@keyframes reading-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/*
+ * Reduced motion: final state, pinned. Motion.tsx never arms under
+ * reduced motion; this is the belt to its braces, and the global
+ * kill-switch above still stops every animation and transition.
+ */
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .eyebrow-line,
+  .hire-for::after {
+    transform: none !important;
+  }
+
+  .shop-preview {
+    transform: none !important;
   }
 }

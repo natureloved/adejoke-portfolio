@@ -6,6 +6,7 @@ import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Lab from "@/components/Lab";
+import Motion from "@/components/Motion";
 import Nav from "@/components/Nav";
 import Story from "@/components/Story";
 import Toolkit from "@/components/Toolkit";
@@ -29,6 +30,7 @@ export default function Home() {
       </main>
       <Footer />
       <BackToTop />
+      <Motion />
     </ContactProvider>
   );
 }

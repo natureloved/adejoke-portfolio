@@ -8,10 +8,52 @@ import { DESKTOP, gotoHomeFresh } from "./helpers";
  * the rendered page so the claim is checkable, not aspirational.
  */
 
+
+/**
+ * The hero entrance fades elements in; axe measures contrast on the
+ * rendered pixels, so auditing mid-fade reports the animation, not the
+ * design. Wait for the entrance to settle, then audit the final state
+ * every visitor actually reads.
+ */
+async function waitForEntranceSettled(page: import("@playwright/test").Page) {
+  // Motion arms after hydration; before that everything reads as settled
+  // and the polls below would pass vacuously, then axe would audit the
+  // fade itself. Wait for the system to be live first.
+  await expect(page.locator("html")).toHaveAttribute("data-motion-ready", "true", {
+    timeout: 15_000,
+  });
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(
+          () =>
+            document.querySelectorAll(
+              ".hero-copy [data-motion].motion-armed:not(.is-in)",
+            ).length,
+        ),
+      { timeout: 15_000 },
+    )
+    .toBe(0);
+  // is-in lands at reveal start; the last stat still has its stagger
+  // delay plus the reveal duration to run. Poll the pixels axe reads.
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll(".hero-copy [data-motion]")].every(
+            (el) => getComputedStyle(el).opacity === "1",
+          ),
+        ),
+      { timeout: 15_000 },
+    )
+    .toBe(true);
+}
+
 test.describe("axe: no violations", () => {
   test("desktop renders with zero axe violations", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
+    await waitForEntranceSettled(page);
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
@@ -30,8 +72,10 @@ test.describe("axe: no violations", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
+    await waitForEntranceSettled(page);
     await page.locator("[data-case-opener='drawbound']").click();
     await expect(page.locator("dialog.case-modal")).toBeVisible();
+    await page.waitForTimeout(400);
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])

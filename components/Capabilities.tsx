@@ -26,9 +26,9 @@ export default function Capabilities() {
               </p>
             </div>
 
-            <div>
+            <div data-motion-group>
               {WHAT_I_DO.map((s, i) => (
-                <div className="service-item" key={s.title}>
+                <div className="service-item" key={s.title} data-motion="rise">
                   <span className="service-icon" aria-hidden="true">
                     <Icon name={ICONS[i]} />
                   </span>
@@ -62,16 +62,16 @@ export default function Capabilities() {
             <SectionTitle id="processHeading">
               A process you can <em>hold me to.</em>
             </SectionTitle>
-            <p className="section-description">
+            <p className="section-description" data-motion="rise" data-motion-delay="120">
               Four steps. No jargon, no mystery, and a written record of the decisions at each
               one.
             </p>
           </div>
         </div>
 
-        <ol className="process-grid">
+        <ol className="process-grid" data-motion-group>
           {PROCESS.map((p, i) => (
-            <li className="process-step" key={p.title}>
+            <li className="process-step" key={p.title} data-motion="rise">
               <span className="step-number" aria-hidden="true">
                 {p.step}
               </span>

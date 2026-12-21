@@ -36,7 +36,7 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <p className={`eyebrow ${className}`.trim()} id={id}>
+    <p className={`eyebrow ${className}`.trim()} id={id} data-motion="fade">
       <span className="eyebrow-line" aria-hidden="true" />
       {children}
     </p>
@@ -53,7 +53,7 @@ export function SectionTitle({
   className?: string;
 }) {
   return (
-    <h2 id={id} className={`section-title ${className}`.trim()}>
+    <h2 id={id} className={`section-title ${className}`.trim()} data-motion="rise">
       {children}
     </h2>
   );

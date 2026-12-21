@@ -16,11 +16,11 @@ export default function Hero() {
       <div className="hero-copy">
         <Eyebrow className="hero-eyebrow">Full-stack &amp; blockchain developer</Eyebrow>
 
-        <h1 id="hero-heading">
+        <h1 id="hero-heading" data-motion="mask" data-motion-delay="90">
           I build software that <em>moves money</em> and saves people work.
         </h1>
 
-        <p className="hero-description">
+        <p className="hero-description" data-motion="rise" data-motion-delay="200">
           I&rsquo;m {SITE.name}, a full-stack and blockchain developer.{" "}
           <strong>
             I design and build software for Bitcoin Layer-2s, on-chain agents, and the
@@ -30,14 +30,14 @@ export default function Hero() {
           check yourself.
         </p>
 
-        <div data-plain className="hero-description">
+        <div data-plain className="hero-description" data-motion="rise" data-motion-delay="260">
           {POSITIONING.plain}
         </div>
-        <div data-tech className="hero-description">
+        <div data-tech className="hero-description" data-motion="rise" data-motion-delay="260">
           {POSITIONING.technical}
         </div>
 
-        <div className="hero-actions">
+        <div className="hero-actions" data-motion="rise" data-motion-delay="320">
           <a className="btn" href="#work">
             See the work
             <Icon name="i-arrow-down" />
@@ -51,7 +51,7 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="hero-actions" style={{ marginTop: 18 }}>
+        <div className="hero-actions" style={{ marginTop: 18 }} data-motion="rise" data-motion-delay="380">
           <ReadingToggle />
           {/*
             The switch used to sit here unlabelled. "Plain" and "Technical"
@@ -66,12 +66,15 @@ export default function Hero() {
           </span>
         </div>
 
-        <dl className="hero-stats">
-          {HERO_PROOF.map((item) => (
-            <div key={item.label}>
-              <dd>{item.value}</dd>
-              <dt>{item.label}</dt>
-              <dd className="stat-note">{item.note}</dd>
+        <dl className="hero-stats" data-motion-group>
+          {HERO_PROOF.map((item, i) => (
+            <div key={item.label} data-motion="rise" data-motion-delay={440 + i * 60}>
+              <dd aria-hidden="true" data-count={item.value}>{item.value}</dd>
+              <dt>
+                <span aria-hidden="true">{item.label}</span>
+                <span className="sr-only">{`${item.value} ${item.label}`}</span>
+              </dt>
+              <dd className="stat-note" aria-hidden="true">{item.note}</dd>
             </div>
           ))}
         </dl>
@@ -81,7 +84,7 @@ export default function Hero() {
         <div className="art-board" />
         <span className="art-label">REAL CODE. REAL DEPLOYMENTS.</span>
 
-        <div className="browser-window">
+        <div className="browser-window" data-motion="settle" data-motion-delay="160">
           <div className="browser-chrome">
             <div className="window-dots">
               <i />
@@ -104,7 +107,7 @@ export default function Hero() {
           />
         </div>
 
-        <div className="deploy-card">
+        <div className="deploy-card" data-motion="rise" data-motion-delay="340">
           <span className="deploy-check">
             <Icon name="i-check" />
           </span>
@@ -114,7 +117,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="code-card">
+        <div className="code-card" data-motion="rise" data-motion-delay="430">
           <div className="code-header">
             <i />
             loan-health.ts
@@ -132,7 +135,7 @@ export default function Hero() {
           </pre>
         </div>
 
-        <div className="art-note">
+        <div className="art-note" data-motion="fade" data-motion-delay="520">
           <svg className="note-arrow" viewBox="0 0 65 36">
             <path d="M52 32C58 13 32 1 8 11m0 0 9-1M8 11l6 7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

@@ -83,13 +83,24 @@ test.describe("lab builds", () => {
     // keeps this honest - a project added or removed without touching the
     // hero stat fails here instead of the site quietly advertising a
     // number that is no longer true.
+    // The numbers count up to their real values on arrival, so poll for
+    // the settled text rather than reading mid-animation. The assertion
+    // is unchanged: the page must end on exactly these figures.
+    await expect
+      .poll(
+        async () =>
+          page.locator(".hero-stats div").evaluateAll((els) =>
+            els.map((el) => el.querySelector("dd")?.textContent ?? ""),
+          ),
+        { timeout: 5_000 },
+      )
+      .toEqual(["311", "9", "8"]);
     const heroStats = await page.locator(".hero-stats div").evaluateAll((els) =>
       els.map((el) => ({
         value: el.querySelector("dd")?.textContent ?? "",
-        label: el.querySelector("dt")?.textContent ?? "",
+        label: el.querySelector("dt span[aria-hidden]")?.textContent ?? "",
       })),
     );
-    expect(heroStats.map((s) => s.value)).toEqual(["311", "9", "8"]);
     expect(heroStats.map((s) => s.label)).toEqual([
       "automated tests",
       "live demos",
@@ -354,17 +365,15 @@ test.describe("lab cards link to their live demos", () => {
     for (const card of cards) {
       const source = card.links.find((l) => /Source/i.test(l.text));
 
-      // A live demo is expected wherever one exists. SatsLoom is the
-      // exception: it settles real BOLT11 invoices against a local signet
-      // Lightning node, so there is no public URL to link, and its Source
-      // link is the primary action on the card.
+      // A live demo is expected wherever one exists. All three featured
+      // builds have one now: SatsLoom shipped its live mode to a public
+      // URL, so it links Live like the others instead of Source only.
       const live = card.links.find((l) => /Live/i.test(l.text));
       const repo = card.links.find((l) => /Source/i.test(l.text));
+      expect(live, `${card.name} has no Live link`).toBeTruthy();
+      expect(live!.href).toMatch(/^https:\/\//);
       if (card.name === "SatsLoom") {
-        expect(live, "SatsLoom has no deployment to link").toBeFalsy();
-      } else {
-        expect(live, `${card.name} has no Live link`).toBeTruthy();
-        expect(live!.href).toMatch(/^https:\/\//);
+        expect(live!.href).toBe("https://satsloom.vercel.app");
       }
 
       expect(source, `${card.name} has no Source link`).toBeTruthy();
