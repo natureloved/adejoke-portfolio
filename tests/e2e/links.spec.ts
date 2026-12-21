@@ -118,24 +118,19 @@ test.describe("images", () => {
     expect(broken).toEqual([]);
   });
 
-  test("hero screenshot is a real capture, not a placeholder", async ({ page }) => {
+  test("hero art is a live preview of the flagship, not a mock", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // next/image serves an optimised derivative, so naturalWidth is the
-    // resized width, not the source. The claim under test is that the image is
-    // a genuine capture rather than a blank or tiny placeholder, so assert on
-    // the aspect ratio and that it decoded at a usable size.
-    const shot = page.locator(".hero-art .browser-shot");
-    await expect(shot).toBeVisible();
-    const dims = await shot.evaluate((el: HTMLImageElement) => ({
-      w: el.naturalWidth,
-      h: el.naturalHeight,
-    }));
-    expect(dims.w).toBeGreaterThan(500);
-    expect(dims.h).toBeGreaterThan(300);
-    // drawbound.webp is 1200x750; the optimised copy keeps the same ratio.
-    expect(dims.w / dims.h).toBeCloseTo(1200 / 750, 1);
+    // The largest visual on the page is evidence: the SatsLoom router
+    // itself, embedded in the art board's browser window. It mounts
+    // after the splash lifts (?splash=0 here, so at once), is out of
+    // the tab order, and never intercepts a click.
+    const frame = page.locator(".hero-art iframe.live-preview-iframe");
+    await expect(frame).toHaveCount(1, { timeout: 10_000 });
+    await expect(frame).toHaveAttribute("src", "https://satsloom.vercel.app");
+    await expect(frame).toHaveAttribute("title", "Live preview of SatsLoom");
+    await expect(frame).toHaveAttribute("tabindex", "-1");
   });
 });
 

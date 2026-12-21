@@ -73,7 +73,7 @@ test.describe("axe: no violations", () => {
     await gotoHomeFresh(page);
 
     await waitForEntranceSettled(page);
-    await page.locator("[data-case-opener='drawbound']").click();
+    await page.locator("[data-case-opener='satsloom']").click();
     await expect(page.locator("dialog.case-modal")).toBeVisible();
     await page.waitForTimeout(400);
 

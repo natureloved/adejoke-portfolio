@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FLAGSHIPS, LAB, type Flagship } from "@/data/work";
-import ShopPreview from "./ShopPreview";
+import LivePreview from "./LivePreview";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
 const FILTERS = [
@@ -83,14 +83,27 @@ function CaseDialog({
             <p className="case-subtitle">{project.headline}</p>
           </div>
 
-          <Image
-            className="case-shot"
-            src={project.shot.src}
-            alt={project.shot.alt}
-            width={1200}
-            height={750}
-            sizes="(max-width: 850px) 100vw, 810px"
-          />
+          {/*
+            The case study opens with the same evidence as the card: the
+            live site itself where framing is allowed, a real screenshot
+            where it is not (Acadex refuses embedding).
+          */}
+          {project.preview && project.links.live ? (
+            <LivePreview
+              url={project.links.live}
+              name={project.name}
+              className="case-preview"
+            />
+          ) : project.shot ? (
+            <Image
+              className="case-shot"
+              src={project.shot.src}
+              alt={project.shot.alt}
+              width={1200}
+              height={750}
+              sizes="(max-width: 850px) 100vw, 810px"
+            />
+          ) : null}
 
           <div className="case-main">
             <p className="case-lead">{project.problem}</p>
@@ -305,7 +318,12 @@ export default function Work() {
               </a>
             </div>
             </div>
-            <ShopPreview />
+            <LivePreview
+              url={shop.live!}
+              name={shop.name}
+              loadingNote="The live shop loads here as you reach it."
+              parallax={0.035}
+            />
           </article>
         );
       })()}
@@ -313,24 +331,39 @@ export default function Work() {
       <div className="projects-grid" data-motion-group>
         {shown.map((p) => (
           <article className="project-card" key={p.id} data-motion="rise">
-            <button
-              type="button"
-              className="project-media"
-              onClick={() => open(p)}
-              aria-label={`Read the ${p.name} case study`}
-            >
-              <Image
-                src={p.shot.src}
-                alt={p.shot.alt}
-                width={1200}
-                height={750}
-                sizes="(max-width: 600px) 100vw, (max-width: 780px) 50vw, 380px"
-              />
-              <span className="media-hint">
-                Read the case study
-                <Icon name="i-arrow-up-right" />
-              </span>
-            </button>
+            {/*
+              Card media is the live site itself where framing is
+              allowed, a real screenshot where it is not. The media is
+              a div with an overlay button, not a button wrapping the
+              preview: an iframe inside a button is invalid nesting.
+              The preview is pointer-events: none, so the overlay
+              button receives every click and the hint still slides
+              up on hover and focus.
+            */}
+            <div className="project-media">
+              {p.preview && p.links.live ? (
+                <LivePreview url={p.links.live} name={p.name} className="card-preview" />
+              ) : p.shot ? (
+                <Image
+                  src={p.shot.src}
+                  alt={p.shot.alt}
+                  width={1200}
+                  height={750}
+                  sizes="(max-width: 600px) 100vw, (max-width: 780px) 50vw, 380px"
+                />
+              ) : null}
+              <button
+                type="button"
+                className="media-open"
+                onClick={() => open(p)}
+                aria-label={`Read the ${p.name} case study`}
+              >
+                <span className="media-hint">
+                  Read the case study
+                  <Icon name="i-arrow-up-right" />
+                </span>
+              </button>
+            </div>
 
             <div className="project-meta">
               <span>{p.role}</span>

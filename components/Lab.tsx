@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { LAB } from "@/data/work";
+import LivePreview from "./LivePreview";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
 /*
@@ -8,8 +10,15 @@ import { Eyebrow, Icon, SectionTitle } from "./ui";
  * shows nine in total and every one earns its place. ELARSAGE GADGETS is
  * in the data file for the resume generator but renders as the live-shop
  * callout in Work, not here. See docs/hire-for-cut-design-contract.md.
+ *
+ * Cynex and NutCheck show live previews of their deployments, the same
+ * treatment as the ELARSAGE callout. DrawBound dropped here from the
+ * flagships on 2026-12-21 and its site refuses framing
+ * (frame-ancestors 'none'), so its card carries a real screenshot and
+ * says so in the caption. See
+ * docs/satsloom-flagship-previews-design-contract.md.
  */
-const FEATURED_IDS = ["cynex", "satsloom", "nutcheck"] as const;
+const FEATURED_IDS = ["cynex", "nutcheck", "drawbound"] as const;
 const FEATURED = FEATURED_IDS.map((id) => LAB.find((l) => l.id === id)!);
 
 function LabActions({ live, repo }: { live?: string; repo?: string }) {
@@ -52,9 +61,9 @@ export default function Lab() {
           </SectionTitle>
           <p className="section-description" data-motion="rise" data-motion-delay="120">
             Three more builds, each carrying proof a visitor can check:
-            receipts on chain, tests passing, a live mode that shipped.
-            Their testnet and signet status is stated on each card, in the
-            open.
+            receipts on chain, tests passing, a live fixture that states
+            its limits. Their testnet and signet status is stated on each
+            card, in the open.
           </p>
         </div>
       </div>
@@ -67,9 +76,32 @@ export default function Lab() {
             key={l.id}
             data-live={l.live ? "true" : "false"}
           >
-            <span className="project-status">
-              <span className="project-status-text">{l.live ? "Live" : "Source only"}</span>
-            </span>
+            {/*
+              The preview chrome carries the Live signal, so the status
+              pill only renders on the screenshot card, where nothing
+              else says it. The pill and data-live must agree.
+            */}
+            {l.preview && l.live ? (
+              <LivePreview url={l.live} name={l.name} className="lab-preview" />
+            ) : l.shot ? (
+              <figure className="lab-shot">
+                <Image
+                  src={l.shot.src}
+                  alt={l.shot.alt}
+                  width={1200}
+                  height={750}
+                  sizes="(max-width: 600px) 100vw, (max-width: 780px) 50vw, 380px"
+                />
+                <figcaption>{l.shot.caption}</figcaption>
+                <span className="project-status">
+                  <span className="project-status-text">{l.live ? "Live" : "Source only"}</span>
+                </span>
+              </figure>
+            ) : (
+              <span className="project-status">
+                <span className="project-status-text">{l.live ? "Live" : "Source only"}</span>
+              </span>
+            )}
 
             <h3 className="project-title">{l.name}</h3>
             <p className="lab-proof-row">

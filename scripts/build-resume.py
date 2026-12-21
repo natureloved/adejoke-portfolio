@@ -449,7 +449,8 @@ def verify(output: Path) -> None:
         ("first-year radiography", "the current field of study"),
         ("rastadev_", "the corrected social handle"),
         ("github.com/natureloved", "the repository link"),
-        ("drawbound", "a flagship project"),
+        ("satsloom", "a flagship project"),
+        ("drawbound", "a lab project"),
         ("nutcheck", "a lab project"),
     ]
     for term, why in required:
@@ -486,7 +487,7 @@ def build() -> None:
 
     # The site's own numbers: live demos, open-source projects, tests.
     # Read from HERO_PROOF specifically - the same value/label pattern also
-    # appears in each flagship's `proof` array and in the DrawBound case
+    # appears in each flagship's `proof` array and in the SatsLoom case
     # study, so an unscoped read would pull in the wrong figures.
     hero_stats = parse_hero_stats()
     drive_title, drive_body, drive_close = parse_story_drive()

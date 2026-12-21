@@ -43,9 +43,9 @@ export const POSITIONING = {
 
 export const HERO_PROOF = [
   {
-    value: "311",
+    value: "436",
     label: "automated tests",
-    note: "in the flagship credit protocol",
+    note: "in the flagship merchant router",
   },
   {
     value: "9",
@@ -63,12 +63,12 @@ export const WHAT_I_DO = [
   {
     title: "Web apps people actually finish using",
     body: "Interfaces, auth, roles, payments, notifications, audit trails. Shipped end to end, not a prototype that stops at the login screen.",
-    examples: "Acadex / exam scheduling · DrawBound / credit",
+    examples: "Acadex / exam scheduling · SatsLoom / merchant settlement",
   },
   {
     title: "Smart contracts and the rails around them",
     body: "Bitcoin L2, EVM, Starknet and Canton. The contract, the indexer, the relayer, the dashboard: the boring parts that make it real.",
-    examples: "DrawBound / L2 credit · Verdict / escrow court",
+    examples: "SatsLoom / settlement router · Verdict / escrow court",
   },
   {
     title: "AI that is accountable for what it does",

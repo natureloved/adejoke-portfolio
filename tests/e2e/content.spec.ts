@@ -3,7 +3,7 @@ import { DESKTOP, expectNoHorizontalOverflow, gotoHomeFresh } from "./helpers";
 
 /**
  * Data integrity. The site claims "no project described without a live demo or
- * a repository" and states hard numbers (311 tests, 9 demos, 8 repos). Those
+ * a repository" and states hard numbers (436 tests, 9 demos, 8 repos). Those
  * are checkable against the content files and the rendered page, so they get
  * asserted rather than taken on trust.
  */
@@ -13,7 +13,7 @@ test.describe("flagship case studies", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    await page.locator("[data-case-opener='drawbound']").click();
+    await page.locator("[data-case-opener='satsloom']").click();
     const dialog = page.locator("dialog.case-modal");
 
     // Five flagships, each with both links, verified inside the dialog where
@@ -21,7 +21,7 @@ test.describe("flagship case studies", () => {
     const ids = await page.evaluate(() =>
       [...document.querySelectorAll("[data-case-opener]")].map((el) => el.getAttribute("data-case-opener")),
     );
-    expect(ids).toEqual(["drawbound", "acadex", "voz", "lighnib", "verdict"]);
+    expect(ids).toEqual(["satsloom", "acadex", "voz", "lighnib", "verdict"]);
 
     for (const id of ids) {
       await page.keyboard.press("Escape");
@@ -43,9 +43,9 @@ test.describe("flagship case studies", () => {
     // The flagship proof numbers appear in the dialog as value/label pairs.
     // This asserts the label exists next to the value, which is what makes the
     // number checkable.
-    await page.locator("[data-case-opener='drawbound']").click();
+    await page.locator("[data-case-opener='satsloom']").click();
     const dialog = page.locator("dialog.case-modal");
-    await expect(dialog).toContainText("311");
+    await expect(dialog).toContainText("436");
     await expect(dialog).toContainText("unit and integration tests");
   });
 });
@@ -78,8 +78,10 @@ test.describe("lab builds", () => {
     // ELARSAGE live-shop callout, and 3 lab builds. 8 are open-source:
     // ELARSAGE's repository is private, so it is the one entry with no
     // Source link. 9 live demos: every project on the page links to a
-    // deployment that loads, SatsLoom included since its public site went
-    // up (verified 200 on 2026-12-21). Deriving rather than hardcoding
+    // deployment that loads, DrawBound included since its public fixture
+    // went up (verified 200 on 2026-12-21). The tests figure is the
+    // flagship merchant router's suite, 436, since SatsLoom was promoted
+    // over DrawBound on 2026-12-21. Deriving rather than hardcoding
     // keeps this honest - a project added or removed without touching the
     // hero stat fails here instead of the site quietly advertising a
     // number that is no longer true.
@@ -94,7 +96,7 @@ test.describe("lab builds", () => {
           ),
         { timeout: 5_000 },
       )
-      .toEqual(["311", "9", "8"]);
+      .toEqual(["436", "9", "8"]);
     const heroStats = await page.locator(".hero-stats div").evaluateAll((els) =>
       els.map((el) => ({
         value: el.querySelector("dd")?.textContent ?? "",
@@ -161,17 +163,17 @@ test.describe("glossary links", () => {
 
     // Gloss links were defined but never used, which made the plain register
     // stop being self-sufficient the moment a reader met a word like
-    // "collateral". This asserts the link exists and resolves to a real
+    // "settlement". This asserts the link exists and resolves to a real
     // glossary entry.
-    await page.locator("[data-case-opener='drawbound']").click();
+    await page.locator("[data-case-opener='satsloom']").click();
     const dialog = page.locator("dialog.case-modal");
     const link = dialog.locator("a.glossary-link[href^='#faq-']").first();
     await expect(link).toBeVisible();
-    await expect(link).toHaveText("collateral");
+    await expect(link).toHaveText("Settlement");
 
     const target = await link.getAttribute("href");
     await expect(page.locator(target!)).toHaveCount(1);
-    await expect(page.locator(target!)).toContainText("Something you lock up as a promise");
+    await expect(page.locator(target!)).toContainText("The moment money actually lands");
   });
 });
 
@@ -366,14 +368,14 @@ test.describe("lab cards link to their live demos", () => {
       const source = card.links.find((l) => /Source/i.test(l.text));
 
       // A live demo is expected wherever one exists. All three featured
-      // builds have one now: SatsLoom shipped its live mode to a public
-      // URL, so it links Live like the others instead of Source only.
+      // builds have one: DrawBound dropped to the lab with its live
+      // fixture, so it links Live like the others instead of Source only.
       const live = card.links.find((l) => /Live/i.test(l.text));
       const repo = card.links.find((l) => /Source/i.test(l.text));
       expect(live, `${card.name} has no Live link`).toBeTruthy();
       expect(live!.href).toMatch(/^https:\/\//);
-      if (card.name === "SatsLoom") {
-        expect(live!.href).toBe("https://satsloom.vercel.app");
+      if (card.name === "DrawBound") {
+        expect(live!.href).toBe("https://drawbound-eight.vercel.app");
       }
 
       expect(source, `${card.name} has no Source link`).toBeTruthy();
@@ -398,18 +400,23 @@ test.describe("lab cards link to their live demos", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
+    // The signal moved with the previews: a framed card says "Live
+    // preview" in its browser chrome, the screenshot card keeps the
+    // status pill. Either way the word and data-live must agree, or
+    // the section lies.
     const statuses = await page.evaluate(() =>
       [...document.querySelectorAll("#lab .lab-entry")].map((c) => ({
         live: c.getAttribute("data-live"),
         text:
-          c.querySelector(".project-status-text")?.textContent?.trim() ?? "",
+          c.querySelector(".project-status-text")?.textContent?.trim() ??
+          c.querySelector(".live-preview-live")?.textContent?.trim() ??
+          "",
       })),
     );
     expect(statuses.length).toBeGreaterThan(0);
     for (const s of statuses) {
-      expect(["Live", "Source only"]).toContain(s.text);
-      // The word and the data attribute must agree, or the section lies.
-      expect(s.live).toBe(s.text === "Live" ? "true" : "false");
+      expect(["Live", "Live preview", "Source only"]).toContain(s.text);
+      expect(s.live).toBe(s.text.startsWith("Live") ? "true" : "false");
     }
   });
 
@@ -613,7 +620,7 @@ test.describe("questions section layout", () => {
     // Restructuring moved the glossary into its own column. The ids on the
     // entries are what `Gloss` points at from a case study, so they have to
     // survive the layout change.
-    await page.locator("[data-case-opener='drawbound']").click();
+    await page.locator("[data-case-opener='satsloom']").click();
     const link = page.locator("dialog.case-modal a.glossary-link").first();
     const href = await link.getAttribute("href");
     expect(href).toMatch(/^#faq-/);

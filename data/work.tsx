@@ -30,7 +30,14 @@ export interface Flagship {
     how: { title: string; body: string }[];
     hard: string[];
   };
-  shot: { src: string; alt: string; caption: string };
+  /**
+   * A real screenshot, for builds whose live site refuses framing
+   * (Acadex sends X-Frame-Options: DENY). Frameable builds set
+   * `preview` instead and show the live site itself.
+   */
+  shot?: { src: string; alt: string; caption: string };
+  /** The live site allows embedding, so cards show a live preview. */
+  preview?: boolean;
   links: { live?: string; liveLabel?: string; repo?: string };
   accent: string;
   category: "Protocol" | "Product" | "Agent";
@@ -56,71 +63,75 @@ export interface LabItem {
   proof?: string;
   /** A joint build: the tagline names the partner, the badge flags it. */
   joint?: boolean;
+  /** The live site allows embedding, so the card shows a live preview. */
+  preview?: boolean;
+  /**
+   * A real screenshot for a build whose live site refuses framing
+   * (DrawBound sends frame-ancestors 'none').
+   */
+  shot?: { src: string; alt: string; caption: string };
   /** One-sentence line. Kept for the resume and the ELARSAGE callout. */
   short?: string;
 }
 
 export const FLAGSHIPS: Flagship[] = [
   {
-    id: "drawbound",
+    id: "satsloom",
     number: "01",
-    name: "DrawBound",
+    name: "SatsLoom",
     year: "2026",
-    role: "Protocol & full-stack engineer",
-    context: "Self-initiated. The most technically demanding build in this list.",
-    headline: "Borrow against your Bitcoin without ever handing it over.",
+    role: "Product & Lightning engineer",
+    context: "Self-initiated. A merchant payments product, live on Tachi signet.",
+    headline: "A merchant till that only credits payments it can prove.",
     problem: (
       <>
-        Lending against crypto normally means handing your Bitcoin to a contract and trusting it.
-        If the contract is wrong, or the price feed behind it goes stale,{" "}
-        <Gloss term="Collateral">collateral</Gloss> can be taken while the loan is still healthy.
-        DrawBound re-checks the proof of health on every action, and there is always a way out.
+        A shop taking Bitcoin payments has a trust problem: a customer shows a screenshot, the
+        merchant cannot tell a settled payment from a picture of one, and the money either
+        arrived or it did not. <Gloss term="Settlement">Settlement</Gloss> is the moment money
+        actually lands and cannot be reversed. SatsLoom issues the invoice itself and credits a
+        payment only when settlement is proven, never when it is claimed.
       </>
     ),
     does: [
-      "You lock Bitcoin into a vault that stays under your control. No company holds it.",
-      "Every borrow, repay and withdrawal needs a fresh loan-health proof. Stale or unhealthy evidence means no new borrowing.",
-      "Repaying and withdrawing stay open even when a draw is frozen, and the same request can never execute twice.",
-      "A draw pays out to your own key, never to a vault address nobody can spend from.",
+      "A merchant creates an invoice and SatsLoom issues a real BOLT11 invoice from its own Lightning node.",
+      "A payment is credited only when the node reveals a preimage that hashes to the invoice's payment hash. A screenshot credits nothing.",
+      "Live mode splits real invoices from simulation-only routes, so a demo can never be mistaken for a settled payment.",
+      "Merchant accounts are live, and the whole flow runs on Tachi signet, labelled as such.",
     ],
     proof: [
-      { value: "311", label: "unit and integration tests" },
-      { value: "5", label: "verification scripts: typecheck, lint, test, build, end-to-end smoke" },
-      { value: "0", label: "custodians between you and your Bitcoin" },
+      { value: "436", label: "unit and integration tests" },
+      { value: "BOLT11", label: "real invoices issued on its own Lightning node" },
+      { value: "0", label: "payments credited on a screenshot or a claim" },
     ],
     tech: {
-      stack: ["TypeScript", "Next.js", "SatVM", "Tachi signet", "BIP-340", "HAT/RIP"],
+      stack: ["TypeScript", "Fastify", "LND", "Lightning", "Tachi signet"],
       how: [
         {
-          title: "The session never leaves your device",
-          body: "The browser generates a throwaway Schnorr keypair. The private key is never sent anywhere; the server only ever sees a public key, a session token, and a signature it can verify.",
+          title: "The preimage is the receipt",
+          body: "Every invoice carries a payment hash. The payment counts only when the Lightning node reveals the preimage that hashes to it, so crediting is a cryptographic check, not a status flag someone can flip.",
         },
         {
-          title: "A signed, canonical message per action",
-          body: "Every draw, repay and unlock signs a fixed-format string: position, vault, action, amount and nonce, so the server can verify intent without ever holding a key that could move funds.",
+          title: "Live and simulation never mix",
+          body: "Live mode splits real invoices from simulation-only routes at the routing layer. A simulated payment cannot reach the ledger a real one settles into, and the interface labels which is which.",
         },
         {
-          title: "The covenant is re-evaluated every time",
-          body: "A HAT/RIP-shaped loan-health proof authorises each credit transition. Unhealthy or stale evidence freezes new draws while repayment and the unilateral exit path stay open.",
+          title: "Self-hosted, end to end",
+          body: "The router, the node and the merchant accounts are one self-hosted product rather than a wrapper around someone else's payment API, so the proof chain from invoice to credit stays inside one system.",
         },
       ],
       hard: [
-        "Reconciling asynchronous block confirmation between SatVM execution and Bitcoin signet settlement.",
-        "Making signed requests safely replayable: an idempotency fingerprint of position, action, amount and nonce, so old signatures are permanently stale after use.",
-        "Keeping the session honest about what it proves: it authenticates the browser session, while actual vault ownership is enforced at the chain level in live mode.",
+        "Keeping the honest edges visible: merchant accounts have no verification or password reset yet, and the product says so instead of hiding it.",
+        "Wallet paths that do not exist are not claimed: merchant Xverse was removed and customer Xverse is blocked upstream, so checkout does not pretend otherwise.",
+        "Signet, not mainnet: real invoices and real preimage checks on a practice network, labelled plainly until there is mainnet evidence to claim.",
       ],
     },
-    shot: {
-      src: "/shots/drawbound.webp",
-      alt: "DrawBound's vault terminal: a fixture rehearsal screen with connect, draw, repay and unlock controls.",
-      caption: "The live vault terminal on Tachi signet, the actual self-custodial session flow.",
-    },
+    preview: true,
     links: {
-      live: "https://drawbound-eight.vercel.app/vault",
-      liveLabel: "Open the vault terminal",
-      repo: "https://github.com/natureloved/DrawBound",
+      live: "https://satsloom.vercel.app",
+      liveLabel: "Open the router",
+      repo: "https://github.com/natureloved/SatsLoom",
     },
-    accent: "#00f076",
+    accent: "#f59e0b",
     category: "Protocol",
   },
   {
@@ -238,6 +249,7 @@ export const FLAGSHIPS: Flagship[] = [
       alt: "Voz interface showing the 'Speak. Send. Heard.' headline with wallet connection and history tabs.",
       caption: "Voz: speak to send, and hear it back in the recipient's language.",
     },
+    preview: true,
     links: {
       live: "https://voz-three.vercel.app",
       liveLabel: "Try the flow",
@@ -300,6 +312,7 @@ export const FLAGSHIPS: Flagship[] = [
       alt: "Lighnib home page: a dark card reading 'Lighnib, the login is the spending permission, your wallet is the key', with the trust problem explained below.",
       caption: "The Lighnib home page: the login is the spending permission.",
     },
+    preview: true,
     links: {
       live: "https://lighnib.vercel.app/",
       liveLabel: "Open the demo",
@@ -361,6 +374,7 @@ export const FLAGSHIPS: Flagship[] = [
       alt: "Verdict home page: 'Three bonded strangers rule. The loser pays.', live on mainnet, with the settled first case file beside it.",
       caption: "Verdict, live on Tari mainnet: the first ruling, settled, beside the pitch.",
     },
+    preview: true,
     links: {
       live: "https://verdict-tari.vercel.app/",
       liveLabel: "Open the court",
@@ -373,31 +387,6 @@ export const FLAGSHIPS: Flagship[] = [
 
 export const LAB: LabItem[] = [
   {
-    id: "satsloom",
-    name: "SatsLoom",
-    year: "2026",
-    tagline:
-      "A merchant payment product on Bitcoin signet that issues real BOLT11 invoices on its own Lightning node and credits a payment only when the node reveals a preimage that hashes to the invoice's payment hash. Live mode splits real invoices from simulation-only routes, and merchant accounts are live. 436 tests pass.",
-    stack: ["TypeScript", "Fastify", "LND", "Lightning", "Tachi signet"],
-    proof: "436 tests, live mode",
-    note: "Live mode · 436 tests · signet",
-    live: "https://satsloom.vercel.app",
-    repo: "https://github.com/natureloved/SatsLoom",
-    category: "Protocol",
-  },
-  {
-    id: "elarsage",
-    name: "ELARSAGE GADGETS",
-    year: "2026",
-    tagline:
-      "A gadget shop for a real storefront in Computer Village, Ikeja. Guests browse and check out without an account, the order reaches the shop on WhatsApp, and a printable receipt with the device IMEI waits behind the admin.",
-    stack: ["Next.js 16", "TypeScript", "Prisma", "Supabase"],
-    short: "A gadget shop for a real storefront in Computer Village, Ikeja. Guests check out without an account.",
-    note: "Client build · live shop",
-    live: "https://elarsage-gadgets.vercel.app",
-    category: "Product",
-  },
-  {
     id: "cynex",
     name: "Cynex",
     year: "2026",
@@ -406,6 +395,7 @@ export const LAB: LabItem[] = [
     stack: ["Rust", "NEAR", "TypeScript", "Intel TDX", "VRF"],
     proof: "41 receipts verified",
     joint: true,
+    preview: true,
     note: "NEAR testnet · Lane B",
     live: "https://cynex-nine.vercel.app",
     repo: "https://github.com/Jayanng/Cynex",
@@ -420,10 +410,41 @@ export const LAB: LabItem[] = [
     stack: ["TypeScript", "Cashu", "Node"],
     proof: "293 tests",
     joint: true,
+    preview: true,
     note: "Nut November 2026 · submitted, winners pending",
     live: "https://nutcheck.vercel.app",
     repo: "https://github.com/Jayanng/nutcheck",
     category: "Tooling",
+  },
+  {
+    id: "drawbound",
+    name: "DrawBound",
+    year: "2026",
+    tagline:
+      "Borrow against your Bitcoin without ever handing it over. A self-custodial credit protocol on Tachi signet where every draw, repay and unlock needs a fresh loan-health proof, and a draw pays out to your own key, never to a vault address nobody can spend from. 311 tests pass. Honest limits: the live fixture's DRAW is a proof-gated self-transfer, not lender credit, and live UNLOCK is unproven.",
+    stack: ["TypeScript", "Next.js", "SatVM", "Tachi signet", "BIP-340"],
+    proof: "311 tests",
+    note: "Tachi signet · live fixture",
+    shot: {
+      src: "/shots/drawbound.webp",
+      alt: "DrawBound's vault terminal: a fixture rehearsal screen with connect, draw, repay and unlock controls.",
+      caption: "The live vault terminal on Tachi signet. The site refuses framing, so this is a screenshot, not a preview.",
+    },
+    live: "https://drawbound-eight.vercel.app",
+    repo: "https://github.com/natureloved/DrawBound",
+    category: "Protocol",
+  },
+  {
+    id: "elarsage",
+    name: "ELARSAGE GADGETS",
+    year: "2026",
+    tagline:
+      "A gadget shop for a real storefront in Computer Village, Ikeja. Guests browse and check out without an account, the order reaches the shop on WhatsApp, and a printable receipt with the device IMEI waits behind the admin.",
+    stack: ["Next.js 16", "TypeScript", "Prisma", "Supabase"],
+    short: "A gadget shop for a real storefront in Computer Village, Ikeja. Guests check out without an account.",
+    note: "Client build · live shop",
+    live: "https://elarsage-gadgets.vercel.app",
+    category: "Product",
   },
 ];
 

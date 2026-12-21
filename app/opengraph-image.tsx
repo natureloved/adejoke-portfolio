@@ -29,7 +29,7 @@ const LINE = "#dfe4d2";
 const PROOF = [
   { value: "9", label: "live demos" },
   { value: "8", label: "open source" },
-  { value: "311", label: "tests shipped" },
+  { value: "436", label: "tests shipped" },
 ];
 
 /**

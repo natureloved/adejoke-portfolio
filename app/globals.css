@@ -320,10 +320,13 @@ h2 em {
   background: rgba(247, 248, 243, 0.93);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
-  transition: box-shadow 0.2s;
+  transition:
+    box-shadow var(--dur-standard) var(--ease-out),
+    background var(--dur-standard) var(--ease-out);
 }
 
 .site-header.scrolled {
+  background: rgba(247, 248, 243, 0.97);
   box-shadow: 0 4px 20px rgba(32, 45, 36, 0.05);
 }
 
@@ -1192,6 +1195,19 @@ h2 em {
   height: 25px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .tool {
+    transition:
+      transform var(--dur-standard) var(--ease-out),
+      color var(--dur-standard) var(--ease-out);
+  }
+
+  .tool:hover {
+    color: var(--green);
+    transform: translateY(-2px);
+  }
+}
+
 .tool .ts-mark {
   display: flex;
   align-items: flex-end;
@@ -1727,6 +1743,16 @@ h2 em {
   stroke-width: 1.4;
 }
 
+/* The icon settles a beat after its row lands: follow-through, the
+   secondary layer of the capabilities entrance. */
+.service-item .service-icon {
+  transition: transform 420ms var(--ease-out) 160ms;
+}
+
+.service-item.motion-armed:not(.is-in) .service-icon {
+  transform: scale(0.85);
+}
+
 .service-item h3 {
   margin: 1px 0 9px;
   color: #f0f4e9;
@@ -1801,6 +1827,14 @@ h2 em {
   right: -20px;
   top: 23px;
   border-top: 1px dashed #ccd5c1;
+  transform-origin: left center;
+  transition: transform 720ms var(--ease-premium) 240ms;
+}
+
+/* The dashed connector draws behind the steps as they arrive. Final
+   state is drawn for no-JS and reduced-motion readers. */
+.process-step.motion-armed:not(.is-in)::after {
+  transform: scaleX(0);
 }
 
 .step-number {
@@ -2147,6 +2181,28 @@ h2 em {
   letter-spacing: -2px;
   color: #4a663c;
   transform: rotate(-7deg);
+  transition: transform 640ms var(--ease-premium) 120ms;
+}
+
+/* The signature lands like it was just written: a deeper tilt settling
+   to rest as the footer band arrives. */
+.about-signature.motion-armed:not(.is-in) .signature {
+  transform: rotate(-12deg) translateY(6px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-fact {
+    transition:
+      transform var(--dur-standard) var(--ease-out),
+      border-color var(--dur-standard) var(--ease-out),
+      color var(--dur-standard) var(--ease-out);
+  }
+
+  .about-fact:hover {
+    border-color: #b9c7a2;
+    color: var(--green);
+    transform: translateY(-2px);
+  }
 }
 
 .about-signature small {
@@ -2271,8 +2327,71 @@ h2 em {
   width: 16px;
   height: 16px;
   color: #7e8c6e;
-  transition: transform 0.2s;
+  transition: transform var(--dur-standard) var(--ease-premium);
   flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq-item summary:hover {
+    color: var(--green);
+  }
+}
+
+/*
+ * Answers reveal rather than teleport: a short rise and fade on the
+ * standard curve. Native details/summary keeps no-JS and keyboard
+ * behaviour untouched; the animation only plays on open.
+ */
+.faq-item[open] > p {
+  animation: faq-answer-in var(--dur-standard) var(--ease-out) both;
+}
+
+@keyframes faq-answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*
+ * Question groups: hiring first, working together second. The subhead
+ * is the arrangement a phone reader scans by, with its own count so
+ * the grouping reads as designed, not as two lists colliding.
+ */
+.faq-group {
+  margin-top: 26px;
+}
+
+.faq-group:first-of-type {
+  margin-top: 10px;
+}
+
+.faq-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 2px;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.faq-group-count {
+  min-width: 23px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #edf0e4;
+  color: #5f6b55;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .faq-item[open] summary .icon {
@@ -2303,6 +2422,149 @@ h2 em {
   font-size: 13px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+}
+
+/*
+ * The two-fields board replacing the grey-bar desk illustration: two
+ * real panels joined by a spine. The spine draws top to bottom as the
+ * board settles; final state is drawn, so no-JS and reduced-motion
+ * readers see the finished board.
+ */
+.fields-board {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 52px 24px 76px;
+  background:
+    radial-gradient(#c3ceb6 0.75px, transparent 0.75px) 0 0 / 19px 19px,
+    #e9eedf;
+}
+
+.fields-panels {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.field-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid #d8dccb;
+  border-radius: 10px;
+  background: #fbfcf5;
+  box-shadow: 0 10px 24px rgba(43, 68, 35, 0.08);
+}
+
+.field-kicker {
+  color: #5f7449;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.field-panel strong {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+
+.field-panel p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.fields-spine {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.fields-spine-line {
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(#b9c7a2, var(--green));
+  transform-origin: top center;
+  transition: transform 720ms var(--ease-premium) 300ms;
+}
+
+.desk-visual.motion-armed:not(.is-in) .fields-spine-line {
+  transform: scaleY(0);
+}
+
+.fields-spine-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: var(--lime);
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 600px) {
+  /* Taller frame on a phone: the panels carry real sentences now, and
+     the landscape ratio that suited grey bars clips them. Still
+     landscape, still inside the ratio the tests assert. */
+  /* Higher specificity than the fixed-height rule further down the
+     sheet, which sized the old illustration. */
+  .about-foot .desk-visual {
+    aspect-ratio: 520 / 460;
+    height: auto;
+    max-height: none;
+  }
+
+  .fields-board {
+    padding: 44px 12px 66px;
+  }
+
+  .desk-note {
+    left: 12px;
+    bottom: 12px;
+    padding: 8px 11px;
+  }
+
+  .fields-panels {
+    grid-template-columns: 1fr 18px 1fr;
+  }
+
+  .field-panel {
+    padding: 12px 13px;
+  }
+
+  .field-panel strong {
+    font-size: 1.1875rem;
+  }
+
+  .field-panel p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* The second clause is in the section copy around the board; on a
+     phone the panel keeps the short form so nothing clips. */
+  .field-more {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fields-spine-line {
+    transform: none !important;
+  }
 }
 
 /* ---------- Contact ---------- */
@@ -2473,8 +2735,24 @@ h2 em {
   font-size: 13px;
 }
 
+.social-links a {
+  transition:
+    color var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
 .social-links a:hover {
   color: var(--green);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-links a:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.social-links a:active {
+  transform: scale(0.97);
 }
 
 .social-links .icon {
@@ -3810,11 +4088,15 @@ h2 em {
   transform: translateY(6px);
   pointer-events: none;
   transition:
-    opacity 0.2s,
-    transform 0.2s,
-    background 0.2s,
-    color 0.2s,
-    bottom 0.2s;
+    opacity var(--dur-standard) var(--ease-out),
+    transform var(--dur-standard) var(--ease-out),
+    background var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out),
+    bottom var(--dur-standard) var(--ease-out);
+}
+
+.back-to-top:active {
+  transform: scale(0.94);
 }
 
 .back-to-top[data-shown="true"] {
@@ -3971,13 +4253,15 @@ body.splash-open {
   }
 }
 
-/* ---------- Live shop preview ---------- */
+/* ---------- Live previews ---------- */
 
 /*
- * ELARSAGE is the one build with a real shop behind it, so the callout
- * shows the shop itself: a live embed in a browser frame, beside the
- * copy. The frame reserves its aspect box before the iframe mounts, so
- * nothing shifts when it loads.
+ * Every project whose live site allows framing shows the site itself:
+ * a live embed in a browser frame, ELARSAGE first, then the flagship
+ * and lab cards. Acadex and DrawBound refuse embedding and keep real
+ * screenshots. The frame reserves its aspect box before the iframe
+ * mounts, so nothing shifts when it loads. See
+ * docs/satsloom-flagship-previews-design-contract.md.
  */
 .live-shop {
   display: grid;
@@ -3992,13 +4276,13 @@ body.splash-open {
   display: none;
 }
 
-.shop-preview {
+.live-preview {
   min-width: 0;
   transform: translateY(var(--parallax-y, 0px));
   will-change: transform;
 }
 
-.shop-preview-chrome {
+.live-preview-chrome {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -4012,7 +4296,7 @@ body.splash-open {
   color: #5f6a51;
 }
 
-.shop-preview-host {
+.live-preview-host {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -4022,16 +4306,16 @@ body.splash-open {
   text-overflow: ellipsis;
 }
 
-.shop-preview-dot {
+.live-preview-dot {
   flex-shrink: 0;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #729a50;
-  animation: shop-live-pulse 2.4s ease-in-out infinite;
+  animation: live-preview-pulse 2.4s ease-in-out infinite;
 }
 
-@keyframes shop-live-pulse {
+@keyframes live-preview-pulse {
   0%,
   100% {
     opacity: 1;
@@ -4043,7 +4327,7 @@ body.splash-open {
   }
 }
 
-.shop-preview-live {
+.live-preview-live {
   margin-left: auto;
   flex-shrink: 0;
   padding: 2px 8px;
@@ -4054,7 +4338,7 @@ body.splash-open {
   letter-spacing: 0.4px;
 }
 
-.shop-preview-frame {
+.live-preview-frame {
   position: relative;
   aspect-ratio: 1200 / 750;
   overflow: hidden;
@@ -4066,7 +4350,9 @@ body.splash-open {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .live-shop:hover .shop-preview-frame {
+  .live-shop:hover .live-preview-frame,
+  .project-card:hover .card-preview .live-preview-frame,
+  .lab-entry:hover .lab-preview .live-preview-frame {
     box-shadow: 0 26px 60px rgba(32, 45, 36, 0.16);
   }
 }
@@ -4077,13 +4363,20 @@ body.splash-open {
  * iframe is rendered taller than the frame, so the pan never reveals
  * an edge. Ambient layer only; it never demands attention.
  */
-.shop-preview-pan {
+.live-preview-pan {
   position: absolute;
   inset: 0;
-  animation: shop-pan 16s ease-in-out infinite alternate;
+  animation: live-preview-pan 16s ease-in-out infinite alternate;
 }
 
-@keyframes shop-pan {
+/* Off-screen previews cost no compositing: the pan pauses until the
+   frame returns. The iframe itself stays mounted, because remounting
+   would re-download the embedded page. */
+.live-preview-pan.is-offscreen {
+  animation-play-state: paused;
+}
+
+@keyframes live-preview-pan {
   from {
     transform: translateY(0);
   }
@@ -4092,7 +4385,7 @@ body.splash-open {
   }
 }
 
-.shop-preview-iframe {
+.live-preview-iframe {
   position: absolute;
   top: 0;
   left: 0;
@@ -4102,7 +4395,7 @@ body.splash-open {
   background: #fff;
 }
 
-.shop-preview-loading {
+.live-preview-loading {
   position: absolute;
   inset: 0;
   display: grid;
@@ -4114,7 +4407,7 @@ body.splash-open {
   color: var(--green);
 }
 
-.shop-preview-loading small {
+.live-preview-loading small {
   font-family: var(--sans);
   letter-spacing: 0;
   color: #4c5a45;
@@ -4126,6 +4419,146 @@ body.splash-open {
     gap: 22px;
   }
 }
+
+/*
+ * Flagship card media: the preview fills the same 263px frame the
+ * screenshot used, chrome included, so the grid rhythm is unchanged
+ * whichever treatment a card carries. The overlay button receives
+ * every click (the preview is pointer-events: none) and carries the
+ * hint, so keyboard and touch get the same affordance as hover.
+ */
+.project-media .card-preview {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.project-media .card-preview .live-preview-chrome {
+  border: 0;
+  border-bottom: 1px solid #e7ebe1;
+  border-radius: 0;
+  padding: 7px 10px;
+}
+
+/* Card chrome is narrower than the callout's: tighter gaps so the full
+   host name fits instead of truncating. */
+.card-preview .live-preview-chrome,
+.lab-preview .live-preview-chrome {
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.card-preview .live-preview-live,
+.lab-preview .live-preview-live {
+  padding: 2px 7px;
+}
+
+.project-media .card-preview .live-preview-frame {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.media-open {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.media-open:active {
+  transform: scale(0.995);
+}
+
+.project-media:hover .media-hint,
+.media-open:focus-visible .media-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lab card media sits inside the card padding, above the title. The
+   frame keeps the screenshot ratio so all three cards align. */
+.lab-preview,
+.lab-shot {
+  margin: 0 0 20px;
+}
+
+.lab-shot {
+  position: relative;
+}
+
+.lab-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 750;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #d7ded2;
+  border-radius: 12px;
+  background: var(--pale);
+  transition: transform 480ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab-entry:hover .lab-shot img {
+    transform: scale(1.02);
+  }
+}
+
+.lab-shot figcaption {
+  margin-top: 9px;
+  color: #5f6a51;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lab-shot .project-status {
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(251, 252, 245, 0.92);
+}
+
+/* Hero art: the preview is bare inside the art board's own browser
+   window, at the height the screenshot used. */
+.hero-preview .live-preview-frame {
+  aspect-ratio: auto;
+  height: 239px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Case dialog: preview at the screenshot's place and height. */
+.case-preview {
+  border-bottom: 1px solid #dfe4d6;
+}
+
+.case-preview .live-preview-chrome {
+  border: 0;
+  border-bottom: 1px solid #e7ebe1;
+  border-radius: 0;
+}
+
+.case-preview .live-preview-frame {
+  aspect-ratio: auto;
+  height: 240px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 
 /* ---------- Motion ---------- */
 
@@ -4421,7 +4854,7 @@ html[data-reading-switched="true"][data-reading="technical"] [data-tech] {
     transform: none !important;
   }
 
-  .shop-preview {
+  .live-preview {
     transform: none !important;
   }
 }

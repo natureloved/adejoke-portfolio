@@ -1,15 +1,17 @@
-import Image from "next/image";
 import { FLAGSHIPS } from "@/data/work";
 import { HERO_PROOF, POSITIONING, SITE } from "@/lib/site";
 import { ContactTrigger } from "./ContactContext";
 import { Eyebrow, Icon } from "./ui";
+import LivePreview from "./LivePreview";
 import ReadingToggle from "./ReadingToggle";
 
 export default function Hero() {
-  // The art board frames a real screenshot of a real deployment rather than an
-  // invented dashboard, so the largest visual on the page is also evidence.
-  const shot = FLAGSHIPS[0].shot;
-  const host = FLAGSHIPS[0].links.live;
+  // The art board frames the flagship deployment itself rather than an
+  // invented dashboard, so the largest visual on the page is also
+  // evidence. SatsLoom allows framing, so the frame holds a live
+  // preview of the router, mounted only after the boot check lifts.
+  const flagship = FLAGSHIPS[0];
+  const host = flagship.links.live;
 
   return (
     <section className="container hero" id="top" aria-labelledby="hero-heading">
@@ -92,18 +94,16 @@ export default function Hero() {
               <i />
             </div>
             <div className="browser-address">
-              {host ? host.replace(/^https?:\/\//, "").replace(/\/$/, "") : "drawbound.app"}
+              {host ? host.replace(/^https?:\/\//, "").replace(/\/$/, "") : "satsloom.vercel.app"}
             </div>
             <Icon name="i-plus" />
           </div>
-          <Image
-            className="browser-shot"
-            src={shot.src}
-            alt=""
-            width={1200}
-            height={750}
-            sizes="(max-width: 780px) 100vw, 560px"
-            priority
+          <LivePreview
+            url={host!}
+            name={flagship.name}
+            variant="bare"
+            deferUntilSplash
+            className="hero-preview"
           />
         </div>
 
@@ -112,23 +112,23 @@ export default function Hero() {
             <Icon name="i-check" />
           </span>
           <div>
-            <strong>Borrow without handing over.</strong>
-            <small>DrawBound, live on signet.</small>
+            <strong>Credited only when proven.</strong>
+            <small>SatsLoom, live on signet.</small>
           </div>
         </div>
 
         <div className="code-card" data-motion="rise" data-motion-delay="430">
           <div className="code-header">
             <i />
-            loan-health.ts
+            preimage.ts
             <Icon name="i-code" />
           </div>
           <pre>
             <span className="code-line-num">1</span>
-            <span className="code-purple">const</span> health ={' '}
+            <span className="code-purple">const</span> settled ={' '}
             <span className="code-yellow">verify</span>({'{'}
             {'\n'}
-            <span className="code-line-num">2</span> proof, vault, action
+            <span className="code-line-num">2</span> preimage, paymentHash
             {'\n'}
             <span className="code-line-num">3</span>
             {'}'});

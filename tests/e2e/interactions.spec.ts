@@ -51,12 +51,12 @@ test.describe("case study dialog", () => {
     const dialog = page.locator("dialog.case-modal");
     await expect(dialog).toBeHidden();
 
-    await page.locator("[data-case-opener='drawbound']").click();
+    await page.locator("[data-case-opener='satsloom']").click();
     await expect(dialog).toBeVisible();
-    await expect(page.locator("#case-title")).toHaveText("DrawBound");
+    await expect(page.locator("#case-title")).toHaveText("SatsLoom");
     // The deep content only exists in the dialog, so this proves the case
     // study really rendered rather than the card being cloned.
-    await expect(dialog).toContainText("loan-health");
+    await expect(dialog).toContainText("preimage");
 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
@@ -66,7 +66,7 @@ test.describe("case study dialog", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const opener = page.locator("[data-case-opener='drawbound']");
+    const opener = page.locator("[data-case-opener='satsloom']");
     await opener.click();
     await expect(page.locator("dialog.case-modal")).toBeVisible();
 
@@ -79,8 +79,8 @@ test.describe("case study dialog", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    await page.locator("[data-case-opener='drawbound']").click();
-    await expect(page.locator("#case-title")).toHaveText("DrawBound");
+    await page.locator("[data-case-opener='satsloom']").click();
+    await expect(page.locator("#case-title")).toHaveText("SatsLoom");
     await page.keyboard.press("Escape");
 
     await page.locator("[data-case-opener='voz']").click();
@@ -198,7 +198,7 @@ test.describe("lab shape", () => {
     await expect(page.locator("#lab .lab-row")).toHaveCount(0);
     await expect(page.locator("#lab .filter-btn")).toHaveCount(0);
     const titles = await page.locator("#lab .project-title").allTextContents();
-    expect(titles.map((t) => t.trim())).toEqual(["Cynex", "SatsLoom", "NutCheck"]);
+    expect(titles.map((t) => t.trim())).toEqual(["Cynex", "NutCheck", "DrawBound"]);
   });
 });
 
