@@ -1,40 +1,60 @@
 import { GLOSSARY } from "@/lib/site";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
-const WORKING_TOGETHER = [
+/**
+ * Grouped and ordered hiring-first. The hire-for line leads Selected
+ * work now, so the questions a hiring manager actually arrives with
+ * (available? cost? timezone?) open the section, and the working-
+ * together questions follow under their own subhead. The availability
+ * answer is open by default: the section starts with the answer, not
+ * with a list of closed doors.
+ */
+const QUESTION_GROUPS = [
   {
-    q: "Are you available for new work?",
-    a: "Yes, for product and engineering work: a contract, a protocol, a product that needs shipping, or a team that needs a technical lead. I reply to everything that looks like a real problem, usually within a day or two.",
+    title: "Hiring",
+    items: [
+      {
+        q: "Are you available for new work?",
+        a: "Yes. I am looking for full-stack product engineering work: web apps, payments and protocols, shipped end to end, as a contract or inside a team. The live shop and the merchant router at the top of this page are the current evidence. I reply to everything that looks like a real problem, usually within a day or two.",
+      },
+      {
+        q: "What does a project usually cost?",
+        a: "It depends entirely on scope, so I quote after the first conversation rather than posting a fake range. Small, well-defined builds are quick to price. Anything touching money, auth, or data integrity needs real time in the estimate, and I would rather quote honestly and adjust than quote cheap and disappear.",
+      },
+      {
+        q: "What is your timezone?",
+        a: "West Africa Time, UTC+1. That overlaps comfortably with Europe in the morning and US Eastern in the afternoon, so a few hours of overlap is easy to arrange.",
+      },
+    ],
   },
   {
-    q: "Do you work with non-technical teams?",
-    a: "That is most of the work. A clinic, a school, a small fund: I care about the problem and who it hurts, not which framework we land on. If a problem needs a spreadsheet and a process change rather than an app, I will say so.",
-  },
-  {
-    q: "What does a project usually cost?",
-    a: "It depends entirely on scope, so I quote after the first conversation rather than posting a fake range. Small, well-defined builds are quick to price. Anything touching money, auth, or data integrity needs real time in the estimate, and I would rather quote honestly and adjust than quote cheap and disappear.",
-  },
-  {
-    q: "Can you work with an existing codebase?",
-    a: "Often, and it is my preferred kind of work. I start by reading the code and running it, then write down what I found before changing anything. You get that write-up whether or not we continue.",
-  },
-  {
-    q: "Do you offer a technical audit?",
-    a: "Yes. A fixed-scope review of a contract, a system, or a codebase, delivered as a prioritised findings document you can act on or hand to someone else. If the honest answer is that your project is fine, that is what the report says.",
-  },
-  {
-    q: "How do you handle AI in your work?",
-    a: "I use it as a tool and I say so. Anything an agent does on a user's behalf is built to be auditable afterwards, and I will tell you which parts were generated and which parts are my own decisions. I do not ship model output I have not read.",
-  },
-  {
-    q: "What if the project does not work?",
-    a: "Then we find out early, which is the entire point of the process on this page. You keep everything I produce, the code is yours, and you get an honest account of what failed and why.",
-  },
-  {
-    q: "What is your timezone?",
-    a: "West Africa Time, UTC+1. That overlaps comfortably with Europe in the morning and US Eastern in the afternoon, so a few hours of overlap is easy to arrange.",
+    title: "Working together",
+    items: [
+      {
+        q: "Do you work with non-technical teams?",
+        a: "That is most of the work. A clinic, a school, a small fund: I care about the problem and who it hurts, not which framework we land on. If a problem needs a spreadsheet and a process change rather than an app, I will say so.",
+      },
+      {
+        q: "Can you work with an existing codebase?",
+        a: "Often, and it is my preferred kind of work. I start by reading the code and running it, then write down what I found before changing anything. You get that write-up whether or not we continue.",
+      },
+      {
+        q: "Do you offer a technical audit?",
+        a: "Yes. A fixed-scope review of a contract, a system, or a codebase, delivered as a prioritised findings document you can act on or hand to someone else. If the honest answer is that your project is fine, that is what the report says.",
+      },
+      {
+        q: "How do you handle AI in your work?",
+        a: "I use it as a tool and I say so. Anything an agent does on a user's behalf is built to be auditable afterwards, and I will tell you which parts were generated and which parts are my own decisions. I do not ship model output I have not read.",
+      },
+      {
+        q: "What if the project does not work?",
+        a: "Then we find out early, which is the entire point of the process on this page. You keep everything I produce, the code is yours, and you get an honest account of what failed and why.",
+      },
+    ],
   },
 ] as const;
+
+const QUESTION_COUNT = QUESTION_GROUPS.reduce((n, g) => n + g.items.length, 0);
 
 /**
  * Two lists in one section, which is what made the old layout feel crowded:
@@ -45,7 +65,9 @@ const WORKING_TOGETHER = [
  * The two lists are now siblings at the same level - a question column and a
  * glossary column - each with its own heading and its own count. The glossary
  * keeps its terms in link-target form, because `Gloss` in a case study points
- * at `#faq-<term>` by id and nothing about the layout may break that.
+ * at `#faq-<term>` by id and nothing about the layout may break that. The
+ * glossary is the plain register's tool and stays fully visible in both
+ * reading modes; the toggle never hides a definition.
  */
 export default function FAQ() {
   return (
@@ -56,9 +78,9 @@ export default function FAQ() {
           <SectionTitle id="faqHeading">
             Everything else, <em>answered.</em>
           </SectionTitle>
-          <p>
-            The questions I get most, plus every piece of jargon on this page, defined in one
-            sentence each. No account required, no email gate.
+          <p data-motion="rise" data-motion-delay="120">
+            The questions I get most, hiring first, plus every piece of jargon on this page,
+            defined in one sentence each. No account required, no email gate.
           </p>
           <a className="text-link" href="#contact">
             Ask something else
@@ -72,16 +94,31 @@ export default function FAQ() {
               <Icon name="i-message" />
               Questions
             </h3>
-            <span className="faq-column-count">{WORKING_TOGETHER.length}</span>
+            <span className="faq-column-count">{QUESTION_COUNT}</span>
           </div>
-          {WORKING_TOGETHER.map((f) => (
-            <details className="faq-item" key={f.q}>
-              <summary>
-                {f.q}
-                <Icon name="i-chevron" />
-              </summary>
-              <p>{f.a}</p>
-            </details>
+          {QUESTION_GROUPS.map((group, gi) => (
+            <div className="faq-group" key={group.title}>
+              <h4 className="faq-group-title">
+                {group.title}
+                <span className="faq-group-count">{group.items.length}</span>
+              </h4>
+              <div data-motion-group>
+                {group.items.map((f, i) => (
+                  <details
+                    className="faq-item"
+                    key={f.q}
+                    data-motion="rise"
+                    open={gi === 0 && i === 0}
+                  >
+                    <summary>
+                      {f.q}
+                      <Icon name="i-chevron" />
+                    </summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
 
@@ -99,19 +136,22 @@ export default function FAQ() {
             </h3>
             <span className="faq-column-count">{GLOSSARY.length}</span>
           </div>
-          {GLOSSARY.map((g) => (
-            <details
-              className="faq-item"
-              key={g.term}
-              id={`faq-${g.term.toLowerCase().replace(/\s+/g, "-")}`}
-            >
-              <summary>
-                {g.term}
-                <Icon name="i-chevron" />
-              </summary>
-              <p>{g.def}</p>
-            </details>
-          ))}
+          <div data-motion-group>
+            {GLOSSARY.map((g) => (
+              <details
+                className="faq-item"
+                key={g.term}
+                data-motion="rise"
+                id={`faq-${g.term.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                <summary>
+                  {g.term}
+                  <Icon name="i-chevron" />
+                </summary>
+                <p>{g.def}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
