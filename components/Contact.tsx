@@ -137,16 +137,16 @@ export default function Contact() {
   return (
     <>
       <section className="container contact-section" id="contact" aria-labelledby="contactHeading">
-        <div className="contact-panel">
+        <div className="contact-panel" data-motion="settle">
           <div>
             <Eyebrow>07 Contact</Eyebrow>
             <h2 id="contactHeading">
               Have a project? <em>Let&rsquo;s make it real.</em>
             </h2>
-            <p>{CONTACT.sub}</p>
+            <p data-motion="rise" data-motion-delay="140">{CONTACT.sub}</p>
           </div>
 
-          <div className="contact-actions">
+          <div className="contact-actions" data-motion="rise" data-motion-delay="220">
             <button type="button" className="btn" onClick={() => setOpen(true)}>
               Start a conversation
               <Icon name="i-arrow-up-right" />

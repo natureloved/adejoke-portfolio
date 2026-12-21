@@ -11,8 +11,8 @@ const SOCIALS = [
 export default function Footer() {
   return (
     <footer className="container site-footer">
-      <div className="footer-top">
-        <div className="footer-brand">
+      <div className="footer-top" data-motion-group>
+        <div className="footer-brand" data-motion="fade">
           <a className="brand" href="#top">
             <span className="brand-mark" aria-hidden="true">
               <Icon name="i-sparkle" />
@@ -25,7 +25,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="social-links">
+        <div className="social-links" data-motion="fade">
           {SOCIALS.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
               <Icon name={s.icon} />
@@ -39,7 +39,7 @@ export default function Footer() {
         </ContactTrigger>
       </div>
 
-      <div className="footer-bottom">
+      <div className="footer-bottom" data-motion="fade">
         <span>&copy; {new Date().getFullYear()} {SITE.name}.</span>
         <a href="#top">
           Back to the top
