@@ -433,6 +433,10 @@ def verify(output: Path) -> None:
         "claritquest": "a project no longer on the site",
         "clarityquest": "a project no longer on the site",
         "runes rumble": "a project no longer on the site",
+        "pegwatch": "cut from the site 2026-12-21, see the design contract",
+        "tipwall": "cut from the site 2026-12-21, see the design contract",
+        "tonpilot": "cut from the site 2026-12-21, see the design contract",
+        "hashpilot": "cut from the site 2026-12-21, see the design contract",
         "restguardian": "a project no longer on the site",
         "final-year": "no final-year degree is being studied",
     }
@@ -445,7 +449,7 @@ def verify(output: Path) -> None:
         ("rastadev_", "the corrected social handle"),
         ("github.com/natureloved", "the repository link"),
         ("drawbound", "a flagship project"),
-        ("tonpilot", "a lab project"),
+        ("nutcheck", "a lab project"),
     ]
     for term, why in required:
         if term not in text:

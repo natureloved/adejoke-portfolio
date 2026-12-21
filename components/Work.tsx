@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FLAGSHIPS, type Flagship } from "@/data/work";
+import { FLAGSHIPS, LAB, type Flagship } from "@/data/work";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
 const FILTERS = [
   { key: "all", label: "All work" },
   { key: "Protocol", label: "Protocol" },
   { key: "Product", label: "Product" },
-  { key: "Agent", label: "Agents" },
 ] as const;
 
 /**
@@ -232,8 +231,9 @@ export default function Work() {
             Less talk. <em>More building.</em>
           </SectionTitle>
           <p className="section-description">
-            Four builds, and what each one is actually for. Every one has a live demo or a
-            repository you can read.
+            Hire me for full-stack product engineering: web apps, payments and
+            protocols, shipped end to end. The five builds below are the evidence,
+            and every claim links to something you can check.
           </p>
         </div>
 
@@ -256,6 +256,55 @@ export default function Work() {
       <p className="sr-only" role="status" aria-live="polite">
         Showing {shown.length} of {FLAGSHIPS.length} projects.
       </p>
+
+      {/*
+        The real one, first. Most of the builds below run on a testnet or
+        came out of a hackathon, and this page says so on each of them.
+        ELARSAGE GADGETS is the counterweight: a live client shop with real
+        customers, so it sits above the flagship grid rather than in the
+        lab where a skimming hiring manager would never reach it. No user
+        counts or revenue are claimed; none are verified. The repository
+        is private, so the live shop is the only link, as before.
+      */}
+      {(() => {
+        const shop = LAB.find((l) => l.id === "elarsage")!;
+        return (
+          <article className="project-card lab-featured live-shop" data-live="true">
+            <span className="project-status">
+              <span className="project-status-text">Live</span>
+            </span>
+            <h3 className="project-title">{shop.name}</h3>
+            <p className="lab-proof-row">
+              <span className="lab-proof">Live client build</span>
+              <span className="lab-joint">Real shop, real customers</span>
+            </p>
+            <p className="project-description live-shop-description">
+              Not everything on this page is a testnet. This one runs a real
+              gadget shop in Computer Village, Ikeja: guests browse and check
+              out without an account, the order reaches the shop on WhatsApp,
+              and a printable receipt with the device IMEI waits behind the
+              admin.
+            </p>
+            <div className="project-tags">
+              {shop.note ? <span>{shop.note}</span> : null}
+              {shop.stack.slice(0, 3).map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
+            <div className="project-actions">
+              <a
+                className="project-action project-action-primary"
+                href={shop.live}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="i-arrow-up-right" />
+                Live
+              </a>
+            </div>
+          </article>
+        );
+      })()}
 
       <div className="projects-grid">
         {shown.map((p) => (
@@ -307,7 +356,7 @@ export default function Work() {
       </div>
 
       <div className="work-bottom">
-        <span>Smaller builds and experiments are in the lab below.</span>
+        <span>Three more builds with checkable proof are in the lab below.</span>
         <a className="text-link" href="#lab">
           Browse the lab
           <Icon name="i-arrow-up-right" />

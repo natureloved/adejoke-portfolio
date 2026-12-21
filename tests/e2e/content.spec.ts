@@ -3,7 +3,7 @@ import { DESKTOP, expectNoHorizontalOverflow, gotoHomeFresh } from "./helpers";
 
 /**
  * Data integrity. The site claims "no project described without a live demo or
- * a repository" and states hard numbers (225 tests, 17 demos, 17 repos). Those
+ * a repository" and states hard numbers (225 tests, 8 demos, 8 repos). Those
  * are checkable against the content files and the rendered page, so they get
  * asserted rather than taken on trust.
  */
@@ -16,12 +16,12 @@ test.describe("flagship case studies", () => {
     await page.locator("[data-case-opener='drawbound']").click();
     const dialog = page.locator("dialog.case-modal");
 
-    // Seven flagships, each with both links, verified inside the dialog where
+    // Five flagships, each with both links, verified inside the dialog where
     // the links actually render.
     const ids = await page.evaluate(() =>
       [...document.querySelectorAll("[data-case-opener]")].map((el) => el.getAttribute("data-case-opener")),
     );
-    expect(ids).toEqual(["drawbound", "acadex", "pegwatch", "voz", "tipwall", "lighnib", "verdict"]);
+    expect(ids).toEqual(["drawbound", "acadex", "voz", "lighnib", "verdict"]);
 
     for (const id of ids) {
       await page.keyboard.press("Escape");
@@ -51,32 +51,21 @@ test.describe("flagship case studies", () => {
 });
 
 test.describe("lab builds", () => {
-  test("every lab card carries a repository link, unless the repo is private", async ({ page }) => {
+  test("every lab card carries a repository link", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // The lab is tiered: 3 featured cards and 8 compact list rows, all
-    // carrying the lab-entry class. The repo rule applies to both tiers.
+    // The lab is three featured cards since the 2026-12-21 cut. ELARSAGE
+    // GADGETS, the one build whose repository is private, no longer sits
+    // here: it is the live-shop callout in Selected work, asserted below.
     const cards = page.locator("#lab .lab-entry");
     const count = await cards.count();
-    expect(count).toBeGreaterThanOrEqual(7);
+    expect(count).toBe(3);
 
-    // ELARSAGE is the one card without a Source link: it is a client build
-    // whose repository is private, so a public link would be a dead link for
-    // every visitor. The live deployment is its only action, which is exactly
-    // what the card shows. Adding a private repo link here would make this
-    // test fail on purpose, so it is named and excluded.
     for (let i = 0; i < count; i++) {
-      const card = cards.nth(i);
-      const name =
-        (await card.locator(".project-title, .lab-row-title").first().textContent())?.trim() ?? "";
-      const hrefs = await card.locator("a[href]").evaluateAll((els) =>
+      const hrefs = await cards.nth(i).locator("a[href]").evaluateAll((els) =>
         els.map((e) => (e as HTMLAnchorElement).href),
       );
-      if (name === "ELARSAGE GADGETS") {
-        expect(hrefs.some((h) => h.includes("github.com")), "private repo must not be linked").toBe(false);
-        continue;
-      }
       expect(hrefs.some((h) => h.includes("github.com")), `lab card ${i} has a repo`).toBe(true);
     }
   });
@@ -85,11 +74,11 @@ test.describe("lab builds", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // 18 projects on the page = 7 flagships + 11 lab builds. Of those, 17 are
-    // open-source and carry a repository link: ELARSAGE's repository is
-    // private, so it is the one entry with no Source link.
-    // 17 live demos: every flagship and every lab entry except SatsLoom, which
-    // runs against a local signet Lightning node and has no public deployment
+    // 9 projects on the page since the 2026-12-21 cut = 5 flagships, the
+    // ELARSAGE live-shop callout, and 3 lab builds. 8 are open-source:
+    // ELARSAGE's repository is private, so it is the one entry with no
+    // Source link. 8 live demos: everything except SatsLoom, which runs
+    // against a local signet Lightning node and has no public deployment
     // to link. Deriving rather than hardcoding keeps this honest - a project
     // added or removed without touching the hero stat fails here instead of
     // the site quietly advertising a number that is no longer true.
@@ -99,31 +88,27 @@ test.describe("lab builds", () => {
         label: el.querySelector("dt")?.textContent ?? "",
       })),
     );
-    expect(heroStats.map((s) => s.value)).toEqual(["225", "17", "17"]);
+    expect(heroStats.map((s) => s.value)).toEqual(["225", "8", "8"]);
     expect(heroStats.map((s) => s.label)).toEqual([
       "automated tests",
       "live demos",
       "open-source projects",
     ]);
 
-    // 18 projects on the page = 7 flagships + 11 lab builds, which is what
-    // this asserts. The hero's "open-source projects" stat is one lower: 17,
-    // because ELARSAGE's repository is private and carries no public link.
     const flagships = await page.locator("[data-case-opener]").count();
     const labEntries = await page.locator("#lab .lab-entry").count();
-    expect(flagships + labEntries).toBe(18);
+    const liveShop = await page.locator("#work .live-shop").count();
+    expect(flagships).toBe(5);
+    expect(labEntries).toBe(3);
+    expect(flagships + labEntries + liveShop).toBe(9);
 
-    // The lab entries carry their links on the entry itself. The flagships carry
-    // theirs inside the case-study dialog, so the repo count is the lab
-    // total minus ELARSAGE (private repo, deliberately unlinked), plus one per
-    // flagship opened.
+    // Every lab entry carries its repository link on the card itself.
     const labRepos = await page.locator("#lab .lab-entry a[href*='github.com']").count();
-    expect(labRepos).toBe(labEntries - 1);
+    expect(labRepos).toBe(labEntries);
 
     // Every lab entry has a primary action pointing at something a visitor can
     // open. For most that is the live demo; SatsLoom has no deployment so its
-    // repository takes the slot, and ELARSAGE's repository is private so its
-    // live deployment does.
+    // repository takes the slot.
     const labPrimary = await page
       .locator("#lab .lab-entry a.project-action-primary[href^='http']")
       .count();
@@ -182,13 +167,13 @@ test.describe("glossary links", () => {
 test.describe("case study deep links", () => {
   test("a shared link opens the case study on load", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/?splash=0#case-pegwatch", { waitUntil: "domcontentloaded" });
+    await page.goto("/?splash=0#case-lighnib", { waitUntil: "domcontentloaded" });
 
     // The dialog is a client component, so it opens after hydration rather
     // than being in the served HTML.
     const dialog = page.locator("dialog.case-modal");
     await expect(dialog).toBeVisible();
-    await expect(page.locator("#case-title")).toHaveText("PegWatch");
+    await expect(page.locator("#case-title")).toHaveText("Lighnib");
   });
 
   test("closing clears the fragment so a reload does not reopen it", async ({ page }) => {
@@ -359,7 +344,7 @@ test.describe("lab cards link to their live demos", () => {
         }));
         return {
           name:
-            c.querySelector(".project-title, .lab-row-title")?.textContent?.trim() ?? "",
+            c.querySelector(".project-title")?.textContent?.trim() ?? "",
           links,
         };
       }),
@@ -372,10 +357,7 @@ test.describe("lab cards link to their live demos", () => {
       // A live demo is expected wherever one exists. SatsLoom is the
       // exception: it settles real BOLT11 invoices against a local signet
       // Lightning node, so there is no public URL to link, and its Source
-      // link is the primary action on the card. ELARSAGE is the second
-      // exception, in the opposite direction: it has a deployment, but its
-      // repository is private, so the Live link is the primary action and
-      // there is no Source link a visitor could open.
+      // link is the primary action on the card.
       const live = card.links.find((l) => /Live/i.test(l.text));
       const repo = card.links.find((l) => /Source/i.test(l.text));
       if (card.name === "SatsLoom") {
@@ -383,12 +365,8 @@ test.describe("lab cards link to their live demos", () => {
       } else {
         expect(live, `${card.name} has no Live link`).toBeTruthy();
         expect(live!.href).toMatch(/^https:\/\//);
-        if (card.name === "ELARSAGE GADGETS") {
-          expect(repo, "ELARSAGE's repository is private and must not be linked").toBeFalsy();
-        }
       }
 
-      if (card.name === "ELARSAGE GADGETS") continue;
       expect(source, `${card.name} has no Source link`).toBeTruthy();
       expect(source!.href).toMatch(/^https:\/\/github\.com\//);
     }
@@ -415,7 +393,7 @@ test.describe("lab cards link to their live demos", () => {
       [...document.querySelectorAll("#lab .lab-entry")].map((c) => ({
         live: c.getAttribute("data-live"),
         text:
-          c.querySelector(".project-status-text, .lab-row-status")?.textContent?.trim() ?? "",
+          c.querySelector(".project-status-text")?.textContent?.trim() ?? "",
       })),
     );
     expect(statuses.length).toBeGreaterThan(0);
@@ -446,8 +424,7 @@ test.describe("lab cards link to their live demos", () => {
 
     // Measured against the text box, not the padded box: the title reserves
     // room with padding-right, so a box-level comparison reports a collision
-    // that is not there. Only the featured cards carry the status text; the
-    // list rows state it inline instead.
+    // that is not there.
     const bad = await page.evaluate(() => {
       const out: string[] = [];
       for (const c of document.querySelectorAll<HTMLElement>("#lab .project-card")) {
@@ -521,20 +498,55 @@ test.describe("the header shows one reading toggle", () => {
   });
 });
 
-test.describe("selected work lists every flagship", () => {
-  test("TipWall is among the selected work with a live demo", async ({ page }) => {
+test.describe("selected work opens with the hire-for line and the real shop", () => {
+  test("what he wants to be hired for sits above the projects", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const tipwall = page.locator('#work [data-case-opener="tipwall"]');
-    await expect(tipwall).toBeVisible();
+    // Reviewer feedback, 2026-12-21: the answer used to live only in the
+    // FAQ. It now opens Selected work, above the first project card.
+    const work = page.locator("#work");
+    await expect(work).toContainText(
+      "Hire me for full-stack product engineering",
+    );
+    const hireBox = await work.locator(".section-description").boundingBox();
+    const firstCard = await work.locator(".projects-grid .project-card").first().boundingBox();
+    expect(hireBox!.y).toBeLessThan(firstCard!.y);
+  });
 
-    // It must open as a case study like the others, not a half entry.
-    await tipwall.click();
-    const dialog = page.locator("dialog.case-modal");
-    await expect(dialog).toBeVisible();
-    await expect(page.locator("#case-title")).toHaveText("TipWall");
-    await expect(dialog.getByRole("link", { name: /open the wall/i })).toBeVisible();
+  test("ELARSAGE GADGETS is surfaced as the live client shop, above the grid", async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await gotoHomeFresh(page);
+
+    const shop = page.locator("#work .live-shop");
+    await expect(shop).toBeVisible();
+    await expect(shop).toContainText("ELARSAGE GADGETS");
+    await expect(shop).toContainText("Live client build");
+    await expect(shop).toContainText("Computer Village, Ikeja");
+
+    // The live shop is its only link: the repository is private, so a
+    // public Source link would be a dead link for every visitor.
+    const hrefs = await shop.locator("a[href]").evaluateAll((els) =>
+      els.map((e) => (e as HTMLAnchorElement).href),
+    );
+    expect(hrefs).toEqual(["https://elarsage-gadgets.vercel.app/"]);
+
+    const shopBox = await shop.boundingBox();
+    const gridBox = await page.locator("#work .projects-grid").boundingBox();
+    expect(shopBox!.y).toBeLessThan(gridBox!.y);
+  });
+
+  test("the cut projects are gone from the page", async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await gotoHomeFresh(page);
+
+    // Cut 2026-12-21; see docs/hire-for-cut-design-contract.md. A cut
+    // project named in copy would send a reader looking for a card that
+    // is not there.
+    const body = await page.locator("body").innerText();
+    for (const name of ["PegWatch", "TipWall", "Proof of Rest", "Staxiq", "ExpatShip", "Deadman Vault", "HashPilot", "TonPilot", "StashFlow"]) {
+      expect(body, `${name} was cut and must not be named`).not.toContain(name);
+    }
   });
 });
 
@@ -630,7 +642,7 @@ test.describe("the narrative matches reality", () => {
     // (Solidity/Foundry)"), which are not projects and must not be matched.
     const known = await page.evaluate(() => {
       const names = new Set<string>();
-      for (const el of document.querySelectorAll("#lab .project-title, #lab .lab-row-title, #work [data-case-opener]")) {
+      for (const el of document.querySelectorAll("#lab .project-title, #work [data-case-opener]")) {
         const t = (el.textContent || "").trim();
         if (t) names.add(t.toLowerCase());
       }

@@ -48,12 +48,12 @@ export const HERO_PROOF = [
     note: "in the flagship credit protocol",
   },
   {
-    value: "17",
+    value: "8",
     label: "live demos",
     note: "each one loads, checked from this page",
   },
   {
-    value: "17",
+    value: "8",
     label: "open-source projects",
     note: "each one linked to its repository",
   },
@@ -68,12 +68,12 @@ export const WHAT_I_DO = [
   {
     title: "Smart contracts and the rails around them",
     body: "Bitcoin L2, EVM, Starknet and Canton. The contract, the indexer, the relayer, the dashboard: the boring parts that make it real.",
-    examples: "DrawBound / L2 credit · PegWatch / agent risk",
+    examples: "DrawBound / L2 credit · Verdict / escrow court",
   },
   {
     title: "AI that is accountable for what it does",
     body: "Agents that act on-chain, explain themselves, and are built so a human can inspect the audit trail afterwards.",
-    examples: "TonPilot / plain-language wallet · HashPilot / mining terminal",
+    examples: "Cynex / agent settlement vault · Voz / voice remittance",
   },
 ] as const;
 
@@ -136,7 +136,7 @@ export const STORY = {
   drive: {
     title: "Every project here exists because something was harder than it needed to be.",
     body:
-      "An exam calendar that took a department a week to build and could quietly go out of date. A withdrawal threshold that stranded small balances. A remittance flow that assumed the person receiving the money could read a wallet address. A support wall that took a cut of the money it was meant to pass through.",
+      "An exam calendar that took a department a week to build and could quietly go out of date. A gadget shop whose orders needed a checkout guests could finish without an account, and a receipt the shop could actually check. A remittance flow that assumed the person receiving the money could read a wallet address. A loan that could be liquidated against a stale price while it was still healthy.",
     close:
       "That is the whole instinct: find the friction, understand it properly, remove it, and hand someone a thing that just works. If a problem needs a spreadsheet and a process change rather than an app, that is the answer too.",
   },

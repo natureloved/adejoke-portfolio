@@ -178,56 +178,27 @@ test.describe("copy email", () => {
     await gotoHomeFresh(page);
 
     await page.locator(".copy-btn").click();
-    // Three live regions share role=status (this toast, plus the lab and work
-    // filter announcements), so scope to the toast rather than the role.
+    // Live regions share role=status (this toast, plus the work filter
+    // announcement), so scope to the toast rather than the role.
     await expect(page.locator(".toast")).toContainText("copied");
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     expect(clip).toBe("akinolaa769@gmail.com");
   });
 });
 
-test.describe("lab filter", () => {
-  test("filters the list and leaves the featured row alone", async ({ page }) => {
+test.describe("lab shape", () => {
+  test("three featured builds, no compact list, no filter", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // The filter applies to the compact list only: 8 rows. The 3 featured
-    // cards above it never filter away.
-    const rows = page.locator("#lab .lab-row");
-    await expect(rows).toHaveCount(8);
+    // The eight-row compact list and its filter were cut on 2026-12-21.
+    // The lab is the three builds with checkable proof, and nothing else
+    // for a reader to rank.
     await expect(page.locator("#lab .lab-featured")).toHaveCount(3);
-
-    await page.locator("#lab .filter-btn", { hasText: "Agent" }).click();
-    // The filter announces its own result, which is the number a screen-reader
-    // user gets, so assert against that rather than counting DOM nodes.
-    await expect(page.locator("#lab [role='status']")).toContainText(
-      "Showing 1 of 8 more lab builds.",
-    );
-    await expect(rows).toHaveCount(1);
-    await expect(page.locator("#lab .lab-featured")).toHaveCount(3);
-
-    // The sliding pill lands on the active button once its glide finishes.
-    await page.waitForTimeout(700);
-    const pill = await page.locator("#lab .filter-pill").boundingBox();
-    const btn = await page.locator("#lab .filter-btn.is-active").boundingBox();
-    expect(Math.abs((pill?.x ?? 0) - (btn?.x ?? 0))).toBeLessThan(2);
-    expect(Math.abs((pill?.width ?? 0) - (btn?.width ?? 0))).toBeLessThan(2);
-
-    await page.locator("#lab .filter-btn", { hasText: "All" }).click();
-    await expect(rows).toHaveCount(8);
-  });
-
-  test("arrow keys move between filters", async ({ page }) => {
-    await page.setViewportSize(DESKTOP);
-    await gotoHomeFresh(page);
-
-    await page.locator("#lab .filter-btn", { hasText: "All" }).click();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#lab .filter-btn.is-active")).toContainText("Product");
-    await expect(page.locator("#lab .lab-row")).toHaveCount(4);
-    await page.keyboard.press("ArrowLeft");
-    await expect(page.locator("#lab .filter-btn.is-active")).toContainText("All");
-    await expect(page.locator("#lab .lab-row")).toHaveCount(8);
+    await expect(page.locator("#lab .lab-row")).toHaveCount(0);
+    await expect(page.locator("#lab .filter-btn")).toHaveCount(0);
+    const titles = await page.locator("#lab .project-title").allTextContents();
+    expect(titles.map((t) => t.trim())).toEqual(["Cynex", "SatsLoom", "NutCheck"]);
   });
 });
 

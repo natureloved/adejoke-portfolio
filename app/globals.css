@@ -1562,7 +1562,25 @@ h2 em {
  * radius the flagship media frames already use.
  */
 .lab-featured-grid {
-  margin-bottom: 48px;
+  margin-bottom: 0;
+}
+
+/*
+ * The live-shop callout above the flagship grid. Same white surface and
+ * hairline border as the featured lab cards, at full width, because it is
+ * the one build on the page with a real shop behind it and it has to be
+ * met before the testnet builds below it.
+ */
+.live-shop {
+  margin-bottom: 25px;
+}
+
+.live-shop .project-action {
+  min-height: 40px;
+}
+
+.live-shop-description {
+  max-width: 72ch;
 }
 
 .lab-featured {
@@ -1611,110 +1629,6 @@ h2 em {
 .lab-joint {
   background: var(--lime);
   color: var(--ink);
-}
-
-/*
- * Compact list. Rows, not cards: a hairline above the first row and below
- * each one, name and one line on the left, status and links on the right.
- */
-.lab-subhead {
-  margin: 0 0 4px;
-  font-size: 1.4375rem;
-  font-weight: 500;
-  letter-spacing: -0.8px;
-}
-
-.lab-list {
-  border-top: 1px solid var(--line);
-}
-
-.lab-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 24px;
-  align-items: center;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-  animation: appear 0.3s ease-out;
-}
-
-.lab-row-main {
-  min-width: 0;
-}
-
-.lab-row-title {
-  margin: 0;
-  font-size: 1.0625rem;
-  font-weight: 500;
-}
-
-.lab-row-line {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.7;
-}
-
-.lab-row-tags {
-  margin-top: 10px;
-}
-
-.lab-row-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.lab-row-status {
-  color: #5f6b55;
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.3px;
-}
-
-.lab-row .project-actions {
-  margin-top: 0;
-}
-
-.lab-row .project-action {
-  min-height: 40px;
-}
-
-.lab-empty {
-  padding: 24px 0;
-  color: var(--muted);
-}
-
-.lab-empty-reset {
-  min-height: 40px;
-  padding: 8px 13px;
-  border: 1px solid var(--green);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--green);
-  font-family: var(--mono);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-@media (max-width: 600px) {
-  .lab-row {
-    grid-template-columns: 1fr;
-  }
-
-  .lab-row-side {
-    align-items: flex-start;
-  }
-
-  .lab-row-side .project-actions {
-    width: 100%;
-  }
-
-  .lab-row .project-action {
-    flex: 1;
-    justify-content: center;
-  }
 }
 
 .work-bottom {

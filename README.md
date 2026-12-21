@@ -25,8 +25,8 @@ software, a Web3 protocol team, and a prospective client. So it rests on two pri
 ## The opening
 
 Before the content displays, a first-time visitor in a session sees a short
-boot check: the site's own proof numbers, 225 automated tests, 17 live
-demos, 17 open-source projects, each with what the number means on this
+boot check: the site's own proof numbers, 225 automated tests, 8 live
+demos, 8 open-source projects, each with what the number means on this
 page. It stays up for ten seconds. It never appears twice in a session,
 never appears under reduced motion or without JavaScript, and a Skip
 button, Escape, or a tap anywhere dismisses it at once. `?splash=1`
@@ -61,12 +61,24 @@ flash.
 | --- | --- | --- |
 | **DrawBound** | 2026 | Self-custodial BTC credit where loan health is re-proven on every action. 225 tests. |
 | **Acadex** | 2026 | Academic calendar system for Lagos State University, with an append-only revision trail. |
-| **PegWatch** | 2026 | Autonomous risk agent covering the ~65-hour weekend gap in tokenised-equity price feeds. |
 | **Voz** | 2026 | Voice-to-voice cross-border remittance. The recipient never reads an address. |
 | **Lighnib** | 2026 | Lightning merchant payments for Lagos traders: the wallet login is the spending permission, every payment is a verifiable receipt. |
 | **Verdict** | 2026 | Bonded-jury court for Ootle escrow disputes on Tari: three bonded strangers rule, the loser pays, the court never touches the money. |
 
-Plus 11 further builds in the lab, each with a live demo or repository.
+Above the flagships sits **ELARSAGE GADGETS**, a live client build: a gadget
+shop for a real storefront in Computer Village, Ikeja, with guest checkout,
+orders reaching the shop on WhatsApp, and a printable IMEI receipt behind the
+admin. Its repository is private, so the live shop is its only link. The lab
+below holds three more builds with checkable proof: Cynex, SatsLoom and
+NutCheck. Nine projects in total, each with a live demo or repository.
+
+Cut from the site on 2026-12-21, after reviewer feedback that eighteen
+projects asked the reader to do the ranking: PegWatch and TipWall (flagships),
+and Proof of Rest, Staxiq, ExpatShip, Deadman Vault, HashPilot, TonPilot and
+StashFlow (lab). The repos and demos still exist; the entries were removed
+from `data/work.tsx` only, and the PegWatch and TipWall screenshots remain in
+`public/shots/`, so any of it can be restored from git history. The reasoning
+is in `docs/hire-for-cut-design-contract.md`.
 
 ## Getting started
 

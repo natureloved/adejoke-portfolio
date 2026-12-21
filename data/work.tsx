@@ -48,13 +48,15 @@ export interface LabItem {
   category: "Protocol" | "Product" | "Agent" | "Tooling";
   /**
    * A featured lab entry carries a proof chip: one verifiable fact, nothing
-   * invented. Only the three featured entries have one; the rest are
-   * compact list rows.
+   * invented. The lab is the three featured entries only; the compact list
+   * was cut on 2026-12-21 (see docs/hire-for-cut-design-contract.md).
+   * ELARSAGE GADGETS stays in this array so the resume generator keeps
+   * reading it, but it renders as the live-shop callout in Work, not here.
    */
   proof?: string;
   /** A joint build: the tagline names the partner, the badge flags it. */
   joint?: boolean;
-  /** One-sentence line for the compact list. Featured entries use tagline. */
+  /** One-sentence line. Kept for the resume and the ELARSAGE callout. */
   short?: string;
 }
 
@@ -184,70 +186,8 @@ export const FLAGSHIPS: Flagship[] = [
     category: "Product",
   },
   {
-    id: "pegwatch",
-    number: "03",
-    name: "PegWatch",
-    year: "2026",
-    role: "Systems & agent engineering",
-    context: "Built for the Runtime Hackathon, September 2026.",
-    headline: "An agent that keeps watch over the hours when the price feeds fall asleep.",
-    problem: (
-      <>
-        <Gloss term="Tokenised">Tokenised</Gloss> stocks, NVIDIA, Tesla and Apple as tokens, trade
-        around the clock. But the official price feeds on Base run Monday to Friday: they hold
-        Friday's close all weekend. That is roughly 65 hours a week with no trustworthy value, and
-        Base's own docs warn never to settle against a frozen feed. A human asleep at 3am Saturday is
-        not a risk control. An <Gloss term="Agent">agent</Gloss> with a budget is.
-      </>
-    ),
-    does: [
-      "Reads the live market price, the official feed and the timestamp on it, every 60 seconds.",
-      "Decides whether the drift from Friday's close is a normal weekend gap or something abnormal.",
-      "Acts only within hard limits, a maximum amount, a cool-down, and an overall allowance, and writes two sentences of plain-English reasoning.",
-    ],
-    proof: [
-      { value: "65.5h", label: "of unmonitored market every weekend" },
-      { value: "2", label: "consecutive breaches needed before acting, to ignore single-block noise" },
-      { value: "3", label: "risk tiers: weekday ±1.2%, overnight ±2.0%, weekend ±3.0%" },
-    ],
-    tech: {
-      stack: ["TypeScript", "Base", "Aerodrome", "Chainlink", "viem"],
-      how: [
-        {
-          title: "Two prices, one comparison",
-          body: "Live DEX price from the Aerodrome pool versus the Chainlink reference and its last-updated timestamp. The gap between them is the signal.",
-        },
-        {
-          title: "Time-aware risk thresholds",
-          body: "The same deviation means something different on a Tuesday afternoon and at 4am on Sunday, so the acceptable band changes with the market regime.",
-        },
-        {
-          title: "Delegated authority with a ceiling",
-          body: "The agent holds a real wallet with a hard maximum notional, a cool-down, and an allowance, pre-approved limits rather than open-ended permission.",
-        },
-      ],
-      hard: [
-        "Distinguishing a benign weekend gap from abnormal drift, instead of firing on every price blip.",
-        "Correctly detecting a stale feed rather than treating a frozen value as a real price.",
-        "Making an autonomous agent that can move money legible to a human reviewing the decision afterwards.",
-      ],
-    },
-    shot: {
-      src: "/shots/pegwatch.webp",
-      alt: "PegWatch landing page with the headline 'The peg breaks at 3AM. Your agent is already selling.'",
-      caption: "PegWatch: the weekend gap, the risk tiers, and the agent's reasoning.",
-    },
-    links: {
-      live: "https://pegwatch-neon.vercel.app",
-      liveLabel: "Open the dashboard",
-      repo: "https://github.com/natureloved/PegWatch",
-    },
-    accent: "#c5a7ff",
-    category: "Agent",
-  },
-  {
     id: "voz",
-    number: "04",
+    number: "03",
     name: "Voz",
     year: "2026",
     role: "Lead systems & AI engineer",
@@ -307,70 +247,8 @@ export const FLAGSHIPS: Flagship[] = [
     category: "Product",
   },
   {
-    id: "tipwall",
-    number: "05",
-    name: "TipWall",
-    year: "2026",
-    role: "Product engineer",
-    context: "Nimiq Mini Apps Competition.",
-    headline: "A support wall that pays the creator in full, in the currencies people actually hold.",
-    problem: (
-      <>
-        Tip jars exist everywhere and consistently take a cut, or impose a withdrawal threshold
-        that leaves small amounts stranded. On mobile, the friction is worse: the payment is
-        supposed to be the easy part, yet it is the step where people give up. A creator should
-        be able to put a single link somewhere and have every unit of support land with them
-        directly.
-      </>
-    ),
-    does: [
-      "A visitor leaves a short note with a tip, paid in NIM or through Nimiq Pay, and the creator receives the whole amount.",
-      "No platform cut, and no minimum balance to withdraw before the money is usable.",
-      "The wall reads in ten languages, so the page does not assume English.",
-    ],
-    proof: [
-      { value: "10", label: "languages the wall renders in" },
-      { value: "0%", label: "platform cut on a tip" },
-      { value: "0", label: "withdrawal threshold before funds are usable" },
-    ],
-    tech: {
-      stack: ["Nimiq Pay", "Ed25519", "TypeScript"],
-      how: [
-        {
-          title: "Direct payment, no escrow",
-          body: "Payment goes straight to the creator's address. Nothing is held, so there is no governance question about who controls the funds or when they are released.",
-        },
-        {
-          title: "Nimiq Pay checkout",
-          body: "Nimiq Pay handles the wallet step inside the Nimiq app, which keeps the flow on mobile where the support actually happens.",
-        },
-        {
-          title: "Localisation as a first-class concern",
-          body: "Ten languages are shipped as part of the product rather than machine-translated labels, because the audience for a support wall is not an English-speaking one by default.",
-        },
-      ],
-      hard: [
-        "Signing disputes on a wall where every entry is public and the payment must match the note that accompanies it.",
-        "Keeping the mobile checkout to a single step inside a host app the developer does not control.",
-        "Presenting a payment surface that feels as light as a social post while still being a real transaction.",
-      ],
-    },
-    shot: {
-      src: "/shots/tipwall.webp",
-      alt: "TipWall support wall showing tips and the payment form.",
-      caption: "TipWall: a support wall where the whole tip reaches the creator.",
-    },
-    links: {
-      live: "https://tipwall.vercel.app",
-      liveLabel: "Open the wall",
-      repo: "https://github.com/natureloved/TipWall",
-    },
-    accent: "#f4a259",
-    category: "Product",
-  },
-  {
     id: "lighnib",
-    number: "06",
+    number: "04",
     name: "Lighnib",
     year: "2026",
     role: "Product & Lightning engineer",
@@ -432,7 +310,7 @@ export const FLAGSHIPS: Flagship[] = [
   },
   {
     id: "verdict",
-    number: "07",
+    number: "05",
     name: "Verdict",
     year: "2026",
     role: "Smart contract & full-stack engineer",
@@ -495,79 +373,6 @@ export const FLAGSHIPS: Flagship[] = [
 
 export const LAB: LabItem[] = [
   {
-    id: "proof-of-rest",
-    name: "Proof of Rest",
-    year: "2026",
-    tagline:
-      "Lock a stake to start a work session. Stop on time and reclaim it; run over and lose part. The cool-down is enforced by the contract.",
-    stack: ["Solidity", "Monad"],
-    short: "Lock a stake to start a work session. Stop on time and reclaim it, run over and lose part.",
-    note: "Monad Playground",
-    live: "https://proof-of-rest.vercel.app",
-    repo: "https://github.com/natureloved/Proof-of-Rest",
-    category: "Protocol",
-  },
-  {
-    id: "staxiq",
-    name: "Staxiq",
-    year: "2026",
-    tagline:
-      "Where should your Bitcoin sit? A yield view for Bitcoin DeFi on Stacks, scored by an open rubric that admits when its numbers disagree with DefiLlama.",
-    stack: ["Clarity", "Stacks"],
-    short: "Where should your Bitcoin sit? A yield view for Bitcoin DeFi on Stacks, scored by an open rubric.",
-    live: "https://staxiq.vercel.app",
-    repo: "https://github.com/natureloved/Staxiq",
-    category: "Product",
-  },
-  {
-    id: "expatship",
-    name: "ExpatShip",
-    year: "2026",
-    tagline:
-      "Cross-border shipping for people moving country: instant duty-inclusive quote, generated customs invoice, live route map. It labels what is computed and what is sample data.",
-    stack: ["React", "Vite", "Supabase"],
-    short: "Cross-border shipping for people moving country: instant duty-inclusive quote and live route map.",
-    live: "https://expatship.vercel.app",
-    repo: "https://github.com/natureloved/ExpatShip",
-    category: "Product",
-  },
-  {
-    id: "deadman-vault",
-    name: "Deadman Vault",
-    year: "2026",
-    tagline:
-      "A proof-of-life treasury. Check in on schedule and your funds stay put; stop and they move to the people you chose.",
-    stack: ["Stacks", "Clarity"],
-    short: "A proof-of-life treasury. Check in on schedule and your funds stay put.",
-    live: "https://deadman-vault-eta.vercel.app",
-    repo: "https://github.com/natureloved/DeadMan-Vault",
-    category: "Protocol",
-  },
-  {
-    id: "hashpilot",
-    name: "HashPilot",
-    year: "2026",
-    tagline:
-      "A mining terminal that reads chain state and gives a straight answer: claim now, or wait. Plus a three-move playbook for your risk profile.",
-    stack: ["Next.js", "Avalanche"],
-    short: "A mining terminal that reads chain state and gives a straight answer: claim now, or wait.",
-    live: "https://hashpilot-taupe.vercel.app",
-    repo: "https://github.com/natureloved/HashPilot",
-    category: "Tooling",
-  },
-  {
-    id: "tonpilot",
-    name: "TonPilot",
-    year: "2026",
-    tagline:
-      "A Telegram bot where you describe what you want done with your wallet in plain language, and it does it. No dashboard, no dApp.",
-    stack: ["TypeScript", "TON"],
-    short: "A Telegram bot where you describe what you want done with your wallet in plain language.",
-    live: "https://tonpilot.vercel.app",
-    repo: "https://github.com/natureloved/TonPilot",
-    category: "Agent",
-  },
-  {
     id: "satsloom",
     name: "SatsLoom",
     year: "2026",
@@ -578,18 +383,6 @@ export const LAB: LabItem[] = [
     note: "Live mode · 179 tests · signet",
     repo: "https://github.com/natureloved/SatsLoom",
     category: "Protocol",
-  },
-  {
-    id: "stashflow",
-    name: "StashFlow",
-    year: "2026",
-    tagline:
-      "Goal-based savings where the goal is the point: name an amount, watch it fill up, earn yield the whole time.",
-    stack: ["Next.js 16", "LI.FI"],
-    short: "Goal-based savings where the goal is the point: name an amount, watch it fill up.",
-    live: "https://stashflow-two.vercel.app",
-    repo: "https://github.com/natureloved/StashFlow",
-    category: "Product",
   },
   {
     id: "elarsage",
