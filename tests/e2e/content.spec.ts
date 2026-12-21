@@ -3,7 +3,7 @@ import { DESKTOP, expectNoHorizontalOverflow, gotoHomeFresh } from "./helpers";
 
 /**
  * Data integrity. The site claims "no project described without a live demo or
- * a repository" and states hard numbers (225 tests, 8 demos, 8 repos). Those
+ * a repository" and states hard numbers (311 tests, 9 demos, 8 repos). Those
  * are checkable against the content files and the rendered page, so they get
  * asserted rather than taken on trust.
  */
@@ -45,7 +45,7 @@ test.describe("flagship case studies", () => {
     // number checkable.
     await page.locator("[data-case-opener='drawbound']").click();
     const dialog = page.locator("dialog.case-modal");
-    await expect(dialog).toContainText("225");
+    await expect(dialog).toContainText("311");
     await expect(dialog).toContainText("unit and integration tests");
   });
 });
@@ -77,18 +77,19 @@ test.describe("lab builds", () => {
     // 9 projects on the page since the 2026-12-21 cut = 5 flagships, the
     // ELARSAGE live-shop callout, and 3 lab builds. 8 are open-source:
     // ELARSAGE's repository is private, so it is the one entry with no
-    // Source link. 8 live demos: everything except SatsLoom, which runs
-    // against a local signet Lightning node and has no public deployment
-    // to link. Deriving rather than hardcoding keeps this honest - a project
-    // added or removed without touching the hero stat fails here instead of
-    // the site quietly advertising a number that is no longer true.
+    // Source link. 9 live demos: every project on the page links to a
+    // deployment that loads, SatsLoom included since its public site went
+    // up (verified 200 on 2026-12-21). Deriving rather than hardcoding
+    // keeps this honest - a project added or removed without touching the
+    // hero stat fails here instead of the site quietly advertising a
+    // number that is no longer true.
     const heroStats = await page.locator(".hero-stats div").evaluateAll((els) =>
       els.map((el) => ({
         value: el.querySelector("dd")?.textContent ?? "",
         label: el.querySelector("dt")?.textContent ?? "",
       })),
     );
-    expect(heroStats.map((s) => s.value)).toEqual(["225", "8", "8"]);
+    expect(heroStats.map((s) => s.value)).toEqual(["311", "9", "8"]);
     expect(heroStats.map((s) => s.label)).toEqual([
       "automated tests",
       "live demos",
@@ -107,8 +108,7 @@ test.describe("lab builds", () => {
     expect(labRepos).toBe(labEntries);
 
     // Every lab entry has a primary action pointing at something a visitor can
-    // open. For most that is the live demo; SatsLoom has no deployment so its
-    // repository takes the slot.
+    // open: the live demo, since all three featured builds now have one.
     const labPrimary = await page
       .locator("#lab .lab-entry a.project-action-primary[href^='http']")
       .count();

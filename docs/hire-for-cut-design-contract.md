@@ -74,9 +74,14 @@ named as evidence a reader cannot open.
 
 ## Counts, recounted from what the page now shows
 
-- 225 automated tests: DrawBound, unchanged.
-- 8 live demos: 5 flagships, ELARSAGE, Cynex, NutCheck. SatsLoom has no
-  public deployment and is not counted.
+Corrected 2026-12-21 after the first draft shipped stale proof: the
+recorded state had moved on (DrawBound 311/311 live fixture, SatsLoom
+436/436 live, UniSat removed upstream). The draft's 225 / 8 / 8 below
+was wrong and is replaced by:
+
+- 311 automated tests: DrawBound, current suite.
+- 9 live demos: all 9 projects on the page, SatsLoom included since its
+  public site went up (all 9 URLs verified HTTP 200 on 2026-12-21).
 - 8 open-source projects: 5 flagships plus Cynex, SatsLoom, NutCheck.
   ELARSAGE's repository is private and is not counted.
 

@@ -18,7 +18,7 @@ test.describe("opening boot check", () => {
     // One expectation for all the copy: the splash stays up for ten
     // seconds, so seven separate assertions would be slow but not racy.
     await expect(splash).toHaveText(
-      /Akinola Adejoke.*225 automated tests.*green.*8 live demos.*8 open-source projects.*linked.*Every claim on this page links to something you can check\./s,
+      /Akinola Adejoke.*311 automated tests.*green.*9 live demos.*8 open-source projects.*linked.*Every claim on this page links to something you can check\./s,
     );
     await expect(splash.getByRole("button", { name: "Skip" })).toBeVisible();
 

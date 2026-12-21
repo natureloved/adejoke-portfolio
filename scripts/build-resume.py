@@ -437,6 +437,7 @@ def verify(output: Path) -> None:
         "tipwall": "cut from the site 2026-12-21, see the design contract",
         "tonpilot": "cut from the site 2026-12-21, see the design contract",
         "hashpilot": "cut from the site 2026-12-21, see the design contract",
+        "unisat": "the wallet path was removed upstream; the site must not claim it",
         "restguardian": "a project no longer on the site",
         "final-year": "no final-year degree is being studied",
     }
