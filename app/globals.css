@@ -2999,8 +2999,29 @@ h2 em {
 }
 
 .case-header {
-  padding: 36px 40px 30px;
+  padding: 28px 40px 30px;
   border-bottom: 1px solid #dfe4d6;
+}
+
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0 0 18px;
+  color: var(--green);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.case-back .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.case-back:hover,
+.case-back:focus-visible {
+  color: var(--green-dark);
 }
 
 .case-header .eyebrow {
@@ -3048,7 +3069,7 @@ h2 em {
 
 .case-layout {
   display: grid;
-  grid-template-columns: 1fr 190px;
+  grid-template-columns: minmax(0, 1fr) 240px;
   gap: 34px;
   margin-top: 23px;
 }
@@ -3101,34 +3122,43 @@ h2 em {
   background: #eef2e7;
 }
 
+.case-facts dl {
+  display: grid;
+  gap: 18px;
+}
+
+.case-fact {
+  min-width: 0;
+}
+
 .case-facts dt {
-  margin-top: 21px;
+  margin: 0;
   color: #65705a;
   font-family: var(--mono);
   font-size: 13px;
+  line-height: 1.45;
   text-transform: uppercase;
   letter-spacing: 0.8px;
 }
 
-.case-facts dt:first-child {
-  margin-top: 0;
-}
-
 .case-facts dd {
-  margin: 7px 0 0;
+  margin: 6px 0 0;
   color: #5f6f52;
   font-size: 0.875rem;
-  line-height: 1.85;
+  line-height: 1.7;
 }
 
 .case-facts .project-tags {
-  gap: 5px;
-  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
 }
 
 .case-facts .project-tags span {
   background: #f8faf4;
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .case-footer {
@@ -3686,18 +3716,31 @@ h2 em {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+  .case-facts {
+    padding: 18px 16px;
+  }
   .case-facts dl {
     display: grid;
-    grid-template-columns: 75px 1fr;
-    gap: 12px 15px;
-    align-items: start;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .case-fact {
+    padding: 14px 0;
+    border-top: 1px solid #dde4d2;
+  }
+  .case-fact:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .case-fact:last-child {
+    padding-bottom: 0;
   }
   .case-facts dt,
   .case-facts dd {
     margin: 0;
   }
-  .case-facts dt {
-    padding-top: 2px;
+  .case-facts dd {
+    margin-top: 6px;
   }
 }
 
@@ -3986,7 +4029,10 @@ h2 em {
     padding: 10px 11px;
   }
   .case-header {
-    padding: 32px 24px 25px;
+    padding: 20px 24px 25px;
+  }
+  .case-back {
+    margin-bottom: 14px;
   }
   .case-title {
     font-size: 2.6875rem;

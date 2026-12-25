@@ -8,6 +8,10 @@ export default function CaseStudy({ project }: { project: Flagship }) {
   return (
     <article className="case-page">
       <div className="case-header">
+        <Link className="case-back" href="/#work">
+          <Icon name="i-arrow-left" />
+          Back to work
+        </Link>
         <Eyebrow>
           {project.number} {project.role}
         </Eyebrow>
@@ -79,12 +83,16 @@ export default function CaseStudy({ project }: { project: Flagship }) {
 
           <aside className="case-facts">
             <dl>
-              <dt>Context</dt>
-              <dd>{project.context}</dd>
-              <dt>Year</dt>
-              <dd>{project.year}</dd>
+              <div className="case-fact">
+                <dt>Context</dt>
+                <dd>{project.context}</dd>
+              </div>
+              <div className="case-fact">
+                <dt>Year</dt>
+                <dd>{project.year}</dd>
+              </div>
               {project.proof.map((p) => (
-                <div key={p.label}>
+                <div className="case-fact" key={p.label}>
                   <dt>{p.label}</dt>
                   <dd>
                     {p.href ? (
@@ -97,14 +105,16 @@ export default function CaseStudy({ project }: { project: Flagship }) {
                   </dd>
                 </div>
               ))}
-              <dt>Stack</dt>
-              <dd>
-                <div className="project-tags">
-                  {project.tech.stack.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </div>
-              </dd>
+              <div className="case-fact case-fact-stack">
+                <dt>Stack</dt>
+                <dd>
+                  <div className="project-tags">
+                    {project.tech.stack.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                </dd>
+              </div>
             </dl>
           </aside>
         </div>
@@ -131,7 +141,8 @@ export default function CaseStudy({ project }: { project: Flagship }) {
               </a>
             ) : null}
             <Link className="btn btn-outline" href="/#work">
-              Back to the work
+              <Icon name="i-arrow-left" />
+              Back to work
             </Link>
           </div>
         </div>

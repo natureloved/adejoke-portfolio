@@ -185,6 +185,55 @@ test.describe("case study routes", () => {
     await expect(page.locator(".case-page")).toContainText("IMEI");
     await expect(page.locator(".case-page")).not.toContainText("testimonial");
   });
+
+  test("every case study has a back link at the top and bottom", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const slug of ["elarsage-gadgets", "satsloom", "acadex", "voz", "lighnib", "verdict"]) {
+      await page.goto(`/work/${slug}`, { waitUntil: "domcontentloaded" });
+      const top = page.locator(".case-header .case-back");
+      await expect(top).toBeVisible();
+      await expect(top).toHaveAttribute("href", "/#work");
+      const box = await top.boundingBox();
+      expect(box!.height).toBeGreaterThanOrEqual(40);
+      await expect(page.locator(".case-footer a[href='/#work']")).toBeVisible();
+      await expect(page.locator(".site-header .brand")).toHaveAttribute("href", "/");
+    }
+  });
+
+  test("mobile case-study facts stack as full-width rows", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/work/elarsage-gadgets", { waitUntil: "domcontentloaded" });
+    await page.locator(".case-facts").scrollIntoViewIfNeeded();
+
+    const facts = page.locator(".case-fact");
+    await expect(facts).toHaveCount(6);
+
+    const boxes = await facts.evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        const dt = el.querySelector("dt")!.getBoundingClientRect();
+        const dd = el.querySelector("dd")!.getBoundingClientRect();
+        return {
+          width: r.width,
+          dtTop: dt.top,
+          ddTop: dd.top,
+          dtHeight: dt.height,
+        };
+      }),
+    );
+    for (const box of boxes) {
+      expect(box.width).toBeGreaterThan(240);
+      expect(box.ddTop).toBeGreaterThanOrEqual(box.dtTop + box.dtHeight - 1);
+      expect(box.dtHeight).toBeLessThan(40);
+    }
+
+    const pills = await page.locator(".case-facts .project-tags span").evaluateAll((els) =>
+      els.map((el) => el.getBoundingClientRect().height),
+    );
+    for (const height of pills) {
+      expect(height).toBeLessThan(36);
+    }
+  });
 });
 
 test.describe("toolkit", () => {
