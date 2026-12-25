@@ -113,6 +113,7 @@ def parse_lab() -> list[dict]:
                 "tagline": find(chunk, "tagline") or "",
                 "stack": parse_string_array(chunk, "stack") or [],
                 "live": find(chunk, "live") or "",
+                "repo": find(chunk, "repo") or "",
             }
         )
     return out
@@ -290,6 +291,14 @@ class Resume:
         self.page = 1
         self.y = PAGE_H - MARGIN
         self.sans, self.bold, self.mono = register_fonts()
+        self.links: list[tuple[str, float, float, float, float]] = []
+
+    def add_link(self, url: str, x: float, y: float, w: float, h: float) -> None:
+        """Record a clickable annotation. Drawn text stays the same."""
+        if not url:
+            return
+        self.links.append((url, x, y, w, h))
+        self.c.linkURL(url, (x, y, x + w, y + h), relative=0, thickness=0)
 
     # -- primitives ---------------------------------------------------------
 
@@ -391,10 +400,15 @@ class Resume:
         self.c.setFont(self.mono, 7.4)
         self.c.setFillColor(FAINT)
         self.c.drawString(MARGIN, base, self.footer_page_number())
-        self.c.drawRightString(
-            PAGE_W - MARGIN,
-            base,
-            ellipsize("github.com/natureloved", self.mono, 7.4, CONTENT_W * 0.6),
+        footer_label = ellipsize("adejoke.my.id", self.mono, 7.4, CONTENT_W * 0.6)
+        footer_w = pdfmetrics.stringWidth(footer_label, self.mono, 7.4)
+        self.c.drawRightString(PAGE_W - MARGIN, base, footer_label)
+        self.add_link(
+            "https://adejoke.my.id",
+            PAGE_W - MARGIN - footer_w,
+            base - 2,
+            footer_w,
+            11,
         )
 
     def save(self) -> None:
@@ -449,6 +463,7 @@ def verify(output: Path) -> None:
         ("first-year radiography", "the current field of study"),
         ("rastadev_", "the corrected social handle"),
         ("github.com/natureloved", "the repository link"),
+        ("adejoke.my.id", "the portfolio link"),
         ("satsloom", "a flagship project"),
         ("drawbound", "a lab project"),
         ("nutcheck", "a lab project"),
@@ -456,6 +471,29 @@ def verify(output: Path) -> None:
     for term, why in required:
         if term not in text:
             raise SystemExit(f"resume is missing {term!r}: {why}")
+
+    annots = 0
+    uris: list[str] = []
+    for page in reader.pages:
+        for annot in page.get("/Annots") or []:
+            obj = annot.get_object()
+            if obj.get("/Subtype") == "/Link":
+                annots += 1
+                action = obj.get("/A")
+                if action and action.get("/URI"):
+                    uris.append(str(action.get("/URI")))
+    if annots < 6:
+        raise SystemExit(f"resume has {annots} link annotations, expected clickable URLs")
+    needed = [
+        "mailto:akinolaa769@gmail.com",
+        "https://github.com/natureloved",
+        "https://www.linkedin.com/in/akinola-adejoke-0b7059324",
+        "https://x.com/RastaDev_",
+        "https://adejoke.my.id",
+    ]
+    missing_links = [u for u in needed if not any(u.rstrip("/") in got.rstrip("/") for got in uris)]
+    if missing_links:
+        raise SystemExit(f"resume missing clickable links: {', '.join(missing_links)}")
 
     # Every live URL on the page should appear, so the resume and the site
     # stay the same list.
@@ -497,7 +535,15 @@ def build() -> None:
     # -- masthead -----------------------------------------------------------
     doc.c.setFont(doc.bold, 21)
     doc.c.setFillColor(INK)
-    doc.c.drawString(MARGIN, doc.y, name.upper())
+    name_label = name.upper()
+    doc.c.drawString(MARGIN, doc.y, name_label)
+    doc.add_link(
+        "https://adejoke.my.id",
+        MARGIN,
+        doc.y - 2,
+        pdfmetrics.stringWidth(name_label, doc.bold, 21),
+        22,
+    )
     doc.y -= 7.6 * mm
 
     doc.c.setFont(doc.bold, 10.6)
@@ -510,14 +556,18 @@ def build() -> None:
     # Laid out by measured width rather than fixed percentages. The LinkedIn
     # slug is long enough to run into the X handle when the columns are
     # placed by hand, and the gap has to survive a longer or shorter URL.
-    contacts = [email, github, linkedin, x]
+    contacts = [
+        (email, f"mailto:{email}"),
+        (github, f"https://{github}"),
+        (linkedin, f"https://{linkedin}"),
+        (x, f"https://{x}"),
+    ]
     contact_w = CONTENT_W / len(contacts)
-    for i, value in enumerate(contacts):
-        doc.c.drawString(
-            MARGIN + contact_w * i,
-            doc.y,
-            ellipsize(value, doc.mono, 8, contact_w - 4 * mm),
-        )
+    for i, (value, href) in enumerate(contacts):
+        label = ellipsize(value, doc.mono, 8, contact_w - 4 * mm)
+        x0 = MARGIN + contact_w * i
+        doc.c.drawString(x0, doc.y, label)
+        doc.add_link(href, x0, doc.y - 2, pdfmetrics.stringWidth(label, doc.mono, 8), 11)
     doc.y -= 3.6 * mm
     doc.c.setStrokeColor(GREEN)
     doc.c.setLineWidth(1.1)
@@ -570,7 +620,21 @@ def build() -> None:
     for f in flagships:
         meta = (f["live"] or f["repo"]).replace("https://", "")
         sub = f["headline"] or f["role"]
+        meta_y = doc.y
         doc.entry(f["name"], unescape(sub), meta, None)
+        if meta:
+            meta_w = pdfmetrics.stringWidth(ellipsize(meta, doc.mono, 7.6, CONTENT_W * 0.52), doc.mono, 7.6)
+            live_url = f["live"] or f["repo"]
+            doc.add_link(live_url, PAGE_W - MARGIN - meta_w, meta_y - 2, meta_w, 11)
+        if f["repo"]:
+            # The project name is the source link, so the two-page layout stays intact.
+            doc.add_link(
+                f["repo"],
+                MARGIN,
+                meta_y - 2,
+                pdfmetrics.stringWidth(f["name"], doc.bold, 10.4),
+                12,
+            )
         if f["stack"]:
             doc.text("  " + " \u00b7 ".join(f["stack"]), size=8.2, color=FAINT, leading=4 * mm)
         doc.space(1 * mm)
@@ -627,11 +691,20 @@ def build() -> None:
         doc.c.drawString(MARGIN, doc.y, item["name"])
         doc.c.setFont(doc.mono, 7.4)
         doc.c.setFillColor(FAINT)
-        doc.c.drawRightString(
-            PAGE_W - MARGIN,
-            doc.y,
-            ellipsize((item["live"] or "").replace("https://", ""), doc.mono, 7.4, CONTENT_W * 0.5),
-        )
+        live_label = ellipsize((item["live"] or "").replace("https://", ""), doc.mono, 7.4, CONTENT_W * 0.5)
+        live_w = pdfmetrics.stringWidth(live_label, doc.mono, 7.4)
+        doc.c.drawRightString(PAGE_W - MARGIN, doc.y, live_label)
+        name_y = doc.y
+        if item["live"]:
+            doc.add_link(item["live"], PAGE_W - MARGIN - live_w, doc.y - 2, live_w, 11)
+        if item.get("repo"):
+            doc.add_link(
+                item["repo"],
+                MARGIN,
+                name_y - 2,
+                pdfmetrics.stringWidth(item["name"], doc.bold, 9.6),
+                12,
+            )
         doc.y -= 4.2 * mm
         doc.text(item["tagline"], size=8.6, leading=4.2 * mm)
         if item["stack"]:

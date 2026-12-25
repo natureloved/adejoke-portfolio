@@ -15,22 +15,17 @@ The site is written for three different readers at once: a recruiter who does no
 software, a Web3 protocol team, and a prospective client. So it rests on two principles:
 
 1. **Plain first, technical on demand.** Every project states its idea in ordinary English
-   before any jargon appears. A 13-term glossary decodes the vocabulary. A `Plain` /
-   `Technical` toggle (persisted in `localStorage`) reveals the engineering position and
-   each project's architecture layer without duplicating the page.
+   before any jargon appears. A short glossary decodes the remaining vocabulary. A `Plain` /
+   `Technical` toggle (persisted in `localStorage`) reveals the engineering position without
+   duplicating the page. The toggle lives once, in the header.
 2. **Claims carry links.** No project is described without a live demo or a repository.
    Hard numbers come from the projects' own test suites and READMEs, not from invented
    dashboards.
 
 ## The opening
 
-Before the content displays, a first-time visitor in a session sees a short
-boot check: the site's own proof numbers, 436 automated tests, 9 live
-demos, 8 open-source projects, each with what the number means on this
-page. It stays up for ten seconds. It never appears twice in a session,
-never appears under reduced motion or without JavaScript, and a Skip
-button, Escape, or a tap anywhere dismisses it at once. `?splash=1`
-forces it on for testing, `?splash=0` forces it off.
+The hero is visible immediately. There is no blocking intro overlay and no
+scroll lock on first visit.
 
 Accessibility and legibility are requirements, not polish: a 13px type floor for real
 content, a 17px body size, visible 2px focus rings, 40px minimum tap targets,
@@ -75,12 +70,10 @@ from the flagships on 2026-12-21 when SatsLoom was promoted). Nine projects
 in total, each with a live demo, and all but ELARSAGE with a public
 repository.
 
-Every project whose live site allows framing shows a live preview of the
-deployment itself, embedded in a browser frame and lazy-mounted on approach:
-ELARSAGE, SatsLoom (hero, card and case study), Voz, Lighnib, Verdict, Cynex
-and NutCheck. Acadex (`X-Frame-Options: DENY`) and DrawBound
-(`frame-ancestors 'none'`) refuse embedding and keep real screenshots. The
-reasoning is in `docs/satsloom-flagship-previews-design-contract.md`.
+Every project preview is a real screenshot of the live deployment. Desktop
+visitors can opt into a live iframe with "Load live preview", except Lighnib,
+whose previous embed reached a dead tunnel. Case studies are shareable routes
+at `/work/[slug]`.
 
 Cut from the site on 2026-12-21, after reviewer feedback that eighteen
 projects asked the reader to do the ranking: PegWatch and TipWall (flagships),

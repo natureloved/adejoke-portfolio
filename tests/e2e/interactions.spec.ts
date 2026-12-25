@@ -12,7 +12,7 @@ test.describe("reading mode", () => {
     await gotoHomeFresh(page);
 
     await expect(page.locator("html")).toHaveAttribute("data-reading", "plain");
-    const plainCopy = page.locator(".hero-description[data-plain]");
+    const plainCopy = page.locator(".hero-description").first();
     await expect(plainCopy).toBeVisible();
     // Plain mode must not be the technical paragraph wearing a different label.
     const text = await plainCopy.innerText();
@@ -43,49 +43,27 @@ test.describe("reading mode", () => {
   });
 });
 
-test.describe("case study dialog", () => {
-  test("opens, shows the project and closes on Escape", async ({ page }) => {
+test.describe("case study pages", () => {
+  test("opens the project case study from the card", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const dialog = page.locator("dialog.case-modal");
-    await expect(dialog).toBeHidden();
-
-    await page.locator("[data-case-opener='satsloom']").click();
-    await expect(dialog).toBeVisible();
+    await page.locator("[data-case-opener='satsloom']").first().click();
+    await expect(page).toHaveURL(/\/work\/satsloom/);
     await expect(page.locator("#case-title")).toHaveText("SatsLoom");
-    // The deep content only exists in the dialog, so this proves the case
-    // study really rendered rather than the card being cloned.
-    await expect(dialog).toContainText("preimage");
-
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
+    await expect(page.locator(".case-page")).toContainText("preimage");
   });
 
-  test("returns focus to the card that opened it", async ({ page }) => {
+  test("a second case opens a different page", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const opener = page.locator("[data-case-opener='satsloom']");
-    await opener.click();
-    await expect(page.locator("dialog.case-modal")).toBeVisible();
-
-    await page.keyboard.press("Escape");
-    await expect(page.locator("dialog.case-modal")).toBeHidden();
-    await expect(opener).toBeFocused();
-  });
-
-  test("a second case opens a different dialog, not the first one again", async ({ page }) => {
-    await page.setViewportSize(DESKTOP);
-    await gotoHomeFresh(page);
-
-    await page.locator("[data-case-opener='satsloom']").click();
+    await page.locator("[data-case-opener='satsloom']").first().click();
     await expect(page.locator("#case-title")).toHaveText("SatsLoom");
-    await page.keyboard.press("Escape");
 
-    await page.locator("[data-case-opener='voz']").click();
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.locator("[data-case-opener='voz']").first().click();
     await expect(page.locator("#case-title")).toHaveText("Voz");
-    await page.keyboard.press("Escape");
   });
 });
 

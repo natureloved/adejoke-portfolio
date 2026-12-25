@@ -83,8 +83,6 @@ test.describe("phone reading mode", () => {
   test("the toggle is reachable and switches the copy", async ({ page }) => {
     await gotoHomeFresh(page);
 
-    // At a phone width the header's copy is hidden, so the hero's copy is the
-    // one always on screen - the choice must never require opening a menu.
     const group = page.getByRole("group", { name: "Reading mode" });
     await expect(group).toBeVisible();
     await group.getByRole("button", { name: "Technical" }).click();
@@ -95,18 +93,6 @@ test.describe("phone reading mode", () => {
   test("no reading toggle is duplicated in the header", async ({ page }) => {
     await gotoHomeFresh(page);
 
-    // The bug this replaced: the header's copy and the menu's copy were both
-    // rendered and nothing hid the menu's, so the header showed two
-    // "Plain / Technical" controls on top of each other. The hero's own copy
-    // is a third render of the same switch and stays visible by design.
-    const headerCopies = await page.evaluate(() =>
-      [...document.querySelectorAll(".site-header .reading-switch")].filter((s) => {
-        const r = s.getBoundingClientRect();
-        return r.width > 0 && r.height > 0;
-      }).length,
-    );
-    expect(headerCopies).toBe(0);
-
     const onScreen = await page.evaluate(() =>
       [...document.querySelectorAll(".reading-switch")].filter((s) => {
         const r = s.getBoundingClientRect();
@@ -114,5 +100,6 @@ test.describe("phone reading mode", () => {
       }).length,
     );
     expect(onScreen).toBe(1);
+    await expect(page.locator(".site-header .reading-switch")).toBeVisible();
   });
 });

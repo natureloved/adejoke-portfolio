@@ -17,21 +17,15 @@ test("the header collapses to the hamburger and does not overflow", async ({ pag
 
   await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
   await expect(page.locator(".main-nav")).toBeHidden();
-  await expect(page.locator(".header-reading")).toBeHidden();
+  await expect(page.locator(".header-reading")).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
 
-test("the reading mode moves into the menu, with its words", async ({ page }) => {
+test("the single reading toggle stays in the header", async ({ page }) => {
   await gotoHomeFresh(page);
-  await page.getByRole("button", { name: "Open menu" }).click();
-
-  const menu = page.locator(".main-nav");
-  await expect(menu).toHaveClass(/open/);
-  await expect(menu.locator(".mobile-reading-hint")).toBeVisible();
-
-  // Words, not icons: this band has room, so the label is the instruction.
-  await expect(menu.getByRole("button", { name: "Technical" })).toBeVisible();
-  await menu.getByRole("button", { name: "Technical" }).click();
+  await expect(page.locator(".header-reading .reading-switch")).toBeVisible();
+  await expect(page.locator(".reading-switch")).toHaveCount(1);
+  await page.locator(".header-reading").getByRole("button", { name: "Technical" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-reading", "technical");
 });
 

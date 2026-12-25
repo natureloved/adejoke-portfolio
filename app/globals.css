@@ -579,16 +579,8 @@ h2 em {
     place-items: center;
   }
 
-  /* The toggle moves into the menu here, where it has room for its words. */
+  /* One reading toggle, always in the header. */
   .header-reading {
-    display: none;
-  }
-
-  /* Which copy is visible flips here: the header's is out, the menu's is in. */
-  .main-nav .mobile-reading {
-    margin-top: 18px;
-    padding-top: 17px;
-    border-top: 1px solid var(--line);
     display: block;
   }
 
@@ -2729,8 +2721,10 @@ h2 em {
 .social-links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   color: #64705a;
   font-size: 13px;
 }
@@ -2756,8 +2750,8 @@ h2 em {
 }
 
 .social-links .icon {
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
 }
 
 .footer-bottom {
@@ -3441,11 +3435,7 @@ h2 em {
     display: grid;
     place-items: center;
   }
-  /* Below 1100px the menu is the only nav, so its reading toggle is live. */
   .header-reading {
-    display: none;
-  }
-  .main-nav .mobile-reading {
     display: block;
   }
   .main-nav {
@@ -4306,6 +4296,17 @@ body.splash-open {
   text-overflow: ellipsis;
 }
 
+.live-preview-host-short {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .live-preview-host-full,
+  .live-preview-host-short {
+    display: none;
+  }
+}
+
 .live-preview-dot {
   flex-shrink: 0;
   width: 7px;
@@ -4334,7 +4335,7 @@ body.splash-open {
   border-radius: 999px;
   background: var(--lime);
   color: var(--green-dark);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.4px;
 }
 
@@ -4393,6 +4394,33 @@ body.splash-open {
   transform-origin: top left;
   pointer-events: none;
   background: #fff;
+}
+
+.live-preview-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.live-preview-load {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 0;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-preview .live-preview-load,
+.lab-preview .live-preview-load,
+.hero-preview .live-preview-load {
+  margin: 8px 10px 10px;
 }
 
 .live-preview-loading {
@@ -4540,6 +4568,10 @@ body.splash-open {
   box-shadow: none;
 }
 
+.hero-preview .live-preview-shot {
+  height: 239px;
+}
+
 /* Case dialog: preview at the screenshot's place and height. */
 .case-preview {
   border-bottom: 1px solid #dfe4d6;
@@ -4552,8 +4584,8 @@ body.splash-open {
 }
 
 .case-preview .live-preview-frame {
-  aspect-ratio: auto;
-  height: 240px;
+  aspect-ratio: 1200 / 750;
+  height: auto;
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -4857,4 +4889,61 @@ html[data-reading-switched="true"][data-reading="technical"] [data-tech] {
   .live-preview {
     transform: none !important;
   }
+}
+
+.about-also {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.contact-place {
+  margin-top: 14px;
+  color: #3f5134;
+  font-size: 0.9375rem;
+}
+
+.contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+
+.contact-socials a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  color: #243e2e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-page-wrap {
+  padding: 48px 0 80px;
+}
+
+.case-page {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+a.lab-proof {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-stats dt a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-description a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

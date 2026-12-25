@@ -14,10 +14,7 @@ import { useEffect } from "react";
  * - [data-parallax] elements drift against the scroll at a fraction of
  *   its speed, transform only, rAF-throttled, viewport-gated.
  *
- * The boot-check splash owns the first ten seconds of a first visit, so
- * nothing here starts until it lifts: the hero entrance is choreography
- * for the reveal, not motion spent behind an overlay. Repeat visits and
- * ?splash=0 start at once.
+ * The hero entrance starts as soon as the page hydrates.
  *
  * Failsafes: anything still armed six seconds after arming is settled by
  * force, and reduced motion never arms at all (a CSS override also pins
@@ -25,31 +22,6 @@ import { useEffect } from "react";
  */
 
 const STAGGER = [0, 60, 110, 170, 240, 320];
-
-function splashGone(): boolean {
-  return !document.documentElement.hasAttribute("data-splash");
-}
-
-function whenSplashLifts(): Promise<void> {
-  if (splashGone()) return Promise.resolve();
-  return new Promise((resolve) => {
-    const observer = new MutationObserver(() => {
-      if (splashGone()) {
-        observer.disconnect();
-        resolve();
-      }
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-splash"],
-    });
-    // The splash lifts by 10.2s at the latest; never wait past that.
-    window.setTimeout(() => {
-      observer.disconnect();
-      resolve();
-    }, 11_000);
-  });
-}
 
 function countUp(el: HTMLElement) {
   const target = Number(el.dataset.count);
@@ -76,7 +48,6 @@ export default function Motion() {
     const cleanups: Array<() => void> = [];
 
     const run = async () => {
-      await whenSplashLifts();
       if (cancelled) return;
 
       const root = document.documentElement;
