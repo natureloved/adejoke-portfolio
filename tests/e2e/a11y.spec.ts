@@ -68,13 +68,10 @@ test.describe("axe: no violations", () => {
     ).toEqual([]);
   });
 
-  test("with the case dialog open there are still zero violations", async ({ page }) => {
+  test("the case study page has zero violations", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await gotoHomeFresh(page);
-
-    await waitForEntranceSettled(page);
-    await page.locator("[data-case-opener='satsloom']").click();
-    await expect(page.locator("dialog.case-modal")).toBeVisible();
+    await page.goto("/work/satsloom", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#case-title")).toBeVisible();
     await page.waitForTimeout(400);
 
     const results = await new AxeBuilder({ page })

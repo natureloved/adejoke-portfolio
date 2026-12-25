@@ -28,6 +28,32 @@ const nextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      {
+        source: "/resume.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="Akinola-Adejoke-Resume.pdf"',
+          },
+        ],
+      },
+      {
+        source: "/Akinola-Adejoke-Resume.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="Akinola-Adejoke-Resume.pdf"',
+          },
+        ],
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/Akinola-Adejoke-Resume.pdf",
+        destination: "/resume.pdf",
+      },
     ];
   },
 };

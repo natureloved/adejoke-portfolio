@@ -12,11 +12,13 @@ import Story from "@/components/Story";
 import Toolkit from "@/components/Toolkit";
 import Work from "@/components/Work";
 import IconSprite from "@/components/IconSprite";
+import CaseHashRedirect from "@/components/CaseHashRedirect";
 
 export default function Home() {
   return (
     <ContactProvider>
       <IconSprite />
+      <CaseHashRedirect />
       <Nav />
       <main id="main">
         <Hero />

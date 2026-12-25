@@ -3,21 +3,6 @@ import { LAB } from "@/data/work";
 import LivePreview from "./LivePreview";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
-/*
- * The lab is three builds, each carrying proof a visitor can check. The
- * eight-row compact list and its category filter were cut on 2026-12-21:
- * eighteen projects asked the reader to do the ranking, so the page now
- * shows nine in total and every one earns its place. ELARSAGE GADGETS is
- * in the data file for the resume generator but renders as the live-shop
- * callout in Work, not here. See docs/hire-for-cut-design-contract.md.
- *
- * Cynex and NutCheck show live previews of their deployments, the same
- * treatment as the ELARSAGE callout. DrawBound dropped here from the
- * flagships on 2026-12-21 and its site refuses framing
- * (frame-ancestors 'none'), so its card carries a real screenshot and
- * says so in the caption. See
- * docs/satsloom-flagship-previews-design-contract.md.
- */
 const FEATURED_IDS = ["cynex", "nutcheck", "drawbound"] as const;
 const FEATURED = FEATURED_IDS.map((id) => LAB.find((l) => l.id === id)!);
 
@@ -76,13 +61,14 @@ export default function Lab() {
             key={l.id}
             data-live={l.live ? "true" : "false"}
           >
-            {/*
-              The preview chrome carries the Live signal, so the status
-              pill only renders on the screenshot card, where nothing
-              else says it. The pill and data-live must agree.
-            */}
-            {l.preview && l.live ? (
-              <LivePreview url={l.live} name={l.name} className="lab-preview" />
+            {l.shot && l.live && l.preview ? (
+              <LivePreview
+                url={l.live}
+                name={l.name}
+                shot={l.shot}
+                allowLive={l.preview === true}
+                className="lab-preview"
+              />
             ) : l.shot ? (
               <figure className="lab-shot">
                 <Image
@@ -105,10 +91,40 @@ export default function Lab() {
 
             <h3 className="project-title">{l.name}</h3>
             <p className="lab-proof-row">
-              <span className="lab-proof">{l.proof}</span>
+              {l.proofHref ? (
+                <a className="lab-proof" href={l.proofHref} target="_blank" rel="noopener noreferrer">
+                  {l.proof}
+                </a>
+              ) : (
+                <span className="lab-proof">{l.proof}</span>
+              )}
               {l.joint ? <span className="lab-joint">Joint build</span> : null}
             </p>
-            <p className="project-description">{l.tagline}</p>
+            <p className="project-description">
+              {l.id === "nutcheck" ? (
+                <>
+                  Joint build with Johnson (Jayanng). The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label.{" "}
+                  <a href="https://github.com/Jayanng/nutcheck" target="_blank" rel="noopener noreferrer">
+                    293 tests
+                  </a>{" "}
+                  pass, and a real residue collision it catches is filed as{" "}
+                  <a href="https://github.com/cashubtc/cashu.me/issues/629" target="_blank" rel="noopener noreferrer">
+                    cashu.me issue 629
+                  </a>
+                  .
+                </>
+              ) : l.id === "drawbound" ? (
+                <>
+                  Borrow against your Bitcoin without ever handing it over. A self-custodial credit protocol on Tachi signet where every draw, repay and unlock needs a fresh loan-health proof, and a draw pays out to your own key, never to a vault address nobody can spend from.{" "}
+                  <a href="https://github.com/natureloved/DrawBound" target="_blank" rel="noopener noreferrer">
+                    311 tests
+                  </a>{" "}
+                  pass. Honest limits: the live fixture&apos;s DRAW is a proof-gated self-transfer, not lender credit, and live UNLOCK is unproven.
+                </>
+              ) : (
+                l.tagline
+              )}
+            </p>
             <div className="project-tags">
               {l.note ? <span>{l.note}</span> : null}
               {l.stack.slice(0, 3).map((t) => (

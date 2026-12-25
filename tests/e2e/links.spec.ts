@@ -88,7 +88,7 @@ test.describe("images", () => {
 
   test("every image actually loads", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/?splash=0", { waitUntil: "domcontentloaded" });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
 
     // Images are lazy except the hero, so wait for each to settle before
     // checking naturalWidth, which is 0 until the file has decoded. Lazy
@@ -118,19 +118,14 @@ test.describe("images", () => {
     expect(broken).toEqual([]);
   });
 
-  test("hero art is a live preview of the flagship, not a mock", async ({ page }) => {
+  test("hero art is a screenshot of the flagship, not a mock", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // The largest visual on the page is evidence: the SatsLoom router
-    // itself, embedded in the art board's browser window. It mounts
-    // after the splash lifts (?splash=0 here, so at once), is out of
-    // the tab order, and never intercepts a click.
-    const frame = page.locator(".hero-art iframe.live-preview-iframe");
-    await expect(frame).toHaveCount(1, { timeout: 10_000 });
-    await expect(frame).toHaveAttribute("src", "https://satsloom.vercel.app");
-    await expect(frame).toHaveAttribute("title", "Live preview of SatsLoom");
-    await expect(frame).toHaveAttribute("tabindex", "-1");
+    const shot = page.locator(".hero-art img.live-preview-shot");
+    await expect(shot).toHaveCount(1);
+    await expect(shot).toHaveAttribute("src", /satsloom/);
+    await expect(page.locator(".hero-art iframe")).toHaveCount(0);
   });
 });
 
@@ -185,7 +180,18 @@ test.describe("document metadata", () => {
     expect(sitemap.ok()).toBe(true);
     const body = await sitemap.text();
     const matches = body.match(/<loc>/g) ?? [];
-    expect(matches.length).toBe(1);
+    expect(matches.length).toBe(7);
+    expect(body).toContain("/work/satsloom");
+    expect(body).toContain("/work/elarsage-gadgets");
+  });
+
+  test("apple-touch-icon is a 180x180 PNG", async ({ request }) => {
+    const res = await request.get("/apple-touch-icon.png");
+    expect(res.status()).toBe(200);
+    const buf = await res.body();
+    expect(buf.subarray(1, 4).toString()).toBe("PNG");
+    expect(buf.readUInt32BE(16)).toBe(180);
+    expect(buf.readUInt32BE(20)).toBe(180);
   });
 
   test("the social card renders at 1200x630", async ({ page }) => {

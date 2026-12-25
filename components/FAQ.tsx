@@ -79,8 +79,8 @@ export default function FAQ() {
             Everything else, <em>answered.</em>
           </SectionTitle>
           <p data-motion="rise" data-motion-delay="120">
-            The questions I get most, hiring first, plus every piece of jargon on this page,
-            defined in one sentence each. No account required, no email gate.
+            The questions I get most, hiring first, plus the few terms this page
+            still uses, defined in one sentence each. No account required, no email gate.
           </p>
           <a className="text-link" href="#contact">
             Ask something else

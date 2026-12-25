@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="container site-footer">
       <div className="footer-top" data-motion-group>
         <div className="footer-brand" data-motion="fade">
-          <a className="brand" href="#top">
+          <a className="brand" href="/#top">
             <span className="brand-mark" aria-hidden="true">
               <Icon name="i-sparkle" />
             </span>

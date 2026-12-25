@@ -33,6 +33,7 @@ test.describe("back to top button", () => {
     await page.evaluate(() => window.scrollTo(0, window.innerHeight * 3));
 
     const button = page.locator(".back-to-top");
+    await expect(button).toHaveAttribute("data-shown", "true");
     await button.focus();
     await expect(button).toBeFocused();
     await page.keyboard.press("Enter");

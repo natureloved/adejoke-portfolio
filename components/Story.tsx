@@ -114,6 +114,7 @@ export default function Story() {
           </ol>
 
           <p className="about-closing" data-motion="fade" data-motion-delay="160">{STORY.closing}</p>
+          <p className="about-also" data-motion="fade" data-motion-delay="200">{STORY.also}</p>
         </div>
       </div>
 

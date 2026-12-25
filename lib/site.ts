@@ -6,6 +6,9 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/akinola-adejoke-0b7059324",
   x: "https://x.com/RastaDev_",
   resume: "/resume.pdf",
+  resumeDownload: "Akinola-Adejoke-Resume.pdf",
+  location: "Lagos, Nigeria",
+  timezone: "WAT (UTC+1)",
   availability: "Open to product & engineering work",
   /**
    * The build date, stamped at build time in next.config.mjs so the colophon
@@ -46,6 +49,7 @@ export const HERO_PROOF = [
     value: "436",
     label: "automated tests",
     note: "in the flagship merchant router",
+    href: "https://github.com/natureloved/SatsLoom",
   },
   {
     value: "9",
@@ -162,6 +166,13 @@ export const STORY = {
   ],
   closing:
     "Different fields, same instinct: take something complicated, understand it honestly, and make it usable by someone who has never heard of it.",
+  /**
+   * Secondary to the developer headline. Each clause is a public fact:
+   * Google UX certificates on LinkedIn, GhostSwap Ambassador on the Medium
+   * profile, and published writing plus X threads. No counts are claimed.
+   */
+  also:
+    "Also: UI/UX design, Web3 ambassador work with GhostSwap, and AI content creation.",
 } as const;
 
 export const CONTACT = {
@@ -189,59 +200,14 @@ export const GLOSSARY: { term: string; short: string; def: string }[] = [
     def: "A program deployed to a blockchain that holds money or rules and runs on its own. Nobody can quietly change it afterwards.",
   },
   {
-    term: "DeFi",
-    short: "DeFi",
-    def: "Decentralised finance: lending, trading and savings apps that run without a bank or broker in the middle.",
-  },
-  {
     term: "Self-custodial",
     short: "self-custodial",
     def: "You hold the keys. Nobody else can move your money, including whoever built the app.",
   },
   {
-    term: "Testnet",
-    short: "testnet",
-    def: "A practice copy of a blockchain. Real code, fake money, free to break. Where most of these projects run.",
-  },
-  {
-    term: "Oracle",
-    short: "oracle",
-    def: "A service that brings outside data, a price, say, on to a blockchain, which cannot reach the internet by itself.",
-  },
-  {
-    term: "Cross-chain",
-    short: "cross-chain",
-    def: "Moving value between two different blockchains.",
-  },
-  {
     term: "Settlement",
     short: "settlement",
     def: "The moment money actually lands and can no longer be reversed.",
-  },
-  {
-    term: "Collateral",
-    short: "collateral",
-    def: "Something you lock up as a promise that you will pay it back.",
-  },
-  {
-    term: "Agent",
-    short: "agent",
-    def: "A program that takes actions on someone's behalf, rather than only answering questions.",
-  },
-  {
-    term: "MCP",
-    short: "MCP",
-    def: "Model Context Protocol: an open standard that lets an AI assistant connect to other tools and data sources.",
-  },
-  {
-    term: "WASM",
-    short: "WASM",
-    def: "WebAssembly: running a real computer program inside a web browser, so a developer needs nothing installed.",
-  },
-  {
-    term: "Tokenised",
-    short: "tokenised",
-    def: "An asset like a share, represented as a token that can be traded on a blockchain.",
   },
 ];
 

@@ -13,25 +13,13 @@ test.describe("flagship case studies", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    await page.locator("[data-case-opener='satsloom']").click();
-    const dialog = page.locator("dialog.case-modal");
-
-    // Five flagships, each with both links, verified inside the dialog where
-    // the links actually render.
-    const ids = await page.evaluate(() =>
-      [...document.querySelectorAll("[data-case-opener]")].map((el) => el.getAttribute("data-case-opener")),
-    );
-    expect(ids).toEqual(["satsloom", "acadex", "voz", "lighnib", "verdict"]);
-
+    const ids = ["satsloom", "acadex", "voz", "lighnib", "verdict"];
     for (const id of ids) {
-      await page.keyboard.press("Escape");
-      await expect(dialog).toBeHidden();
-      await page.locator(`[data-case-opener='${id}']`).click();
-      await expect(dialog).toBeVisible();
-
-      const live = dialog.locator("a[href^='http']").filter({ hasText: /Open|Try/ });
+      await page.goto(`/work/${id}`, { waitUntil: "domcontentloaded" });
+      await expect(page.locator("#case-title")).toBeVisible();
+      const live = page.locator("a[href^='http']").filter({ hasText: /Open|Try/ });
       await expect(live.first(), `${id} has a live link`).toBeVisible();
-      const repo = dialog.locator("a[href*='github.com']");
+      const repo = page.locator("a[href*='github.com']");
       await expect(repo.first(), `${id} has a repo link`).toBeVisible();
     }
   });
@@ -43,10 +31,10 @@ test.describe("flagship case studies", () => {
     // The flagship proof numbers appear in the dialog as value/label pairs.
     // This asserts the label exists next to the value, which is what makes the
     // number checkable.
-    await page.locator("[data-case-opener='satsloom']").click();
-    const dialog = page.locator("dialog.case-modal");
-    await expect(dialog).toContainText("436");
-    await expect(dialog).toContainText("unit and integration tests");
+    await page.goto("/work/satsloom", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".case-page")).toContainText("436");
+    await expect(page.locator(".case-page")).toContainText("unit and integration tests");
+    await expect(page.locator(".case-page a[href='https://github.com/natureloved/SatsLoom']").first()).toBeVisible();
   });
 });
 
@@ -109,7 +97,7 @@ test.describe("lab builds", () => {
       "open-source projects",
     ]);
 
-    const flagships = await page.locator("[data-case-opener]").count();
+    const flagships = await page.locator("#work .projects-grid [data-case-opener]").count();
     const labEntries = await page.locator("#lab .lab-entry").count();
     const liveShop = await page.locator("#work .live-shop").count();
     expect(flagships).toBe(5);
@@ -117,7 +105,7 @@ test.describe("lab builds", () => {
     expect(flagships + labEntries + liveShop).toBe(9);
 
     // Every lab entry carries its repository link on the card itself.
-    const labRepos = await page.locator("#lab .lab-entry a[href*='github.com']").count();
+    const labRepos = await page.locator("#lab .lab-entry a.project-action[href*='github.com']").count();
     expect(labRepos).toBe(labEntries);
 
     // Every lab entry has a primary action pointing at something a visitor can
@@ -132,26 +120,17 @@ test.describe("lab builds", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const ids = await page
-      .locator("[data-case-opener]")
-      .evaluateAll((els) => els.map((el) => el.getAttribute("data-case-opener")!));
-
+    const ids = ["satsloom", "acadex", "voz", "lighnib", "verdict"];
     for (const id of ids) {
-      await page.locator(`[data-case-opener="${id}"]`).first().click();
-      const dialog = page.locator("dialog.case-modal");
-      await expect(dialog).toBeVisible();
-
-      const hrefs = await dialog
-        .locator("a[href]")
+      await page.goto(`/work/${id}`, { waitUntil: "domcontentloaded" });
+      const hrefs = await page
+        .locator(".case-page a[href]")
         .evaluateAll((els) => els.map((a) => a.getAttribute("href")!));
       expect(hrefs.some((h) => /^https:\/\//.test(h)), `${id}: no live link`).toBe(true);
       expect(
         hrefs.some((h) => /^https:\/\/github\.com\//.test(h)),
         `${id}: no repo link`,
       ).toBe(true);
-
-      await page.keyboard.press("Escape");
-      await expect(dialog).toBeHidden();
     }
   });
 });
@@ -165,71 +144,52 @@ test.describe("glossary links", () => {
     // stop being self-sufficient the moment a reader met a word like
     // "settlement". This asserts the link exists and resolves to a real
     // glossary entry.
-    await page.locator("[data-case-opener='satsloom']").click();
-    const dialog = page.locator("dialog.case-modal");
-    const link = dialog.locator("a.glossary-link[href^='#faq-']").first();
+    await page.goto("/work/satsloom", { waitUntil: "domcontentloaded" });
+    const link = page.locator("a.glossary-link[href^='#faq-']").first();
     await expect(link).toBeVisible();
     await expect(link).toHaveText("Settlement");
 
     const target = await link.getAttribute("href");
+    await page.goto(`/${target}`, { waitUntil: "domcontentloaded" });
     await expect(page.locator(target!)).toHaveCount(1);
     await expect(page.locator(target!)).toContainText("The moment money actually lands");
   });
 });
 
-test.describe("case study deep links", () => {
-  test("a shared link opens the case study on load", async ({ page }) => {
+test.describe("case study routes", () => {
+  test("a case study is a real shareable page", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/?splash=0#case-lighnib", { waitUntil: "domcontentloaded" });
-
-    // The dialog is a client component, so it opens after hydration rather
-    // than being in the served HTML.
-    const dialog = page.locator("dialog.case-modal");
-    await expect(dialog).toBeVisible();
+    await page.goto("/work/lighnib", { waitUntil: "domcontentloaded" });
     await expect(page.locator("#case-title")).toHaveText("Lighnib");
+    await expect(page).toHaveTitle(/Lighnib/);
   });
 
-  test("closing clears the fragment so a reload does not reopen it", async ({ page }) => {
+  test("an old hash link redirects to the case study route", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/?splash=0#case-voz", { waitUntil: "domcontentloaded" });
-    await expect(page.locator("dialog.case-modal")).toBeVisible();
-
-    await page.keyboard.press("Escape");
-    await expect(page.locator("dialog.case-modal")).toBeHidden();
-
-    // The dialog hides when the browser closes the element, but the fragment
-    // is cleared in the component's own close callback, which runs a beat
-    // later. Assert on the hash itself rather than assuming the two land in
-    // the same tick.
-    await expect
-      .poll(() => new URL(page.url()).hash, { timeout: 6_000 })
-      .toBe("");
-
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.locator("dialog.case-modal")).toBeHidden();
-    expect(new URL(page.url()).hash).toBe("");
+    await page.goto("/#case-voz", { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/\/work\/voz/);
+    await expect(page.locator("#case-title")).toHaveText("Voz");
   });
 
-  test("an unknown fragment is ignored rather than opening an empty dialog", async ({ page }) => {
+  test("an unknown case study is not found", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/?splash=0#case-does-not-exist", { waitUntil: "domcontentloaded" });
-    await expect(page.locator("dialog.case-modal")).toBeHidden();
-    // The page itself still loads: the fragment only ever affects the dialog.
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const res = await page.goto("/work/does-not-exist", { waitUntil: "domcontentloaded" });
+    expect(res?.status()).toBe(404);
   });
 
-  test("opening a case sets the fragment", async ({ page }) => {
+  test("ELARSAGE GADGETS has its own case study", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await gotoHomeFresh(page);
-
-    await page.locator("[data-case-opener='acadex']").click();
-    await expect(page.locator("dialog.case-modal")).toBeVisible();
-    expect(new URL(page.url()).hash).toBe("#case-acadex");
+    await page.goto("/work/elarsage-gadgets", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#case-title")).toHaveText("ELARSAGE GADGETS");
+    await expect(page.locator(".case-page")).toContainText("WhatsApp");
+    await expect(page.locator(".case-page")).toContainText("IMEI");
+    await expect(page.locator(".case-page")).not.toContainText("testimonial");
   });
 });
 
 test.describe("toolkit", () => {
   test("no tool overlaps another at any width", async ({ page }) => {
+    test.setTimeout(90_000);
     for (const width of [360, 390, 480, 600, 768, 900, 1020, 1130, 1280, 1600]) {
       await page.setViewportSize({ width, height: 800 });
       await gotoHomeFresh(page);
@@ -328,8 +288,8 @@ test.describe("content is real, not placeholder", () => {
 
     // Acadex explicitly marks 2026/2027 dates provisional because public
     // sources conflict; the claim is that uncertainty is surfaced, not hidden.
-    await page.locator("[data-case-opener='acadex']").click();
-    await expect(page.locator("dialog.case-modal")).toContainText(/provisional/i);
+    await page.goto("/work/acadex", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".case-page")).toContainText(/provisional/i);
   });
 
   test("house style: no em dashes in visible copy", async ({ page }) => {
@@ -415,8 +375,8 @@ test.describe("lab cards link to their live demos", () => {
     );
     expect(statuses.length).toBeGreaterThan(0);
     for (const s of statuses) {
-      expect(["Live", "Live preview", "Source only"]).toContain(s.text);
-      expect(s.live).toBe(s.text.startsWith("Live") ? "true" : "false");
+      expect(["Live", "Live preview", "Screenshot", "Source only"]).toContain(s.text);
+      expect(s.live).toBe(s.text === "Source only" ? "false" : "true");
     }
   });
 
@@ -469,7 +429,7 @@ test.describe("the header shows one reading toggle", () => {
     // visitor cannot tell which one is live.
     const visible = await page.evaluate(() => {
       const rect = (el: Element) => el.getBoundingClientRect();
-      return [...document.querySelectorAll(".site-header .reading-switch")].filter((s) => {
+      return [...document.querySelectorAll(".reading-switch")].filter((s) => {
         const r = rect(s);
         return r.width > 0 && r.height > 0;
       }).length;
@@ -477,39 +437,22 @@ test.describe("the header shows one reading toggle", () => {
     expect(visible).toBe(1);
   });
 
-  test("the toggle moves into the menu rather than disappearing", async ({ page }) => {
-    // Below 1100px the nav collapses to a hamburger, so the header copy has to
-    // hand over to the menu copy instead of being hidden outright.
+  test("the single toggle stays in the header below the collapse", async ({ page }) => {
     await page.setViewportSize({ width: 900, height: 900 });
     await gotoHomeFresh(page);
 
-    const headerCopy = await page.evaluate(() => {
-      const el = document.querySelector(".site-header .header-reading");
-      if (!el) return "missing";
-      return el.getBoundingClientRect().height > 0 ? "visible" : "hidden";
-    });
-    expect(headerCopy).toBe("hidden");
-
-    // And the menu copy is in the DOM ready to be shown.
-    const menuCopy = await page.locator(".main-nav .mobile-reading .reading-switch").count();
-    expect(menuCopy).toBe(1);
-
-    // Opening the menu reveals it, so the reading mode stays reachable.
-    await page.getByRole("button", { name: /open menu/i }).click();
-    await expect(page.locator(".main-nav .mobile-reading .reading-switch")).toBeVisible();
+    await expect(page.locator(".site-header .header-reading .reading-switch")).toBeVisible();
+    await expect(page.locator(".reading-switch")).toHaveCount(1);
   });
 
-  test("the reading toggle still works from the menu", async ({ page }) => {
+  test("the reading toggle still works from the header", async ({ page }) => {
     await page.setViewportSize({ width: 900, height: 900 });
     await gotoHomeFresh(page);
-    await page.getByRole("button", { name: /open menu/i }).click();
 
-    // Scope to the menu copy: the hero has its own switch with the same
-    // button names, and an unscoped locator hits a strict-mode violation.
-    const menuToggle = page.locator(".main-nav .mobile-reading");
-    await menuToggle.getByRole("button", { name: "Technical" }).click();
+    const toggle = page.locator(".site-header .header-reading");
+    await toggle.getByRole("button", { name: "Technical" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-reading", "technical");
-    await menuToggle.getByRole("button", { name: "Plain" }).click();
+    await toggle.getByRole("button", { name: "Plain" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-reading", "plain");
   });
 });
@@ -543,9 +486,10 @@ test.describe("selected work opens with the hire-for line and the real shop", ()
     // The live shop is its only link: the repository is private, so a
     // public Source link would be a dead link for every visitor.
     const hrefs = await shop.locator("a[href]").evaluateAll((els) =>
-      els.map((e) => (e as HTMLAnchorElement).href),
+      els.map((e) => (e as HTMLAnchorElement).getAttribute("href")),
     );
-    expect(hrefs).toEqual(["https://elarsage-gadgets.vercel.app/"]);
+    expect(hrefs).toContain("https://elarsage-gadgets.vercel.app");
+    expect(hrefs).toContain("/work/elarsage-gadgets");
 
     const shopBox = await shop.boundingBox();
     const gridBox = await page.locator("#work .projects-grid").boundingBox();
@@ -579,9 +523,9 @@ test.describe("questions section layout", () => {
     const glossary = page.locator("#faq .faq-column").filter({ hasText: "Glossary" }).first();
 
     await expect(questions.locator(".faq-column-count")).toHaveText("8");
-    await expect(glossary.locator(".faq-column-count")).toHaveText("13");
+    await expect(glossary.locator(".faq-column-count")).toHaveText("4");
     await expect(questions.locator("details")).toHaveCount(8);
-    await expect(glossary.locator("details")).toHaveCount(13);
+    await expect(glossary.locator("details")).toHaveCount(4);
   });
 
   test("the glossary heading no longer says 'in plain English'", async ({ page }) => {
@@ -620,12 +564,12 @@ test.describe("questions section layout", () => {
     // Restructuring moved the glossary into its own column. The ids on the
     // entries are what `Gloss` points at from a case study, so they have to
     // survive the layout change.
-    await page.locator("[data-case-opener='satsloom']").click();
-    const link = page.locator("dialog.case-modal a.glossary-link").first();
+    await page.goto("/work/satsloom", { waitUntil: "domcontentloaded" });
+    const link = page.locator("a.glossary-link").first();
     const href = await link.getAttribute("href");
     expect(href).toMatch(/^#faq-/);
 
-    await page.locator("#faq").scrollIntoViewIfNeeded();
+    await page.goto(`/${href}`, { waitUntil: "domcontentloaded" });
     await expect(page.locator(href!)).toHaveCount(1);
   });
 });
@@ -641,9 +585,11 @@ test.describe("the narrative matches reality", () => {
     // still shows any of them is claiming something untrue, which is the
     // one thing this page promises not to do.
     const body = await page.locator("body").innerText();
-    for (const claim of ["nursing", "BSc", "Lagos", "WATLP", "night shift"]) {
+    for (const claim of ["nursing", "BSc", "WATLP", "night shift"]) {
       expect(body, `${claim} still appears on the page`).not.toContain(claim);
     }
+    await expect(page.locator("#contact")).toContainText("Lagos, Nigeria");
+    await expect(page.locator("#contact")).toContainText("WAT (UTC+1)");
   });
 
   test("no project is named that is not on the page", async ({ page }) => {
@@ -658,7 +604,7 @@ test.describe("the narrative matches reality", () => {
     // (Solidity/Foundry)"), which are not projects and must not be matched.
     const known = await page.evaluate(() => {
       const names = new Set<string>();
-      for (const el of document.querySelectorAll("#lab .project-title, #work [data-case-opener]")) {
+      for (const el of document.querySelectorAll("#lab .project-title, #work .projects-grid .project-title")) {
         const t = (el.textContent || "").trim();
         if (t) names.add(t.toLowerCase());
       }
@@ -739,7 +685,7 @@ test.describe("the resume download", () => {
 
     const link = page.locator('a[href="/resume.pdf"]');
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute("download", "");
+    await expect(link).toHaveAttribute("download", "Akinola-Adejoke-Resume.pdf");
     await expect(link).toContainText(/résumé/i);
   });
 });

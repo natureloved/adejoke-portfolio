@@ -86,7 +86,10 @@ export default function Nav() {
   const go = (href: string) => {
     setOpen(false);
     const el = document.querySelector<HTMLElement>(href);
-    if (!el) return;
+    if (!el) {
+      window.location.href = `/${href}`;
+      return;
+    }
     el.scrollIntoView({ behavior: "smooth", block: "start" });
     // Move focus so keyboard and screen reader users land on the new section.
     el.setAttribute("tabindex", "-1");
@@ -131,10 +134,6 @@ export default function Nav() {
             "Plain" and "Technical" mean nothing to someone who does not yet
             know the page has two registers.
           */}
-          <div className="mobile-reading">
-            <p className="mobile-reading-hint">How would you like it explained?</p>
-            <ReadingToggle compact />
-          </div>
           <a
             className="mobile-contact"
             href="#contact"
@@ -150,15 +149,6 @@ export default function Nav() {
         </nav>
 
         <div className="header-actions">
-          {/*
-            The reading mode lives in the header, not just the hero. The two
-            audiences are the whole point of the page, so the switch has to be
-            reachable from anywhere rather than once at the top, where a reader
-            who scrolls straight past it never learns it exists.
-
-            It is hidden below 780px, where the menu is the primary navigation
-            and the header has no room; the mobile menu carries its own copy.
-          */}
           <div className="header-reading">
             <ReadingToggle compact />
           </div>

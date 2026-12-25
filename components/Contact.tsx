@@ -144,6 +144,14 @@ export default function Contact() {
               Have a project? <em>Let&rsquo;s make it real.</em>
             </h2>
             <p data-motion="rise" data-motion-delay="140">{CONTACT.sub}</p>
+            <p className="contact-place">
+              {SITE.location} · {SITE.timezone}
+            </p>
+            <div className="contact-socials">
+              <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href={SITE.x} target="_blank" rel="noopener noreferrer">X</a>
+            </div>
           </div>
 
           <div className="contact-actions" data-motion="rise" data-motion-delay="220">
@@ -219,9 +227,10 @@ export default function Contact() {
                   A value here means bot — the handler above rejects it.
                 */}
                 <div className="sr-only" aria-hidden="true">
-                  <label className="form-field">
+                  <label className="form-field" htmlFor="contact-company-website">
                     <span className="form-label">Company website</span>
                     <input
+                      id="contact-company-website"
                       name="company_website"
                       type="text"
                       tabIndex={-1}
@@ -232,19 +241,19 @@ export default function Contact() {
                 </div>
 
                 <div className="form-row">
-                  <label className="form-field">
+                  <label className="form-field" htmlFor="contact-name">
                     <span className="form-label">Name</span>
-                    <input name="name" type="text" autoComplete="name" required placeholder="Your name" />
+                    <input id="contact-name" name="name" type="text" autoComplete="name" required placeholder="Your name" />
                   </label>
-                  <label className="form-field">
+                  <label className="form-field" htmlFor="contact-email">
                     <span className="form-label">Email</span>
-                    <input name="email" type="email" autoComplete="email" required placeholder="you@company.com" />
+                    <input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="you@company.com" />
                   </label>
                 </div>
 
-                <label className="form-field">
+                <label className="form-field" htmlFor="contact-kind">
                   <span className="form-label">What kind of help?</span>
-                  <select name="kind" defaultValue="Product build">
+                  <select id="contact-kind" name="kind" defaultValue="Product build">
                     <option>Product build</option>
                     <option>Smart contract or protocol</option>
                     <option>AI agent</option>
@@ -254,11 +263,12 @@ export default function Contact() {
                   </select>
                 </label>
 
-                <label className="form-field">
+                <label className="form-field" htmlFor="contact-message">
                   <span className="form-label">
                     The project <small>a paragraph is plenty</small>
                   </span>
                   <textarea
+                    id="contact-message"
                     name="message"
                     required
                     placeholder="What are you trying to build, who has the problem, and when do you need it?"

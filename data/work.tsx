@@ -4,6 +4,8 @@ import { Gloss } from "@/components/ui";
 export interface Proof {
   value: string;
   label: string;
+  /** Where a visitor can check the number: a repo, a CI run, a live page. */
+  href?: string;
 }
 
 export interface Flagship {
@@ -36,8 +38,14 @@ export interface Flagship {
    * `preview` instead and show the live site itself.
    */
   shot?: { src: string; alt: string; caption: string };
-  /** The live site allows embedding, so cards show a live preview. */
+  /**
+   * Desktop visitors may opt into a live iframe. Never auto-loaded: the
+   * default preview is the screenshot, so a dead backend cannot leak
+   * console errors onto this page.
+   */
   preview?: boolean;
+  /** Public URL slug for `/work/[slug]`. */
+  slug: string;
   links: { live?: string; liveLabel?: string; repo?: string };
   accent: string;
   category: "Protocol" | "Product" | "Agent";
@@ -61,9 +69,10 @@ export interface LabItem {
    * reading it, but it renders as the live-shop callout in Work, not here.
    */
   proof?: string;
+  proofHref?: string;
   /** A joint build: the tagline names the partner, the badge flags it. */
   joint?: boolean;
-  /** The live site allows embedding, so the card shows a live preview. */
+  /** Desktop visitors may opt into a live iframe. Screenshots are the default. */
   preview?: boolean;
   /**
    * A real screenshot for a build whose live site refuses framing
@@ -77,6 +86,7 @@ export interface LabItem {
 export const FLAGSHIPS: Flagship[] = [
   {
     id: "satsloom",
+    slug: "satsloom",
     number: "01",
     name: "SatsLoom",
     year: "2026",
@@ -99,7 +109,7 @@ export const FLAGSHIPS: Flagship[] = [
       "Merchant accounts are live, and the whole flow runs on Tachi signet, labelled as such.",
     ],
     proof: [
-      { value: "436", label: "unit and integration tests" },
+      { value: "436", label: "unit and integration tests", href: "https://github.com/natureloved/SatsLoom" },
       { value: "BOLT11", label: "real invoices issued on its own Lightning node" },
       { value: "0", label: "payments credited on a screenshot or a claim" },
     ],
@@ -125,6 +135,11 @@ export const FLAGSHIPS: Flagship[] = [
         "Signet, not mainnet: real invoices and real preimage checks on a practice network, labelled plainly until there is mainnet evidence to claim.",
       ],
     },
+    shot: {
+      src: "/shots/satsloom.webp",
+      alt: "SatsLoom landing page for the merchant settlement router, live on Tachi signet.",
+      caption: "The SatsLoom router, live on Tachi signet.",
+    },
     preview: true,
     links: {
       live: "https://satsloom.vercel.app",
@@ -136,6 +151,7 @@ export const FLAGSHIPS: Flagship[] = [
   },
   {
     id: "acadex",
+    slug: "acadex",
     number: "02",
     name: "Acadex",
     year: "2026",
@@ -198,6 +214,7 @@ export const FLAGSHIPS: Flagship[] = [
   },
   {
     id: "voz",
+    slug: "voz",
     number: "03",
     name: "Voz",
     year: "2026",
@@ -260,6 +277,7 @@ export const FLAGSHIPS: Flagship[] = [
   },
   {
     id: "lighnib",
+    slug: "lighnib",
     number: "04",
     name: "Lighnib",
     year: "2026",
@@ -281,8 +299,8 @@ export const FLAGSHIPS: Flagship[] = [
       "Disputes go to one named mediator, who settles from the bound receipt rather than from screenshots.",
     ],
     proof: [
-      { value: "113", label: "unit and integration tests, green 21 Nov" },
-      { value: "13", label: "live end-to-end checks pass" },
+      { value: "113", label: "unit and integration tests, green 21 Nov", href: "https://github.com/natureloved/Lighnib" },
+      { value: "13", label: "live end-to-end checks pass", href: "https://github.com/natureloved/Lighnib" },
       { value: "₦50,000", label: "daily demo budget per merchant login" },
     ],
     tech: {
@@ -312,7 +330,7 @@ export const FLAGSHIPS: Flagship[] = [
       alt: "Lighnib home page: a dark card reading 'Lighnib, the login is the spending permission, your wallet is the key', with the trust problem explained below.",
       caption: "The Lighnib home page: the login is the spending permission.",
     },
-    preview: true,
+    preview: false,
     links: {
       live: "https://lighnib.vercel.app/",
       liveLabel: "Open the demo",
@@ -323,11 +341,12 @@ export const FLAGSHIPS: Flagship[] = [
   },
   {
     id: "verdict",
+    slug: "verdict",
     number: "05",
     name: "Verdict",
     year: "2026",
     role: "Smart contract & full-stack engineer",
-    context: "Joint build with Jayaang (Johnson). I owned Track B, he owned Track A. Tari November Build Contest, submitted 30 Nov 2026.",
+    context: "Joint build with Jayanng (Johnson). I owned Track B, he owned Track A. Tari November Build Contest, submitted 30 Nov 2026.",
     headline: "Three bonded strangers rule. The loser pays.",
     problem: (
       <>
@@ -391,11 +410,17 @@ export const LAB: LabItem[] = [
     name: "Cynex",
     year: "2026",
     tagline:
-      "Joint build with Jayaang (Johnson). I owned Lane B, he owned Lane A. A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
+      "Joint build with Jayanng (Johnson). I owned Lane B, he owned Lane A. A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
     stack: ["Rust", "NEAR", "TypeScript", "Intel TDX", "VRF"],
     proof: "41 receipts verified",
+    proofHref: "https://cynex-nine.vercel.app",
     joint: true,
     preview: true,
+    shot: {
+      src: "/shots/cynex.webp",
+      alt: "Cynex settlement vault interface for purpose-bound AI agent payments on NEAR.",
+      caption: "Cynex on NEAR testnet.",
+    },
     note: "NEAR testnet · Lane B",
     live: "https://cynex-nine.vercel.app",
     repo: "https://github.com/Jayanng/Cynex",
@@ -406,11 +431,17 @@ export const LAB: LabItem[] = [
     name: "NutCheck",
     year: "2026",
     tagline:
-      "Joint build with Johnson (Jayaang). The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label. 293 tests pass, and a real residue collision it catches is filed as cashu.me issue 629.",
+      "Joint build with Johnson (Jayanng). The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label. 293 tests pass, and a real residue collision it catches is filed as cashu.me issue 629.",
     stack: ["TypeScript", "Cashu", "Node"],
     proof: "293 tests",
+    proofHref: "https://github.com/Jayanng/nutcheck",
     joint: true,
     preview: true,
+    shot: {
+      src: "/shots/nutcheck.webp",
+      alt: "NutCheck token checker: paste a Cashu token and read what can be verified before a wallet swaps it.",
+      caption: "NutCheck, the pre-flight check for Cashu ecash.",
+    },
     note: "Nut November 2026 · submitted, winners pending",
     live: "https://nutcheck.vercel.app",
     repo: "https://github.com/Jayanng/nutcheck",
@@ -424,6 +455,7 @@ export const LAB: LabItem[] = [
       "Borrow against your Bitcoin without ever handing it over. A self-custodial credit protocol on Tachi signet where every draw, repay and unlock needs a fresh loan-health proof, and a draw pays out to your own key, never to a vault address nobody can spend from. 311 tests pass. Honest limits: the live fixture's DRAW is a proof-gated self-transfer, not lender credit, and live UNLOCK is unproven.",
     stack: ["TypeScript", "Next.js", "SatVM", "Tachi signet", "BIP-340"],
     proof: "311 tests",
+    proofHref: "https://github.com/natureloved/DrawBound",
     note: "Tachi signet · live fixture",
     shot: {
       src: "/shots/drawbound.webp",
@@ -450,3 +482,85 @@ export const LAB: LabItem[] = [
 
 export const LAB_CATEGORIES = ["All", "Product", "Protocol", "Agent", "Tooling"] as const;
 export type LabCategory = (typeof LAB_CATEGORIES)[number];
+
+/**
+ * ELARSAGE GADGETS as a full case study. The repository is private, so the
+ * live shop is the only public link. Every claim below is either visible on
+ * that shop or already stated on this portfolio: guest checkout, WhatsApp
+ * order handoff, and a printable IMEI receipt behind the admin. No revenue,
+ * customer counts, or quotes are claimed.
+ */
+export const ELARSAGE: Flagship = {
+  id: "elarsage",
+  slug: "elarsage-gadgets",
+  number: "00",
+  name: "ELARSAGE GADGETS",
+  year: "2026",
+  role: "Client build, full-stack",
+  context: "Live client build for a real gadget shop in Computer Village, Ikeja. Real shop, real customers.",
+  headline: "A gadget shop guests can check out of, without creating an account.",
+  problem: (
+    <>
+      ELARSAGE GADGETS is a real storefront in Computer Village, Ikeja. The shop already
+      talks to buyers on WhatsApp, and a customer who will not create an account still
+      needs to browse a device, leave delivery details, and have the shop confirm the
+      order. The brief was a live catalogue, guest checkout, an order that reaches the
+      shop on WhatsApp, and a receipt the shop can check, including the device IMEI
+      behind the admin.
+    </>
+  ),
+  does: [
+    "Guests browse phones, laptops, tablets and accessories and check out without creating an account.",
+    "The cart does not charge a card. Checkout asks where to deliver, and the shop confirms the order and arranges payment on WhatsApp.",
+    "A printable receipt with the device IMEI waits behind the admin, so the shop can match a handset to the sale.",
+  ],
+  proof: [
+    { value: "Guest", label: "checkout, no account required" },
+    { value: "WhatsApp", label: "orders reach the shop for confirmation" },
+    { value: "IMEI", label: "printable receipt behind the admin" },
+  ],
+  tech: {
+    stack: ["Next.js 16", "TypeScript", "Prisma", "Supabase"],
+    how: [
+      {
+        title: "Guest checkout is the default",
+        body: "A customer can finish an order without registering. The shop already talks to buyers on WhatsApp, so the site collects what the shop needs to confirm delivery and then hands the conversation there.",
+      },
+      {
+        title: "Nothing is charged on the site",
+        body: "The cart states that payment is arranged on WhatsApp. That matches how the storefront already sells: confirm the device, confirm the price, then take payment.",
+      },
+      {
+        title: "The IMEI receipt is for the shop",
+        body: "After the sale, the admin can print a receipt that carries the device IMEI. That is the shop's record, not a public page.",
+      },
+    ],
+    hard: [
+      "Keeping checkout finishable for a guest on a phone, without an account wall in front of a purchase.",
+      "Handing the order to WhatsApp without pretending the site itself takes payment.",
+      "Recording the IMEI on a receipt the shop can print, while the public catalogue stays a catalogue.",
+    ],
+  },
+  shot: {
+    src: "/shots/elarsage.webp",
+    alt: "ELARSAGE GADGETS storefront: Latest tech. Best prices. Browse gadgets or order on WhatsApp.",
+    caption: "The live shop: browse the listings, then send the order to WhatsApp.",
+  },
+  preview: true,
+  links: {
+    live: "https://elarsage-gadgets.vercel.app",
+    liveLabel: "Open the shop",
+  },
+  accent: "#2c513b",
+  category: "Product",
+};
+
+export const CASE_STUDIES: Flagship[] = [ELARSAGE, ...FLAGSHIPS];
+
+export function caseBySlug(slug: string): Flagship | undefined {
+  return CASE_STUDIES.find((c) => c.slug === slug);
+}
+
+export function caseHref(project: { slug: string }): string {
+  return `/work/${project.slug}`;
+}

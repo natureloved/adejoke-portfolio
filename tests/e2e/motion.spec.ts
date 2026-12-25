@@ -52,68 +52,41 @@ test.describe("motion system", () => {
       .toBeGreaterThan(0);
   });
 
-  test("ELARSAGE callout embeds a live preview of the real shop", async ({ page }) => {
+  test("ELARSAGE callout shows a screenshot of the real shop", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
     const shop = page.locator("#work .live-shop");
     await shop.scrollIntoViewIfNeeded();
 
-    // The preview is the shop itself in an iframe, mounted when the
-    // callout approaches the viewport, and it is not a second link: the
-    // Live button stays the only anchor in the callout.
-    const frame = shop.locator("iframe.live-preview-iframe");
-    await expect(frame).toHaveCount(1, { timeout: 10_000 });
-    await expect(frame).toHaveAttribute("src", "https://elarsage-gadgets.vercel.app");
-    await expect(frame).toHaveAttribute(
-      "title",
-      "Live preview of ELARSAGE GADGETS",
-    );
-    await expect(shop).toContainText("Live preview");
+    await expect(shop.locator("iframe")).toHaveCount(0);
+    await expect(shop.locator("img.live-preview-shot")).toHaveCount(1);
+    await expect(shop).toContainText("Screenshot");
     const hrefs = await shop.locator("a[href]").evaluateAll((els) =>
-      els.map((e) => (e as HTMLAnchorElement).href),
+      els.map((e) => (e as HTMLAnchorElement).getAttribute("href")),
     );
-    expect(hrefs).toEqual(["https://elarsage-gadgets.vercel.app/"]);
+    expect(hrefs).toContain("https://elarsage-gadgets.vercel.app");
+    expect(hrefs).toContain("/work/elarsage-gadgets");
   });
 
-  test("every frameable project embeds its live site; the two that refuse keep screenshots", async ({ page }) => {
+  test("project cards show screenshots and never auto-load iframes", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // Framing headers checked 2026-12-21: these five allow embedding,
-    // Acadex (X-Frame-Options: DENY) and DrawBound (frame-ancestors
-    // 'none') refuse it. The preview mounts on approach, so scroll
-    // each card into view before asserting its iframe.
-    const framed: Array<[string, string]> = [
-      ["SatsLoom", "https://satsloom.vercel.app"],
-      ["Voz", "https://voz-three.vercel.app"],
-      ["Lighnib", "https://lighnib.vercel.app/"],
-      ["Verdict", "https://verdict-tari.vercel.app/"],
-      ["Cynex", "https://cynex-nine.vercel.app"],
-      ["NutCheck", "https://nutcheck.vercel.app"],
-    ];
-    for (const [name, src] of framed) {
+    const names = ["SatsLoom", "Voz", "Lighnib", "Verdict", "Cynex", "NutCheck", "Acadex"];
+    for (const name of names) {
       const preview = page
-        .locator(`.card-preview[data-preview="${name}"], .lab-preview[data-preview="${name}"]`)
+        .locator(`.card-preview[data-preview="${name}"], .lab-preview[data-preview="${name}"], #work .project-card`)
+        .filter({ hasText: name })
         .first();
       await preview.scrollIntoViewIfNeeded();
-      const frame = preview.locator("iframe.live-preview-iframe");
-      await expect(frame, `${name} preview mounts`).toHaveCount(1, { timeout: 10_000 });
-      await expect(frame).toHaveAttribute("src", src);
-      await expect(frame).toHaveAttribute("title", `Live preview of ${name}`);
-      await expect(frame).toHaveAttribute("tabindex", "-1");
-      await expect(preview).toContainText("Live preview");
+      await expect(preview.locator("iframe")).toHaveCount(0);
+      await expect(preview.locator("img")).toHaveCount(1);
     }
 
-    // Acadex card: screenshot, no iframe, and the case study still opens
-    // from the media overlay button.
-    const acadex = page.locator("#work .project-card", { hasText: "Acadex" }).first();
-    await acadex.scrollIntoViewIfNeeded();
-    await expect(acadex.locator("iframe")).toHaveCount(0);
-    await expect(acadex.locator(".project-media img")).toHaveCount(1);
+    const lighnib = page.locator(".card-preview[data-preview='Lighnib']");
+    await expect(lighnib.getByRole("button", { name: "Load live preview" })).toHaveCount(0);
 
-    // DrawBound lab card: screenshot with the refusal stated in the
-    // caption, no iframe.
     const drawbound = page.locator("#lab .lab-entry", { hasText: "DrawBound" }).first();
     await drawbound.scrollIntoViewIfNeeded();
     await expect(drawbound.locator("iframe")).toHaveCount(0);
