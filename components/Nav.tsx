@@ -101,10 +101,12 @@ export default function Nav() {
       <div className="container header-inner">
         <a
           className="brand"
-          href="#top"
+          href="/"
           onClick={(e) => {
-            e.preventDefault();
-            go("#top");
+            if (window.location.pathname === "/") {
+              e.preventDefault();
+              go("#top");
+            }
           }}
         >
           <span className="brand-mark" aria-hidden="true">

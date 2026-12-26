@@ -97,12 +97,13 @@ test.describe("lab builds", () => {
       "open-source projects",
     ]);
 
-    const flagships = await page.locator("#work .projects-grid [data-case-opener]").count();
+    const featured = await page.locator("#work .featured-card [data-case-opener]").count();
+    const compact = await page.locator("#work .work-row [data-case-opener]").count();
     const labEntries = await page.locator("#lab .lab-entry").count();
-    const liveShop = await page.locator("#work .live-shop").count();
-    expect(flagships).toBe(5);
+    expect(featured).toBe(4);
+    expect(compact).toBe(2);
     expect(labEntries).toBe(3);
-    expect(flagships + labEntries + liveShop).toBe(9);
+    expect(featured + compact + labEntries).toBe(9);
 
     // Every lab entry carries its repository link on the card itself.
     const labRepos = await page.locator("#lab .lab-entry a.project-action[href*='github.com']").count();
@@ -184,6 +185,55 @@ test.describe("case study routes", () => {
     await expect(page.locator(".case-page")).toContainText("WhatsApp");
     await expect(page.locator(".case-page")).toContainText("IMEI");
     await expect(page.locator(".case-page")).not.toContainText("testimonial");
+  });
+
+  test("every case study has a back link at the top and bottom", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const slug of ["elarsage-gadgets", "satsloom", "acadex", "voz", "lighnib", "verdict"]) {
+      await page.goto(`/work/${slug}`, { waitUntil: "domcontentloaded" });
+      const top = page.locator(".case-header .case-back");
+      await expect(top).toBeVisible();
+      await expect(top).toHaveAttribute("href", "/#work");
+      const box = await top.boundingBox();
+      expect(box!.height).toBeGreaterThanOrEqual(40);
+      await expect(page.locator(".case-footer a[href='/#work']")).toBeVisible();
+      await expect(page.locator(".site-header .brand")).toHaveAttribute("href", "/");
+    }
+  });
+
+  test("mobile case-study facts stack as full-width rows", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/work/elarsage-gadgets", { waitUntil: "domcontentloaded" });
+    await page.locator(".case-facts").scrollIntoViewIfNeeded();
+
+    const facts = page.locator(".case-fact");
+    await expect(facts).toHaveCount(6);
+
+    const boxes = await facts.evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        const dt = el.querySelector("dt")!.getBoundingClientRect();
+        const dd = el.querySelector("dd")!.getBoundingClientRect();
+        return {
+          width: r.width,
+          dtTop: dt.top,
+          ddTop: dd.top,
+          dtHeight: dt.height,
+        };
+      }),
+    );
+    for (const box of boxes) {
+      expect(box.width).toBeGreaterThan(240);
+      expect(box.ddTop).toBeGreaterThanOrEqual(box.dtTop + box.dtHeight - 1);
+      expect(box.dtHeight).toBeLessThan(40);
+    }
+
+    const pills = await page.locator(".case-facts .project-tags span").evaluateAll((els) =>
+      els.map((el) => el.getBoundingClientRect().height),
+    );
+    for (const height of pills) {
+      expect(height).toBeLessThan(36);
+    }
   });
 });
 
@@ -367,10 +417,7 @@ test.describe("lab cards link to their live demos", () => {
     const statuses = await page.evaluate(() =>
       [...document.querySelectorAll("#lab .lab-entry")].map((c) => ({
         live: c.getAttribute("data-live"),
-        text:
-          c.querySelector(".project-status-text")?.textContent?.trim() ??
-          c.querySelector(".live-preview-live")?.textContent?.trim() ??
-          "",
+        text: c.querySelector(".lab-live")?.textContent?.trim() ?? "",
       })),
     );
     expect(statuses.length).toBeGreaterThan(0);
@@ -469,31 +516,35 @@ test.describe("selected work opens with the hire-for line and the real shop", ()
       "Hire me for full-stack product engineering",
     );
     const hireBox = await work.locator(".section-description").boundingBox();
-    const firstCard = await work.locator(".projects-grid .project-card").first().boundingBox();
+    const firstCard = await work.locator(".featured-card").first().boundingBox();
     expect(hireBox!.y).toBeLessThan(firstCard!.y);
   });
 
-  test("ELARSAGE GADGETS is surfaced as the live client shop, above the grid", async ({ page }) => {
+  test("ELARSAGE GADGETS is a featured card with Live and Case study links", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const shop = page.locator("#work .live-shop");
+    const shop = page.locator("#work .featured-card", { hasText: "ELARSAGE GADGETS" });
     await expect(shop).toBeVisible();
-    await expect(shop).toContainText("ELARSAGE GADGETS");
     await expect(shop).toContainText("Live client build");
     await expect(shop).toContainText("Computer Village, Ikeja");
 
-    // The live shop is its only link: the repository is private, so a
-    // public Source link would be a dead link for every visitor.
     const hrefs = await shop.locator("a[href]").evaluateAll((els) =>
       els.map((e) => (e as HTMLAnchorElement).getAttribute("href")),
     );
     expect(hrefs).toContain("https://elarsage-gadgets.vercel.app");
     expect(hrefs).toContain("/work/elarsage-gadgets");
+    expect(hrefs.some((h) => h?.includes("github.com"))).toBe(false);
 
-    const shopBox = await shop.boundingBox();
-    const gridBox = await page.locator("#work .projects-grid").boundingBox();
-    expect(shopBox!.y).toBeLessThan(gridBox!.y);
+    const featuredNames = await page.locator("#work .featured-card .project-title").allTextContents();
+    expect(featuredNames.map((t) => t.trim())).toEqual([
+      "ELARSAGE GADGETS",
+      "SatsLoom",
+      "Voz",
+      "Verdict",
+    ]);
+    const compactNames = await page.locator("#work .work-row .project-title").allTextContents();
+    expect(compactNames.map((t) => t.trim())).toEqual(["Acadex", "Lighnib"]);
   });
 
   test("the cut projects are gone from the page", async ({ page }) => {
@@ -604,7 +655,7 @@ test.describe("the narrative matches reality", () => {
     // (Solidity/Foundry)"), which are not projects and must not be matched.
     const known = await page.evaluate(() => {
       const names = new Set<string>();
-      for (const el of document.querySelectorAll("#lab .project-title, #work .projects-grid .project-title")) {
+      for (const el of document.querySelectorAll("#lab .project-title, #work .project-title")) {
         const t = (el.textContent || "").trim();
         if (t) names.add(t.toLowerCase());
       }

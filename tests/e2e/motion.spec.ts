@@ -52,11 +52,11 @@ test.describe("motion system", () => {
       .toBeGreaterThan(0);
   });
 
-  test("ELARSAGE callout shows a screenshot of the real shop", async ({ page }) => {
+  test("ELARSAGE featured card shows a screenshot of the real shop", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const shop = page.locator("#work .live-shop");
+    const shop = page.locator("#work .featured-card", { hasText: "ELARSAGE GADGETS" });
     await shop.scrollIntoViewIfNeeded();
 
     await expect(shop.locator("iframe")).toHaveCount(0);
@@ -69,30 +69,22 @@ test.describe("motion system", () => {
     expect(hrefs).toContain("/work/elarsage-gadgets");
   });
 
-  test("project cards show screenshots and never auto-load iframes", async ({ page }) => {
+  test("featured cards show screenshots and never auto-load iframes", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const names = ["SatsLoom", "Voz", "Lighnib", "Verdict", "Cynex", "NutCheck", "Acadex"];
+    const names = ["SatsLoom", "Voz", "Verdict"];
     for (const name of names) {
-      const preview = page
-        .locator(`.card-preview[data-preview="${name}"], .lab-preview[data-preview="${name}"], #work .project-card`)
-        .filter({ hasText: name })
-        .first();
+      const preview = page.locator(`.card-preview[data-preview="${name}"]`);
       await preview.scrollIntoViewIfNeeded();
       await expect(preview.locator("iframe")).toHaveCount(0);
       await expect(preview.locator("img")).toHaveCount(1);
     }
 
-    const lighnib = page.locator(".card-preview[data-preview='Lighnib']");
-    await expect(lighnib.getByRole("button", { name: "Load live preview" })).toHaveCount(0);
-
-    const drawbound = page.locator("#lab .lab-entry", { hasText: "DrawBound" }).first();
-    await drawbound.scrollIntoViewIfNeeded();
-    await expect(drawbound.locator("iframe")).toHaveCount(0);
-    await expect(drawbound.locator(".lab-shot img")).toHaveCount(1);
-    await expect(drawbound).toContainText("refuses framing");
-    await expect(drawbound).toContainText("311 tests");
+    await expect(page.locator("#work .work-row img")).toHaveCount(0);
+    await expect(page.locator("#lab .lab-row img")).toHaveCount(0);
+    await expect(page.locator("#lab")).toContainText("311 tests");
+    await expect(page.locator("#lab a[href='https://github.com/cashubtc/cashu.me/issues/629']")).toBeVisible();
   });
 
   test("reduced motion: nothing is armed, everything is simply there", async ({ page }) => {
@@ -128,7 +120,7 @@ test.describe("motion system", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator("#work .live-shop")).toContainText("ELARSAGE GADGETS");
+    await expect(page.locator("#work")).toContainText("ELARSAGE GADGETS");
     const values = await page
       .locator(".hero-stats dd[data-count]")
       .evaluateAll((els) => els.map((el) => el.textContent));

@@ -6,8 +6,7 @@ import { Eyebrow, Icon, SectionTitle } from "./ui";
  * work now, so the questions a hiring manager actually arrives with
  * (available? cost? timezone?) open the section, and the working-
  * together questions follow under their own subhead. The availability
- * answer is open by default: the section starts with the answer, not
- * with a list of closed doors.
+ * answers stay collapsed until asked, so the section stays short on a phone.
  */
 const QUESTION_GROUPS = [
   {
@@ -96,19 +95,18 @@ export default function FAQ() {
             </h3>
             <span className="faq-column-count">{QUESTION_COUNT}</span>
           </div>
-          {QUESTION_GROUPS.map((group, gi) => (
+          {QUESTION_GROUPS.map((group) => (
             <div className="faq-group" key={group.title}>
               <h4 className="faq-group-title">
                 {group.title}
                 <span className="faq-group-count">{group.items.length}</span>
               </h4>
               <div data-motion-group>
-                {group.items.map((f, i) => (
+                {group.items.map((f) => (
                   <details
                     className="faq-item"
                     key={f.q}
                     data-motion="rise"
-                    open={gi === 0 && i === 0}
                   >
                     <summary>
                       {f.q}
