@@ -1,6 +1,4 @@
-import Image from "next/image";
 import { LAB } from "@/data/work";
-import LivePreview from "./LivePreview";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
 const FEATURED_IDS = ["cynex", "nutcheck", "drawbound"] as const;
@@ -45,93 +43,59 @@ export default function Lab() {
             More work, <em>with the proof.</em>
           </SectionTitle>
           <p className="section-description" data-motion="rise" data-motion-delay="120">
-            Three more builds, each carrying proof a visitor can check:
-            receipts on chain, tests passing, a live fixture that states
-            its limits. Their testnet and signet status is stated on each
-            card, in the open.
+            Three more builds, each carrying proof a visitor can check.
+            Their testnet and signet status is stated on each row.
           </p>
         </div>
       </div>
 
-      <div className="projects-grid lab-featured-grid" data-motion-group>
+      <div className="lab-rows" data-motion-group>
         {FEATURED.map((l) => (
           <article
-            className="project-card lab-entry lab-featured"
+            className="lab-entry lab-row"
             data-motion="rise"
             key={l.id}
             data-live={l.live ? "true" : "false"}
           >
-            {l.shot && l.live && l.preview ? (
-              <LivePreview
-                url={l.live}
-                name={l.name}
-                shot={l.shot}
-                allowLive={l.preview === true}
-                className="lab-preview"
-              />
-            ) : l.shot ? (
-              <figure className="lab-shot">
-                <Image
-                  src={l.shot.src}
-                  alt={l.shot.alt}
-                  width={1200}
-                  height={750}
-                  sizes="(max-width: 600px) 100vw, (max-width: 780px) 50vw, 380px"
-                />
-                <figcaption>{l.shot.caption}</figcaption>
-                <span className="project-status">
-                  <span className="project-status-text">{l.live ? "Live" : "Source only"}</span>
-                </span>
-              </figure>
-            ) : (
-              <span className="project-status">
-                <span className="project-status-text">{l.live ? "Live" : "Source only"}</span>
-              </span>
-            )}
-
-            <h3 className="project-title">{l.name}</h3>
-            <p className="lab-proof-row">
-              {l.proofHref ? (
-                <a className="lab-proof" href={l.proofHref} target="_blank" rel="noopener noreferrer">
-                  {l.proof}
-                </a>
-              ) : (
-                <span className="lab-proof">{l.proof}</span>
-              )}
-              {l.joint ? <span className="lab-joint">Joint build</span> : null}
-            </p>
-            <p className="project-description">
-              {l.id === "nutcheck" ? (
-                <>
-                  Joint build with Johnson (Jayanng). The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label.{" "}
-                  <a href="https://github.com/Jayanng/nutcheck" target="_blank" rel="noopener noreferrer">
-                    293 tests
-                  </a>{" "}
-                  pass, and a real residue collision it catches is filed as{" "}
-                  <a href="https://github.com/cashubtc/cashu.me/issues/629" target="_blank" rel="noopener noreferrer">
-                    cashu.me issue 629
+            <div className="lab-row-copy">
+              <h3 className="project-title">{l.name}</h3>
+              <p className="lab-proof-row">
+                {l.proofHref ? (
+                  <a className="lab-proof" href={l.proofHref} target="_blank" rel="noopener noreferrer">
+                    {l.proof}
                   </a>
-                  .
-                </>
-              ) : l.id === "drawbound" ? (
-                <>
-                  Borrow against your Bitcoin without ever handing it over. A self-custodial credit protocol on Tachi signet where every draw, repay and unlock needs a fresh loan-health proof, and a draw pays out to your own key, never to a vault address nobody can spend from.{" "}
-                  <a href="https://github.com/natureloved/DrawBound" target="_blank" rel="noopener noreferrer">
-                    311 tests
-                  </a>{" "}
-                  pass. Honest limits: the live fixture&apos;s DRAW is a proof-gated self-transfer, not lender credit, and live UNLOCK is unproven.
-                </>
-              ) : (
-                l.tagline
-              )}
-            </p>
-            <div className="project-tags">
-              {l.note ? <span>{l.note}</span> : null}
-              {l.stack.slice(0, 3).map((t) => (
-                <span key={t}>{t}</span>
-              ))}
+                ) : (
+                  <span className="lab-proof">{l.proof}</span>
+                )}
+                {l.joint ? <span className="lab-joint">Joint build</span> : null}
+                {l.live ? <span className="lab-live">Live</span> : null}
+              </p>
+              <p className="project-description">
+                {l.id === "nutcheck" ? (
+                  <>
+                    Pre-flight check for Cashu ecash.{" "}
+                    <a href="https://github.com/Jayanng/nutcheck" target="_blank" rel="noopener noreferrer">
+                      293 tests
+                    </a>{" "}
+                    pass, and a residue collision is filed as{" "}
+                    <a href="https://github.com/cashubtc/cashu.me/issues/629" target="_blank" rel="noopener noreferrer">
+                      cashu.me #629
+                    </a>
+                    .
+                  </>
+                ) : l.id === "drawbound" ? (
+                  <>
+                    Self-custodial Bitcoin credit on Tachi signet.{" "}
+                    <a href="https://github.com/natureloved/DrawBound" target="_blank" rel="noopener noreferrer">
+                      311 tests
+                    </a>{" "}
+                    pass. The live fixture states its limits.
+                  </>
+                ) : (
+                  "Purpose-bound settlement vault for AI agents on NEAR. 41 receipts verified on the test vault."
+                )}
+              </p>
             </div>
-
             <LabActions live={l.live} repo={l.repo} />
           </article>
         ))}

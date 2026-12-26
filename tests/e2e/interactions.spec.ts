@@ -165,15 +165,12 @@ test.describe("copy email", () => {
 });
 
 test.describe("lab shape", () => {
-  test("three featured builds, no compact list, no filter", async ({ page }) => {
+  test("three compact lab rows, no preview boxes, no filter", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // The eight-row compact list and its filter were cut on 2026-12-21.
-    // The lab is the three builds with checkable proof, and nothing else
-    // for a reader to rank.
-    await expect(page.locator("#lab .lab-featured")).toHaveCount(3);
-    await expect(page.locator("#lab .lab-row")).toHaveCount(0);
+    await expect(page.locator("#lab .lab-row")).toHaveCount(3);
+    await expect(page.locator("#lab img")).toHaveCount(0);
     await expect(page.locator("#lab .filter-btn")).toHaveCount(0);
     const titles = await page.locator("#lab .project-title").allTextContents();
     expect(titles.map((t) => t.trim())).toEqual(["Cynex", "NutCheck", "DrawBound"]);
