@@ -41,7 +41,7 @@ export const POSITIONING = {
   plain:
     "Most of my work is a working product with a URL: an app people can open, a payment that actually settles, a database that remembers correctly. I care about the parts that are easy to skip, and about whether someone outside this field can use what I ship without a manual.",
   technical:
-    "TypeScript end to end: Next.js and React in front, Fastify, Prisma and Postgres behind. Payments on Tachi signet and Lightning, cross-chain routing into Solana with LI.FI, and joint builds on NEAR and Tari.",
+    "TypeScript end to end: Next.js and React in front, Fastify, Prisma and Postgres behind. Payments on Tachi signet and Lightning, cross-chain routing into Solana with LI.FI, and a joint build on NEAR.",
 } as const;
 
 export const HERO_PROOF = [
@@ -52,12 +52,12 @@ export const HERO_PROOF = [
     href: "https://github.com/natureloved/SatsLoom/actions/workflows/ci.yml",
   },
   {
-    value: "9",
+    value: "8",
     label: "live demos",
     note: "each one linked from this page",
   },
   {
-    value: "8",
+    value: "7",
     label: "open-source projects",
     note: "each one linked to its repository",
   },
@@ -71,7 +71,7 @@ export const WHAT_I_DO = [
   },
   {
     title: "Payments and the rails around them",
-    body: "Tachi, Lightning, NEAR and Tari. The checkout, the API, the verifier, the dashboard: the boring parts that make it real.",
+    body: "Nimiq, Tachi, Lightning and NEAR. The checkout, the API, the verifier, the dashboard: the boring parts that make it real.",
     examples: "SatsLoom / settlement router · TipWall / direct tips",
   },
   {

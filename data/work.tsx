@@ -47,8 +47,6 @@ export interface Flagship {
   /** Public URL slug for `/work/[slug]`. */
   slug: string;
   links: { live?: string; liveLabel?: string; repo?: string };
-  /** A joint build: the card says so instead of leaving it to the case study. */
-  joint?: boolean;
   accent: string;
   category: "Protocol" | "Product" | "Agent";
 }
@@ -83,8 +81,6 @@ export interface LabItem {
   shot?: { src: string; alt: string; caption: string };
   /** The line shown on the lab row. */
   short?: string;
-  /** Set when the build also has a case study at `/work/[slug]`. */
-  caseSlug?: string;
 }
 
 export const FLAGSHIPS: Flagship[] = [
@@ -402,70 +398,6 @@ export const FLAGSHIPS: Flagship[] = [
     accent: "#eab308",
     category: "Product",
   },
-  {
-    id: "verdict",
-    slug: "verdict",
-    number: "07",
-    name: "Verdict",
-    year: "2026",
-    role: "Smart contract & full-stack engineer",
-    context: "Joint build with Jayanng (Johnson). I owned Track B, he owned Track A. Tari November Build Contest, submitted 30 Nov 2026.",
-    headline: "Three bonded strangers rule. The loser pays.",
-    problem: (
-      <>
-        When an escrow deal breaks, the money sits stuck while the two sides argue, and whoever
-        holds it decides the outcome. Verdict hands the decision to three strangers picked at
-        random, each bonded with their own money, who vote in secret. The court never touches the
-        money: the escrow itself carries out the ruling.
-      </>
-    ),
-    does: [
-      "A payer and a payee lock funds in an escrow that names Verdict as its court at creation.",
-      "Three jurors are drawn at random, each bonds 30,000 micro-Tari before they can sit, and they commit their votes in secret before revealing them.",
-      "The ruling is executed by the escrow's own ownerless code, and the loser pays, including the jurors' fees.",
-    ],
-    proof: [
-      { value: "485,000", label: "micro-Tari refunded in the first mainnet dispute, run by the team with test accounts" },
-      { value: "5,000", label: "micro-Tari fee each of the three jurors claimed" },
-      { value: "2", label: "escrow templates ship with the court built in: milestone and single-payment" },
-    ],
-    tech: {
-      stack: ["Rust", "Tari", "Ootle", "TypeScript", "Sapient wallet"],
-      how: [
-        {
-          title: "The court never touches the money",
-          body: "The court issues a ruling, and the escrow's own ownerless code executes it. Its settlement method accepts calls from exactly one component: the court.",
-        },
-        {
-          title: "Bonded, secret votes",
-          body: "Jurors bond 30,000 micro-Tari before they can sit, then commit their vote before revealing it, so nobody can copy the first vote they see.",
-        },
-        {
-          title: "Two escrows, one interface",
-          body: "A milestone escrow and a single-payment escrow both implement the same two-method adapter and name the court at creation, so any escrow can ship with a court built in.",
-        },
-      ],
-      hard: [
-        "Making every settlement path conserve micro-Tari exactly, so a ruling can never create or destroy value.",
-        "Fitting a full dispute, draw, commit, reveal, settle, into about five epochs on a chain where one epoch is about 20 minutes.",
-        "Building the court as an adapter any escrow can adopt, instead of a court that only works with one escrow.",
-      ],
-    },
-    shot: {
-      src: "/shots/verdict.webp",
-      alt: "Verdict home page: 'Three bonded strangers rule. The loser pays.', live on mainnet, with the settled first case file beside it.",
-      caption: "Verdict, live on Tari mainnet: the first ruling, settled, beside the pitch.",
-    },
-    preview: true,
-    links: {
-      live: "https://verdict-tari.vercel.app/",
-      liveLabel: "Open the court",
-      repo: "https://github.com/Jayanng/verdict",
-    },
-    joint: true,
-    accent: "#bcff2f",
-    category: "Protocol",
-  },
 ];
 
 export const LAB: LabItem[] = [
@@ -509,23 +441,6 @@ export const LAB: LabItem[] = [
     },
     live: "https://drawbound-eight.vercel.app",
     repo: "https://github.com/natureloved/DrawBound",
-    category: "Protocol",
-  },
-  {
-    id: "verdict",
-    name: "Verdict",
-    year: "2026",
-    tagline:
-      "Joint build with Jayanng (Johnson). An escrow dispute court on Tari: three bonded strangers rule, and the loser pays.",
-    short:
-      "Escrow dispute court on Tari mainnet. The first dispute, run by the team with test accounts, ended in a refund.",
-    stack: ["Rust", "Tari", "Ootle", "TypeScript", "Sapient wallet"],
-    proof: "First ruling settled",
-    proofHref: "https://verdict-tari.vercel.app/",
-    joint: true,
-    caseSlug: "verdict",
-    live: "https://verdict-tari.vercel.app/",
-    repo: "https://github.com/Jayanng/verdict",
     category: "Protocol",
   },
   {

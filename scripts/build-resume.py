@@ -379,6 +379,7 @@ def verify(output: Path) -> None:
         "runes rumble": "a project no longer on the site",
         "pegwatch": "cut from the site 2026-12-21, see the design contract",
         "nutcheck": "cut from the site 2026-12-28",
+        "verdict": "cut from the site 2026-12-28",
         "tonpilot": "cut from the site 2026-12-21, see the design contract",
         "hashpilot": "cut from the site 2026-12-21, see the design contract",
         "unisat": "the wallet path was removed upstream; the site must not claim it",
@@ -470,7 +471,6 @@ PROJECTS: list[tuple[str, str, str, list[str]]] = [
 ]
 JOINT: list[tuple[str, str, str]] = [
     ("Cynex", "Nov 2026", "Payment vault for AI agents on NEAR testnet. Worked on the agent, CLI, verifier service and web interface."),
-    ("Verdict", "Nov 2026", "Escrow dispute court on Tari, with bonded jurors who vote in secret."),
 ]
 
 
@@ -544,7 +544,7 @@ def build() -> None:
 
     doc.text(
         "I build web apps and payment tools in TypeScript, from the interface to the database. My work includes a "
-        "live shop for a gadget store and nine deployed projects in total, eight of them open source. I am a "
+        "live shop for a gadget store and eight deployed projects in total, seven of them open source. I am a "
         "first-year radiography student, available for contract work alongside my studies.",
         size=9.6,
         leading=4.8 * mm,
@@ -562,7 +562,7 @@ def build() -> None:
         c.drawString(MARGIN + 5.2 * mm, doc.y, ", ".join(data[title]["stack"]))
         doc.y -= 5.8 * mm
 
-    doc.heading("Joint builds with Johnson (Jayanng)")
+    doc.heading("Joint build with Johnson (Jayanng)")
     for title, period, line in JOINT:
         title_line(title, period, 9.6)
         doc.y -= 4.4 * mm

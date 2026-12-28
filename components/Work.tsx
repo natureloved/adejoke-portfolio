@@ -145,7 +145,7 @@ export default function Work() {
             </div>
 
             <div className="project-meta">
-              <span>{p.id === "elarsage" ? "Live client build" : p.joint ? `Joint build · ${p.role}` : p.role}</span>
+              <span>{p.id === "elarsage" ? "Live client build" : p.role}</span>
               <span>{p.year}</span>
             </div>
 
@@ -193,7 +193,7 @@ export default function Work() {
       ) : null}
 
       <div className="work-bottom">
-        <span>Three more builds with checkable proof are in the lab below.</span>
+        <span>Two more builds with checkable proof are in the lab below.</span>
         <a className="text-link" href="#lab">
           Browse the lab
           <Icon name="i-arrow-up-right" />

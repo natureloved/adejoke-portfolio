@@ -59,15 +59,13 @@ flash.
 | **Acadex** | 2026 | Academic calendar system for Lagos State University, with an append-only revision trail. |
 | **Voz** | 2026 | Voice-to-voice cross-border remittance. The recipient never reads an address. |
 | **Lighnib** | 2026 | Lightning merchant payments for Lagos traders: the wallet login is the spending permission, every payment is a verifiable receipt. |
-| **Verdict** | 2026 | Bonded-jury court for Ootle escrow disputes on Tari: three bonded strangers rule, the loser pays, the court never touches the money. |
 
 Above the flagships sits **ELARSAGE GADGETS**, a live client build: a gadget
 shop for a real storefront in Computer Village, Ikeja, with guest checkout,
 orders reaching the shop on WhatsApp, and a printable IMEI receipt behind the
 admin. Its repository is private, so the live shop is its only link. The lab
-below holds three more builds: DrawBound (self-custodial BTC credit on Tachi
-signet, 311 tests), and the joint builds Cynex and Verdict. Verdict keeps its
-case study at `/work/verdict`. Nine projects
+below holds two more builds: DrawBound (self-custodial BTC credit on Tachi
+signet, 311 tests), and the joint build Cynex. Eight projects
 in total, each with a live demo, and all but ELARSAGE with a public
 repository.
 
@@ -83,7 +81,7 @@ StashFlow (lab). The repos and demos still exist; the entries were removed
 from `data/work.tsx` only, and the PegWatch and TipWall screenshots remain in
 `public/shots/`, so any of it can be restored from git history. The reasoning
 is in `docs/hire-for-cut-design-contract.md`. On 2026-12-28 TipWall came back as
-a featured project, Verdict moved to the lab, and NutCheck was removed.
+a featured project, and Verdict and NutCheck were removed.
 
 ## Getting started
 

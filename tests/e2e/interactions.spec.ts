@@ -165,15 +165,15 @@ test.describe("copy email", () => {
 });
 
 test.describe("lab shape", () => {
-  test("three compact lab rows, no preview boxes, no filter", async ({ page }) => {
+  test("two compact lab rows, no preview boxes, no filter", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    await expect(page.locator("#lab .lab-row")).toHaveCount(3);
+    await expect(page.locator("#lab .lab-row")).toHaveCount(2);
     await expect(page.locator("#lab img")).toHaveCount(0);
     await expect(page.locator("#lab .filter-btn")).toHaveCount(0);
     const titles = await page.locator("#lab .project-title").allTextContents();
-    expect(titles.map((t) => t.trim())).toEqual(["DrawBound", "Cynex", "Verdict"]);
+    expect(titles.map((t) => t.trim())).toEqual(["DrawBound", "Cynex"]);
   });
 });
 

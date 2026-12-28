@@ -13,7 +13,7 @@ test.describe("flagship case studies", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const ids = ["tipwall", "satsloom", "acadex", "voz", "lighnib", "verdict"];
+    const ids = ["tipwall", "satsloom", "acadex", "voz", "lighnib"];
     for (const id of ids) {
       await page.goto(`/work/${id}`, { waitUntil: "domcontentloaded" });
       await expect(page.locator("#case-title")).toBeVisible();
@@ -48,7 +48,7 @@ test.describe("lab builds", () => {
     // here: it is the live-shop callout in Selected work, asserted below.
     const cards = page.locator("#lab .lab-entry");
     const count = await cards.count();
-    expect(count).toBe(3);
+    expect(count).toBe(2);
 
     for (let i = 0; i < count; i++) {
       const hrefs = await cards.nth(i).locator("a[href]").evaluateAll((els) =>
@@ -62,10 +62,10 @@ test.describe("lab builds", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // 9 projects on the page = 4 featured (ELARSAGE, TipWall, SatsLoom, Voz),
-    // 2 compact rows, and 3 lab builds. 8 are open-source:
+    // 8 projects on the page = 4 featured (ELARSAGE, TipWall, SatsLoom, Voz),
+    // 2 compact rows, and 2 lab builds. 7 are open-source:
     // ELARSAGE's repository is private, so it is the one entry with no
-    // Source link. 9 live demos: every project on the page links to a
+    // Source link. 8 live demos: every project on the page links to a
     // deployment that loads, DrawBound included since its public fixture
     // went up (verified 200 on 2026-12-21). The tests figure is the
     // flagship merchant router's suite, 453, since SatsLoom was promoted
@@ -84,7 +84,7 @@ test.describe("lab builds", () => {
           ),
         { timeout: 5_000 },
       )
-      .toEqual(["453", "9", "8"]);
+      .toEqual(["453", "8", "7"]);
     const heroStats = await page.locator(".hero-stats div").evaluateAll((els) =>
       els.map((el) => ({
         value: el.querySelector("dd")?.textContent ?? "",
@@ -102,8 +102,8 @@ test.describe("lab builds", () => {
     const labEntries = await page.locator("#lab .lab-entry").count();
     expect(featured).toBe(4);
     expect(compact).toBe(2);
-    expect(labEntries).toBe(3);
-    expect(featured + compact + labEntries).toBe(9);
+    expect(labEntries).toBe(2);
+    expect(featured + compact + labEntries).toBe(8);
 
     // Every lab entry carries its repository link on the card itself.
     const labRepos = await page.locator("#lab .lab-entry a.project-action[href*='github.com']").count();
@@ -121,7 +121,7 @@ test.describe("lab builds", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const ids = ["tipwall", "satsloom", "acadex", "voz", "lighnib", "verdict"];
+    const ids = ["tipwall", "satsloom", "acadex", "voz", "lighnib"];
     for (const id of ids) {
       await page.goto(`/work/${id}`, { waitUntil: "domcontentloaded" });
       const hrefs = await page
@@ -189,7 +189,7 @@ test.describe("case study routes", () => {
 
   test("every case study has a back link at the top and bottom", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const slug of ["elarsage-gadgets", "tipwall", "satsloom", "acadex", "voz", "lighnib", "verdict"]) {
+    for (const slug of ["elarsage-gadgets", "tipwall", "satsloom", "acadex", "voz", "lighnib"]) {
       await page.goto(`/work/${slug}`, { waitUntil: "domcontentloaded" });
       const top = page.locator(".case-header .case-back");
       await expect(top).toBeVisible();
@@ -555,7 +555,7 @@ test.describe("selected work opens with the hire-for line and the real shop", ()
     // project named in copy would send a reader looking for a card that
     // is not there.
     const body = await page.locator("body").innerText();
-    for (const name of ["PegWatch", "NutCheck", "Proof of Rest", "Staxiq", "ExpatShip", "Deadman Vault", "HashPilot", "TonPilot", "StashFlow"]) {
+    for (const name of ["PegWatch", "NutCheck", "Verdict", "Proof of Rest", "Staxiq", "ExpatShip", "Deadman Vault", "HashPilot", "TonPilot", "StashFlow"]) {
       expect(body, `${name} was cut and must not be named`).not.toContain(name);
     }
   });

@@ -1,11 +1,10 @@
-import Link from "next/link";
-import { LAB, caseHref } from "@/data/work";
+import { LAB } from "@/data/work";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
-const FEATURED_IDS = ["drawbound", "cynex", "verdict"] as const;
+const FEATURED_IDS = ["drawbound", "cynex"] as const;
 const FEATURED = FEATURED_IDS.map((id) => LAB.find((l) => l.id === id)!);
 
-function LabActions({ live, repo, caseSlug }: { live?: string; repo?: string; caseSlug?: string }) {
+function LabActions({ live, repo }: { live?: string; repo?: string }) {
   return (
     <div className="project-actions">
       {live ? (
@@ -30,12 +29,6 @@ function LabActions({ live, repo, caseSlug }: { live?: string; repo?: string; ca
           Source
         </a>
       ) : null}
-      {caseSlug ? (
-        <Link className="project-action" href={caseHref({ slug: caseSlug })}>
-          Case study
-          <Icon name="i-arrow-up-right" />
-        </Link>
-      ) : null}
     </div>
   );
 }
@@ -50,7 +43,7 @@ export default function Lab() {
             More work, <em>with the proof.</em>
           </SectionTitle>
           <p className="section-description" data-motion="rise" data-motion-delay="120">
-            Three more builds, each with a live demo and public source.
+            Two more builds, each with a live demo and public source.
           </p>
         </div>
       </div>
@@ -90,7 +83,7 @@ export default function Lab() {
                 )}
               </p>
             </div>
-            <LabActions live={l.live} repo={l.repo} caseSlug={l.caseSlug} />
+            <LabActions live={l.live} repo={l.repo} />
           </article>
         ))}
       </div>
