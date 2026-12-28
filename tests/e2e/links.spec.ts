@@ -180,7 +180,7 @@ test.describe("document metadata", () => {
     expect(sitemap.ok()).toBe(true);
     const body = await sitemap.text();
     const matches = body.match(/<loc>/g) ?? [];
-    expect(matches.length).toBe(7);
+    expect(matches.length).toBe(8);
     expect(body).toContain("/work/satsloom");
     expect(body).toContain("/work/elarsage-gadgets");
   });

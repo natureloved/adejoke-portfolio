@@ -72,7 +72,7 @@ export const WHAT_I_DO = [
   {
     title: "Payments and the rails around them",
     body: "Tachi, Lightning, NEAR and Tari. The checkout, the API, the verifier, the dashboard: the boring parts that make it real.",
-    examples: "SatsLoom / settlement router · Verdict / escrow court",
+    examples: "SatsLoom / settlement router · TipWall / direct tips",
   },
   {
     title: "AI that is accountable for what it does",
@@ -138,7 +138,7 @@ export const STORY = {
   drive: {
     title: "Every project here exists because something was harder than it needed to be.",
     body:
-      "An exam calendar that took a department a week to build and could quietly go out of date. A gadget shop whose orders needed a checkout guests could finish without an account, and a receipt the shop could actually check. A remittance flow that assumed the person receiving the money could read a wallet address. A loan that could be liquidated against a stale price while it was still healthy.",
+      "An exam calendar that could quietly go out of date. A gadget shop whose orders needed a checkout guests could finish without an account, and a receipt the shop could actually check. A remittance flow that assumed the person receiving the money could read a wallet address. A loan that could be liquidated against a stale price while it was still healthy.",
     close:
       "That is the whole instinct: find the friction, understand it properly, remove it, and hand someone a thing that just works. If a problem needs a spreadsheet and a process change rather than an app, that is the answer too.",
   },

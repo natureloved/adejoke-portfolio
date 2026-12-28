@@ -378,7 +378,7 @@ def verify(output: Path) -> None:
         "clarityquest": "a project no longer on the site",
         "runes rumble": "a project no longer on the site",
         "pegwatch": "cut from the site 2026-12-21, see the design contract",
-        "tipwall": "cut from the site 2026-12-21, see the design contract",
+        "nutcheck": "cut from the site 2026-12-28",
         "tonpilot": "cut from the site 2026-12-21, see the design contract",
         "hashpilot": "cut from the site 2026-12-21, see the design contract",
         "unisat": "the wallet path was removed upstream; the site must not claim it",
@@ -396,7 +396,7 @@ def verify(output: Path) -> None:
         ("adejoke.my.id", "the portfolio link"),
         ("satsloom", "a flagship project"),
         ("drawbound", "a lab project"),
-        ("nutcheck", "a lab project"),
+        ("tipwall", "a featured project"),
     ]
     for term, why in required:
         if term not in text:
@@ -447,6 +447,10 @@ PROJECTS: list[tuple[str, str, str, list[str]]] = [
         "Built an online shop for a phone and gadget store: catalogue, guest cart, and checkout that hands the order to the shop on WhatsApp.",
         "Added an admin side with a printable receipt that records the device IMEI, so the shop can match a handset to a sale.",
     ]),
+    ("TipWall", "Jun - Sep 2026", "Nimiq Mini Apps Competition", [
+        "Built a tipping app that sends money straight to the creator's wallet with the supporter's reason. Takes no cut.",
+        "Each tip is checked on the Nimiq blockchain before it shows. Tipping flow in ten languages, with tests in public CI.",
+    ]),
     ("SatsLoom", "Aug - Dec 2026", "Self-initiated", [
         "Built a merchant checkout for Bitcoin test coins: invoices, payment links, point of sale, API keys and a WooCommerce plugin.",
         "Invoices are marked paid only on proof of settlement. 436 automated tests, with typecheck and browser tests in public CI.",
@@ -467,7 +471,6 @@ PROJECTS: list[tuple[str, str, str, list[str]]] = [
 JOINT: list[tuple[str, str, str]] = [
     ("Cynex", "Nov 2026", "Payment vault for AI agents on NEAR testnet. Worked on the agent, CLI, verifier service and web interface."),
     ("Verdict", "Nov 2026", "Escrow dispute court on Tari, with bonded jurors who vote in secret."),
-    ("NutCheck", "Nov 2026", "Pre-flight checker for Cashu ecash tokens. 293 tests."),
 ]
 
 
@@ -571,7 +574,7 @@ def build() -> None:
     for label, value in [
         ("Web", "TypeScript, Next.js, React, Tailwind CSS"),
         ("Backend", "Node.js, Fastify, Prisma, Postgres, Supabase"),
-        ("Payments", "Lightning, Tachi signet, Solana, LI.FI"),
+        ("Payments", "Nimiq, Lightning, Tachi signet, Solana, LI.FI"),
         ("Testing", "Vitest, Playwright, GitHub Actions"),
         ("Education", "Ajayi Crowther University: Radiography and radiation science, first-year, currently enrolled"),
     ]:

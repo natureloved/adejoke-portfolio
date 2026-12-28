@@ -12,7 +12,7 @@ const FILTERS = [
   { key: "Product", label: "Product" },
 ] as const;
 
-const FEATURED_IDS = ["elarsage", "satsloom", "voz", "verdict"] as const;
+const FEATURED_IDS = ["elarsage", "tipwall", "satsloom", "voz"] as const;
 const COMPACT_IDS = ["acadex", "lighnib"] as const;
 
 const FEATURED: Flagship[] = FEATURED_IDS.map((id) =>
@@ -25,7 +25,7 @@ const CARD_COPY: Record<string, string> = {
     "A live gadget shop in Computer Village, Ikeja. Guests check out without an account, and the order reaches the shop on WhatsApp.",
   satsloom: "A merchant till that only credits payments it can prove.",
   voz: "Send money by saying it out loud. The person receiving it never has to read a wallet address.",
-  verdict: "Three bonded strangers rule an escrow dispute. The loser pays.",
+  tipwall: "Tip someone directly and say why. They keep all of it, and every tip is checked on the blockchain.",
 };
 
 function CardActions({

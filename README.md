@@ -54,6 +54,7 @@ flash.
 
 | Project | Year | What it is |
 | --- | --- | --- |
+| **TipWall** | 2026 | Direct tipping on Nimiq: the creator keeps all of it, and every tip is checked on chain before it shows. |
 | **SatsLoom** | 2026 | Self-hosted merchant settlement router for Tachi: invoices settle on the signet ledger and are marked paid only on proof. The public Lightning rail is a test fixture. 436 tests. |
 | **Acadex** | 2026 | Academic calendar system for Lagos State University, with an append-only revision trail. |
 | **Voz** | 2026 | Voice-to-voice cross-border remittance. The recipient never reads an address. |
@@ -64,9 +65,9 @@ Above the flagships sits **ELARSAGE GADGETS**, a live client build: a gadget
 shop for a real storefront in Computer Village, Ikeja, with guest checkout,
 orders reaching the shop on WhatsApp, and a printable IMEI receipt behind the
 admin. Its repository is private, so the live shop is its only link. The lab
-below holds three more builds with checkable proof: Cynex, NutCheck and
-DrawBound (self-custodial BTC credit on Tachi signet, 311 tests, dropped
-from the flagships on 2026-12-21 when SatsLoom was promoted). Nine projects
+below holds three more builds: DrawBound (self-custodial BTC credit on Tachi
+signet, 311 tests), and the joint builds Cynex and Verdict. Verdict keeps its
+case study at `/work/verdict`. Nine projects
 in total, each with a live demo, and all but ELARSAGE with a public
 repository.
 
@@ -81,7 +82,8 @@ and Proof of Rest, Staxiq, ExpatShip, Deadman Vault, HashPilot, TonPilot and
 StashFlow (lab). The repos and demos still exist; the entries were removed
 from `data/work.tsx` only, and the PegWatch and TipWall screenshots remain in
 `public/shots/`, so any of it can be restored from git history. The reasoning
-is in `docs/hire-for-cut-design-contract.md`.
+is in `docs/hire-for-cut-design-contract.md`. On 2026-12-28 TipWall came back as
+a featured project, Verdict moved to the lab, and NutCheck was removed.
 
 ## Getting started
 

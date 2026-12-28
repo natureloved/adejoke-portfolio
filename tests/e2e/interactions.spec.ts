@@ -173,7 +173,7 @@ test.describe("lab shape", () => {
     await expect(page.locator("#lab img")).toHaveCount(0);
     await expect(page.locator("#lab .filter-btn")).toHaveCount(0);
     const titles = await page.locator("#lab .project-title").allTextContents();
-    expect(titles.map((t) => t.trim())).toEqual(["Cynex", "NutCheck", "DrawBound"]);
+    expect(titles.map((t) => t.trim())).toEqual(["DrawBound", "Cynex", "Verdict"]);
   });
 });
 

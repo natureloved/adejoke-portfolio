@@ -1,10 +1,11 @@
-import { LAB } from "@/data/work";
+import Link from "next/link";
+import { LAB, caseHref } from "@/data/work";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
-const FEATURED_IDS = ["cynex", "nutcheck", "drawbound"] as const;
+const FEATURED_IDS = ["drawbound", "cynex", "verdict"] as const;
 const FEATURED = FEATURED_IDS.map((id) => LAB.find((l) => l.id === id)!);
 
-function LabActions({ live, repo }: { live?: string; repo?: string }) {
+function LabActions({ live, repo, caseSlug }: { live?: string; repo?: string; caseSlug?: string }) {
   return (
     <div className="project-actions">
       {live ? (
@@ -28,6 +29,12 @@ function LabActions({ live, repo }: { live?: string; repo?: string }) {
           <Icon name="i-github" />
           Source
         </a>
+      ) : null}
+      {caseSlug ? (
+        <Link className="project-action" href={caseHref({ slug: caseSlug })}>
+          Case study
+          <Icon name="i-arrow-up-right" />
+        </Link>
       ) : null}
     </div>
   );
@@ -70,19 +77,7 @@ export default function Lab() {
                 {l.live ? <span className="lab-live">Live</span> : null}
               </p>
               <p className="project-description">
-                {l.id === "nutcheck" ? (
-                  <>
-                    Pre-flight check for Cashu ecash.{" "}
-                    <a href="https://github.com/Jayanng/nutcheck" target="_blank" rel="noopener noreferrer">
-                      293 tests
-                    </a>{" "}
-                    pass, and a residue collision is filed as{" "}
-                    <a href="https://github.com/cashubtc/cashu.me/issues/629" target="_blank" rel="noopener noreferrer">
-                      cashu.me #629
-                    </a>
-                    .
-                  </>
-                ) : l.id === "drawbound" ? (
+                {l.id === "drawbound" ? (
                   <>
                     Self-custodial Bitcoin credit on Tachi signet.{" "}
                     <a href="https://github.com/natureloved/DrawBound" target="_blank" rel="noopener noreferrer">
@@ -91,11 +86,11 @@ export default function Lab() {
                     pass. The live fixture states its limits.
                   </>
                 ) : (
-                  "Purpose-bound settlement vault for AI agents, on NEAR testnet. 41 receipts verified on the test vault."
+                  l.short
                 )}
               </p>
             </div>
-            <LabActions live={l.live} repo={l.repo} />
+            <LabActions live={l.live} repo={l.repo} caseSlug={l.caseSlug} />
           </article>
         ))}
       </div>

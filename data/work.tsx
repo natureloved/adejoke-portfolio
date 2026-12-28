@@ -81,15 +81,17 @@ export interface LabItem {
    * (DrawBound sends frame-ancestors 'none').
    */
   shot?: { src: string; alt: string; caption: string };
-  /** One-sentence line. Kept for the resume and the ELARSAGE callout. */
+  /** The line shown on the lab row. */
   short?: string;
+  /** Set when the build also has a case study at `/work/[slug]`. */
+  caseSlug?: string;
 }
 
 export const FLAGSHIPS: Flagship[] = [
   {
     id: "satsloom",
     slug: "satsloom",
-    number: "01",
+    number: "02",
     name: "SatsLoom",
     year: "2026",
     role: "Product & Lightning engineer",
@@ -152,20 +154,79 @@ export const FLAGSHIPS: Flagship[] = [
     category: "Protocol",
   },
   {
+    id: "tipwall",
+    slug: "tipwall",
+    number: "01",
+    name: "TipWall",
+    year: "2026",
+    role: "Product & full-stack engineer",
+    context: "Self-initiated, for the Nimiq Mini Apps Competition.",
+    headline: "Tip someone directly, and say why. They keep all of it.",
+    problem: (
+      <>
+        Most tip jars take a cut, or hold small amounts until a creator reaches a withdrawal
+        limit. They also lose the most useful part: why somebody paid. TipWall sends the money
+        straight to the creator&rsquo;s own wallet and puts the reason on a public wall they can
+        learn from.
+      </>
+    ),
+    does: [
+      "Anyone can set up a public wall and share one link. Supporters pick an amount, give a reason and leave a note.",
+      "The money goes from the supporter's wallet to the creator's. TipWall takes no cut and never holds it.",
+      "Every tip is checked against the Nimiq blockchain before it appears, so a claimed payment does not count.",
+      "The tipping flow works in ten languages.",
+    ],
+    proof: [
+      { value: "Live totals", label: "walls and tips, early testing included", href: "https://tipwall.vercel.app/explore" },
+      { value: "0%", label: "platform cut on a tip" },
+      { value: "10", label: "languages in the tipping flow" },
+    ],
+    tech: {
+      stack: ["TypeScript", "Next.js 16", "Nimiq", "Redis", "Vitest"],
+      how: [
+        {
+          title: "Verified on chain, not on trust",
+          body: "Only mined transactions count. If the first check cannot confirm a tip, a scheduled worker looks again rather than showing it early.",
+        },
+        {
+          title: "The wallet is the login",
+          body: "Creating or editing a wall needs a signature from the owner's wallet, so there are no passwords to store or leak.",
+        },
+      ],
+      hard: [
+        "Helping visitors who have no Nimiq wallet yet: a link or QR code keeps their tip details so they can finish later.",
+        "Letting owners hide unwanted notes without erasing the payment record behind them.",
+        "Letting an owner delete a wall without someone else taking the name and impersonating them.",
+      ],
+    },
+    shot: {
+      src: "/shots/tipwall.webp",
+      alt: "TipWall home page: 'Every supporter leaves a mark', with live totals for walls and tips and an example wall of notes.",
+      caption: "The TipWall home page, with its live totals.",
+    },
+    links: {
+      live: "https://tipwall.vercel.app",
+      liveLabel: "Open TipWall",
+      repo: "https://github.com/natureloved/TipWall",
+    },
+    accent: "#e4573d",
+    category: "Product",
+  },
+  {
     id: "acadex",
     slug: "acadex",
-    number: "02",
+    number: "05",
     name: "Acadex",
     year: "2026",
     role: "Product & full-stack engineer",
     context:
-      "Lagos State University. Built around a problem I watched happen, not one I was handed.",
+      "Self-initiated. Built from the calendar Lagos State University publishes on its website.",
     headline: "A university exam calendar that can't quietly go out of date.",
     problem: (
       <>
         LASU publishes its approved calendar as one static page. When the 2025/2026 session was
-        extended by a week, the correction went out in separate news posts, so students had to
-        reconcile a stale page against a rumour. Acadex makes the calendar the thing that changes, and
+        extended by a week, the change was announced on social media, so students had to match a
+        page against a post. Acadex makes the calendar the thing that changes, and
         shows exactly what changed.
       </>
     ),
@@ -175,7 +236,7 @@ export const FLAGSHIPS: Flagship[] = [
       "Separate admin, staff and student roles, re-checked against the database on every request, plus reminders a week and a day before each event.",
     ],
     proof: [
-      { value: "2025/26 + 2026/27", label: "real seeded sessions, not lorem ipsum" },
+      { value: "Documented", label: "source or assumption behind every demo date" },
       { value: "0", label: "client JavaScript needed to read the public calendar" },
       { value: "Every", label: "date change keeps a before/after diff" },
     ],
@@ -196,7 +257,7 @@ export const FLAGSHIPS: Flagship[] = [
         },
       ],
       hard: [
-        "Keeping provisional data honest: the 2026/2027 session dates are explicitly marked provisional in-app because public sources conflict, and the seed provenance is documented in the repo.",
+        "Keeping provisional data honest: the 2026/2027 demo dates are marked provisional in-app, because public sources conflicted when it was built, and the repo records where each date came from.",
         "Never exposing draft events publicly while still letting staff schedule them.",
         "Reminders that respect an event's actual audience rather than blasting everyone.",
       ],
@@ -280,7 +341,7 @@ export const FLAGSHIPS: Flagship[] = [
   {
     id: "lighnib",
     slug: "lighnib",
-    number: "04",
+    number: "06",
     name: "Lighnib",
     year: "2026",
     role: "Product & Lightning engineer",
@@ -344,7 +405,7 @@ export const FLAGSHIPS: Flagship[] = [
   {
     id: "verdict",
     slug: "verdict",
-    number: "05",
+    number: "07",
     name: "Verdict",
     year: "2026",
     role: "Smart contract & full-stack engineer",
@@ -415,6 +476,8 @@ export const LAB: LabItem[] = [
     tagline:
       "Joint build with Jayanng (Johnson). I worked on the agent, the CLI, the verifier service and the web interface. A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
     stack: ["Rust", "NEAR", "TypeScript", "Intel TDX", "VRF"],
+    short:
+      "Payment vault for AI agents, on NEAR testnet. I worked on the agent, the CLI, the verifier service and the web interface.",
     proof: "41 receipts verified",
     proofHref: "https://cynex-nine.vercel.app",
     joint: true,
@@ -428,27 +491,6 @@ export const LAB: LabItem[] = [
     live: "https://cynex-nine.vercel.app",
     repo: "https://github.com/Jayanng/Cynex",
     category: "Protocol",
-  },
-  {
-    id: "nutcheck",
-    name: "NutCheck",
-    year: "2026",
-    tagline:
-      "Joint build with Johnson (Jayanng). The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label. 293 tests pass, and a real residue collision it catches is filed as cashu.me issue 629.",
-    stack: ["TypeScript", "Cashu", "Node"],
-    proof: "293 tests",
-    proofHref: "https://github.com/Jayanng/nutcheck",
-    joint: true,
-    preview: true,
-    shot: {
-      src: "/shots/nutcheck.webp",
-      alt: "NutCheck token checker: paste a Cashu token and read what can be verified before a wallet swaps it.",
-      caption: "NutCheck, the pre-flight check for Cashu ecash.",
-    },
-    note: "Nut November 2026 · submitted, winners pending",
-    live: "https://nutcheck.vercel.app",
-    repo: "https://github.com/Jayanng/nutcheck",
-    category: "Tooling",
   },
   {
     id: "drawbound",
@@ -467,6 +509,23 @@ export const LAB: LabItem[] = [
     },
     live: "https://drawbound-eight.vercel.app",
     repo: "https://github.com/natureloved/DrawBound",
+    category: "Protocol",
+  },
+  {
+    id: "verdict",
+    name: "Verdict",
+    year: "2026",
+    tagline:
+      "Joint build with Jayanng (Johnson). An escrow dispute court on Tari: three bonded strangers rule, and the loser pays.",
+    short:
+      "Escrow dispute court on Tari mainnet. The first dispute, run by the team with test accounts, ended in a refund.",
+    stack: ["Rust", "Tari", "Ootle", "TypeScript", "Sapient wallet"],
+    proof: "First ruling settled",
+    proofHref: "https://verdict-tari.vercel.app/",
+    joint: true,
+    caseSlug: "verdict",
+    live: "https://verdict-tari.vercel.app/",
+    repo: "https://github.com/Jayanng/verdict",
     category: "Protocol",
   },
   {

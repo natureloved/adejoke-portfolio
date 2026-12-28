@@ -13,7 +13,7 @@ test.describe("flagship case studies", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const ids = ["satsloom", "acadex", "voz", "lighnib", "verdict"];
+    const ids = ["tipwall", "satsloom", "acadex", "voz", "lighnib", "verdict"];
     for (const id of ids) {
       await page.goto(`/work/${id}`, { waitUntil: "domcontentloaded" });
       await expect(page.locator("#case-title")).toBeVisible();
@@ -62,8 +62,8 @@ test.describe("lab builds", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    // 9 projects on the page since the 2026-12-21 cut = 5 flagships, the
-    // ELARSAGE live-shop callout, and 3 lab builds. 8 are open-source:
+    // 9 projects on the page = 4 featured (ELARSAGE, TipWall, SatsLoom, Voz),
+    // 2 compact rows, and 3 lab builds. 8 are open-source:
     // ELARSAGE's repository is private, so it is the one entry with no
     // Source link. 9 live demos: every project on the page links to a
     // deployment that loads, DrawBound included since its public fixture
@@ -121,7 +121,7 @@ test.describe("lab builds", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const ids = ["satsloom", "acadex", "voz", "lighnib", "verdict"];
+    const ids = ["tipwall", "satsloom", "acadex", "voz", "lighnib", "verdict"];
     for (const id of ids) {
       await page.goto(`/work/${id}`, { waitUntil: "domcontentloaded" });
       const hrefs = await page
@@ -189,7 +189,7 @@ test.describe("case study routes", () => {
 
   test("every case study has a back link at the top and bottom", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const slug of ["elarsage-gadgets", "satsloom", "acadex", "voz", "lighnib", "verdict"]) {
+    for (const slug of ["elarsage-gadgets", "tipwall", "satsloom", "acadex", "voz", "lighnib", "verdict"]) {
       await page.goto(`/work/${slug}`, { waitUntil: "domcontentloaded" });
       const top = page.locator(".case-header .case-back");
       await expect(top).toBeVisible();
@@ -539,9 +539,9 @@ test.describe("selected work opens with the hire-for line and the real shop", ()
     const featuredNames = await page.locator("#work .featured-card .project-title").allTextContents();
     expect(featuredNames.map((t) => t.trim())).toEqual([
       "ELARSAGE GADGETS",
+      "TipWall",
       "SatsLoom",
       "Voz",
-      "Verdict",
     ]);
     const compactNames = await page.locator("#work .work-row .project-title").allTextContents();
     expect(compactNames.map((t) => t.trim())).toEqual(["Acadex", "Lighnib"]);
@@ -555,7 +555,7 @@ test.describe("selected work opens with the hire-for line and the real shop", ()
     // project named in copy would send a reader looking for a card that
     // is not there.
     const body = await page.locator("body").innerText();
-    for (const name of ["PegWatch", "TipWall", "Proof of Rest", "Staxiq", "ExpatShip", "Deadman Vault", "HashPilot", "TonPilot", "StashFlow"]) {
+    for (const name of ["PegWatch", "NutCheck", "Proof of Rest", "Staxiq", "ExpatShip", "Deadman Vault", "HashPilot", "TonPilot", "StashFlow"]) {
       expect(body, `${name} was cut and must not be named`).not.toContain(name);
     }
   });

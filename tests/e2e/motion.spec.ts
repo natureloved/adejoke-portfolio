@@ -73,7 +73,7 @@ test.describe("motion system", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const names = ["SatsLoom", "Voz", "Verdict"];
+    const names = ["TipWall", "SatsLoom", "Voz"];
     for (const name of names) {
       const preview = page.locator(`.card-preview[data-preview="${name}"]`);
       await preview.scrollIntoViewIfNeeded();
@@ -84,7 +84,7 @@ test.describe("motion system", () => {
     await expect(page.locator("#work .work-row img")).toHaveCount(0);
     await expect(page.locator("#lab .lab-row img")).toHaveCount(0);
     await expect(page.locator("#lab")).toContainText("311 tests");
-    await expect(page.locator("#lab a[href='https://github.com/cashubtc/cashu.me/issues/629']")).toBeVisible();
+    await expect(page.locator("#lab a[href='/work/verdict']")).toBeVisible();
   });
 
   test("reduced motion: nothing is armed, everything is simply there", async ({ page }) => {
