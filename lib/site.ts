@@ -52,12 +52,12 @@ export const HERO_PROOF = [
     href: "https://github.com/natureloved/SatsLoom/actions/workflows/ci.yml",
   },
   {
-    value: "8",
+    value: "7",
     label: "live demos",
     note: "each one linked from this page",
   },
   {
-    value: "7",
+    value: "6",
     label: "open-source projects",
     note: "each one linked to its repository",
   },
@@ -67,12 +67,12 @@ export const WHAT_I_DO = [
   {
     title: "Web apps people actually finish using",
     body: "Interfaces, auth, roles, payments, notifications, audit trails. Shipped end to end, not a prototype that stops at the login screen.",
-    examples: "Acadex / exam scheduling · SatsLoom / merchant settlement",
+    examples: "TipWall / creator tips · SatsLoom / merchant checkout",
   },
   {
     title: "Payments and the rails around them",
     body: "Nimiq, Tachi, Lightning and NEAR. The checkout, the API, the verifier, the dashboard: the boring parts that make it real.",
-    examples: "SatsLoom / settlement router · TipWall / direct tips",
+    examples: "SatsLoom / settlement router · DrawBound / Bitcoin credit",
   },
   {
     title: "AI that is accountable for what it does",
@@ -138,7 +138,7 @@ export const STORY = {
   drive: {
     title: "Every project here exists because something was harder than it needed to be.",
     body:
-      "An exam calendar that could quietly go out of date. A gadget shop whose orders needed a checkout guests could finish without an account, and a receipt the shop could actually check. A remittance flow that assumed the person receiving the money could read a wallet address. A loan that could be liquidated against a stale price while it was still healthy.",
+      "A gadget shop whose orders needed a checkout guests could finish without an account, and a receipt the shop could actually check. A remittance flow that assumed the person receiving the money could read a wallet address. A loan that could be liquidated against a stale price while it was still healthy.",
     close:
       "That is the whole instinct: find the friction, understand it properly, remove it, and hand someone a thing that just works. If a problem needs a spreadsheet and a process change rather than an app, that is the answer too.",
   },

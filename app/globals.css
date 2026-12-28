@@ -4298,7 +4298,7 @@ body.splash-open {
 /*
  * Every project whose live site allows framing shows the site itself:
  * a live embed in a browser frame, ELARSAGE first, then the flagship
- * and lab cards. Acadex and DrawBound refuse embedding and keep real
+ * and lab cards. DrawBound refuses embedding and keep real
  * screenshots. The frame reserves its aspect box before the iframe
  * mounts, so nothing shifts when it loads. See
  * docs/satsloom-flagship-previews-design-contract.md.

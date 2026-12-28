@@ -13,7 +13,7 @@ const FILTERS = [
 ] as const;
 
 const FEATURED_IDS = ["elarsage", "tipwall", "satsloom", "voz"] as const;
-const COMPACT_IDS = ["acadex", "lighnib"] as const;
+const COMPACT_IDS = ["lighnib"] as const;
 
 const FEATURED: Flagship[] = FEATURED_IDS.map((id) =>
   id === "elarsage" ? ELARSAGE : FLAGSHIPS.find((p) => p.id === id)!,

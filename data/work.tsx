@@ -34,7 +34,7 @@ export interface Flagship {
   };
   /**
    * A real screenshot, for builds whose live site refuses framing
-   * (Acadex sends X-Frame-Options: DENY). Frameable builds set
+   * (they send X-Frame-Options: DENY). Frameable builds set
    * `preview` instead and show the live site itself.
    */
   shot?: { src: string; alt: string; caption: string };
@@ -209,69 +209,6 @@ export const FLAGSHIPS: Flagship[] = [
     category: "Product",
   },
   {
-    id: "acadex",
-    slug: "acadex",
-    number: "05",
-    name: "Acadex",
-    year: "2026",
-    role: "Product & full-stack engineer",
-    context:
-      "Self-initiated. Built from the calendar Lagos State University publishes on its website.",
-    headline: "A university exam calendar that can't quietly go out of date.",
-    problem: (
-      <>
-        LASU publishes its approved calendar as one static page. When the 2025/2026 session was
-        extended by a week, the change was announced on social media, so students had to match a
-        page against a post. Acadex makes the calendar the thing that changes, and
-        shows exactly what changed.
-      </>
-    ),
-    does: [
-      "One searchable calendar for sessions, semesters, exams, registration and breaks, with the registry that creates them.",
-      "Every date change leaves a permanent revision trail: badged as rescheduled, with a before/after diff.",
-      "Separate admin, staff and student roles, re-checked against the database on every request, plus reminders a week and a day before each event.",
-    ],
-    proof: [
-      { value: "Documented", label: "source or assumption behind every demo date" },
-      { value: "0", label: "client JavaScript needed to read the public calendar" },
-      { value: "Every", label: "date change keeps a before/after diff" },
-    ],
-    tech: {
-      stack: ["Next.js 16", "React Server Components", "TypeScript", "Prisma 7", "Tailwind 4"],
-      how: [
-        {
-          title: "Server-rendered by default",
-          body: "The public calendar is finished on the server, so it works on a slow phone or a locked-down hospital network, and is shareable as a plain URL.",
-        },
-        {
-          title: "Auth re-verified per request",
-          body: "The JWT session cookie identifies the user; the role is re-read from the database on every request, so a permission change takes effect immediately rather than at next login.",
-        },
-        {
-          title: "Append-only revisions",
-          body: "Events keep a full revision trail instead of being overwritten, which is what makes a rescheduled exam auditable rather than arguable.",
-        },
-      ],
-      hard: [
-        "Keeping provisional data honest: the 2026/2027 demo dates are marked provisional in-app, because public sources conflicted when it was built, and the repo records where each date came from.",
-        "Never exposing draft events publicly while still letting staff schedule them.",
-        "Reminders that respect an event's actual audience rather than blasting everyone.",
-      ],
-    },
-    shot: {
-      src: "/shots/acadex.webp",
-      alt: "Acadex landing page showing the 2026/2027 academic year calendar for Harmattan and Rain semesters.",
-      caption: "The public calendar, server-rendered: upcoming sessions first, filterable and searchable.",
-    },
-    links: {
-      live: "https://acadex-gamma.vercel.app",
-      liveLabel: "Open the calendar",
-      repo: "https://github.com/natureloved/Acadex",
-    },
-    accent: "#5eead4",
-    category: "Product",
-  },
-  {
     id: "voz",
     slug: "voz",
     number: "03",
@@ -337,7 +274,7 @@ export const FLAGSHIPS: Flagship[] = [
   {
     id: "lighnib",
     slug: "lighnib",
-    number: "06",
+    number: "04",
     name: "Lighnib",
     year: "2026",
     role: "Product & Lightning engineer",

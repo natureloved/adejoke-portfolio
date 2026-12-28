@@ -56,7 +56,6 @@ flash.
 | --- | --- | --- |
 | **TipWall** | 2026 | Direct tipping on Nimiq: the creator keeps all of it, and every tip is checked on chain before it shows. |
 | **SatsLoom** | 2026 | Self-hosted merchant settlement router for Tachi: invoices settle on the signet ledger and are marked paid only on proof. The public Lightning rail is a test fixture. 453 tests. |
-| **Acadex** | 2026 | Academic calendar system for Lagos State University, with an append-only revision trail. |
 | **Voz** | 2026 | Voice-to-voice cross-border remittance. The recipient never reads an address. |
 | **Lighnib** | 2026 | Lightning merchant payments for Lagos traders: the wallet login is the spending permission, every payment is a verifiable receipt. |
 
@@ -65,7 +64,7 @@ shop for a real storefront in Computer Village, Ikeja, with guest checkout,
 orders reaching the shop on WhatsApp, and a printable IMEI receipt behind the
 admin. Its repository is private, so the live shop is its only link. The lab
 below holds two more builds: DrawBound (self-custodial BTC credit on Tachi
-signet, 311 tests), and the joint build Cynex. Eight projects
+signet, 311 tests), and the joint build Cynex. Seven projects
 in total, each with a live demo, and all but ELARSAGE with a public
 repository.
 
@@ -81,7 +80,7 @@ StashFlow (lab). The repos and demos still exist; the entries were removed
 from `data/work.tsx` only, and the PegWatch and TipWall screenshots remain in
 `public/shots/`, so any of it can be restored from git history. The reasoning
 is in `docs/hire-for-cut-design-contract.md`. On 2026-12-28 TipWall came back as
-a featured project, and Verdict and NutCheck were removed.
+a featured project, and Verdict, NutCheck and Acadex were removed.
 
 ## Getting started
 

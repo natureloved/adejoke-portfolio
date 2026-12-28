@@ -379,6 +379,7 @@ def verify(output: Path) -> None:
         "runes rumble": "a project no longer on the site",
         "pegwatch": "cut from the site 2026-12-21, see the design contract",
         "nutcheck": "cut from the site 2026-12-28",
+        "acadex": "cut from the site 2026-12-28",
         "verdict": "cut from the site 2026-12-28",
         "tonpilot": "cut from the site 2026-12-21, see the design contract",
         "hashpilot": "cut from the site 2026-12-21, see the design contract",
@@ -458,9 +459,6 @@ PROJECTS: list[tuple[str, str, str, list[str]]] = [
     ]),
     ("DrawBound", "Sep - Dec 2026", "Self-initiated", [
         "Built a self-custodial Bitcoin credit demo on Tachi signet that checks loan health before every draw and repay. 311 tests.",
-    ]),
-    ("Acadex", "Sep - Nov 2026", "Self-initiated", [
-        "Built a university exam calendar with admin, staff and student roles, reminders, and a before/after record of every date change.",
     ]),
     ("Lighnib", "Nov 2026", "Dakar Bitcoin Hack", [
         "Built a Lightning payment app for market traders where the wallet login sets the daily spending limit. 113 tests.",
@@ -544,7 +542,7 @@ def build() -> None:
 
     doc.text(
         "I build web apps and payment tools in TypeScript, from the interface to the database. My work includes a "
-        "live shop for a gadget store and eight deployed projects in total, seven of them open source. I am a "
+        "live shop for a gadget store and seven deployed projects in total, six of them open source. I am a "
         "first-year radiography student, available for contract work alongside my studies.",
         size=9.6,
         leading=4.8 * mm,

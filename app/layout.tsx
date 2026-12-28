@@ -35,7 +35,7 @@ const siteUrl = SITE_URL;
 const title = `${SITE.name}, Full-stack & blockchain developer`;
 
 const description =
-  "Full-stack and blockchain developer in Lagos building web apps, Bitcoin payment tools, voice remittance and university software. Live demos and open source.";
+  "Full-stack and blockchain developer in Lagos building web apps, Bitcoin payment tools, tipping and voice remittance. Live demos and open source.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
