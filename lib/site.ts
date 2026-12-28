@@ -41,20 +41,20 @@ export const POSITIONING = {
   plain:
     "Most of my work is a working product with a URL: an app people can open, a payment that actually settles, a database that remembers correctly. I care about the parts that are easy to skip, and about whether someone outside this field can use what I ship without a manual.",
   technical:
-    "Full-stack and protocol engineering across Bitcoin L2s (Stacks/Clarity, SatVM), EVM (Solidity/Foundry), Starknet (Cairo), Monad, Base, Solana and Canton. TypeScript end to end; smart contracts, backends, and the interface that sits on top of them.",
+    "TypeScript end to end: Next.js and React in front, Fastify, Prisma and Postgres behind. Payments on Tachi signet and Lightning, cross-chain routing into Solana with LI.FI, and joint builds on NEAR and Tari.",
 } as const;
 
 export const HERO_PROOF = [
   {
     value: "436",
     label: "automated tests",
-    note: "in the flagship merchant router",
-    href: "https://github.com/natureloved/SatsLoom",
+    note: "in SatsLoom, run in public CI",
+    href: "https://github.com/natureloved/SatsLoom/actions/workflows/ci.yml",
   },
   {
     value: "9",
     label: "live demos",
-    note: "each one loads, checked from this page",
+    note: "each one linked from this page",
   },
   {
     value: "8",
@@ -70,8 +70,8 @@ export const WHAT_I_DO = [
     examples: "Acadex / exam scheduling · SatsLoom / merchant settlement",
   },
   {
-    title: "Smart contracts and the rails around them",
-    body: "Bitcoin L2, EVM, Starknet and Canton. The contract, the indexer, the relayer, the dashboard: the boring parts that make it real.",
+    title: "Payments and the rails around them",
+    body: "Tachi, Lightning, NEAR and Tari. The checkout, the API, the verifier, the dashboard: the boring parts that make it real.",
     examples: "SatsLoom / settlement router · Verdict / escrow court",
   },
   {
@@ -131,8 +131,6 @@ export const ABOUT_FACTS = [
 export const STORY = {
   lead:
     "I started as a full-stack and blockchain developer. Now I'm a first-year radiography student. The distance between those two is smaller than it looks: both are about understanding a system properly and refusing to guess.",
-  middle:
-    "In software, the hard part was never the code. It was knowing what the person on the other end actually needed, and building for them rather than for the stack. In radiography it means reading an image that could be anything, and being honest about what you can and cannot see.",
   /**
    * The problem-solving reframe, stated as evidence rather than sentiment.
    * Every claim points at a project the reader can open from this page.
@@ -149,7 +147,7 @@ export const STORY = {
       period: "Software",
       title: "Where it started",
       body:
-        "Full-stack and blockchain development, from the fundamentals through to shipping complete applications with real users and real money involved.",
+        "Full-stack and blockchain development, from the fundamentals through to shipping complete applications people can open and use.",
     },
     {
       period: "Web3 & AI",
@@ -164,8 +162,6 @@ export const STORY = {
         "Medical imaging: precision physics, invisible systems, and the moment someone depends on your reading of them. It sharpens the engineering rather than competing with it.",
     },
   ],
-  closing:
-    "Different fields, same instinct: take something complicated, understand it honestly, and make it usable by someone who has never heard of it.",
   /**
    * Secondary to the developer headline. Each clause is a public fact:
    * Google UX certificates on LinkedIn, GhostSwap Ambassador on the Medium
@@ -178,7 +174,7 @@ export const STORY = {
 export const CONTACT = {
   headline: "Let's build something useful.",
   sub:
-    "Open to product and engineering work, a contract, a protocol, a product that needs shipping, or a team that needs a technical lead. I reply to everything that looks like a real problem.",
+    "Open to product and engineering work, a contract, a protocol, a product that needs shipping, or a team that needs another pair of hands. I study alongside this, so we agree hours before we start. I reply to everything that looks like a real problem.",
 } as const;
 
 /**

@@ -20,11 +20,10 @@ export default function Hero() {
         <p className="hero-description" data-motion="rise" data-motion-delay="200">
           I&rsquo;m {SITE.name}, a full-stack and blockchain developer.{" "}
           <strong>
-            I design and build software for Bitcoin Layer-2s, on-chain agents, and the
-            institutions that depend on those systems.
+            I build web apps and payment tools, from a gadget shop in Ikeja to a Bitcoin
+            checkout that only credits payments it can prove.
           </strong>{" "}
-          Most of it is deployed and open, and every claim below links to something you can
-          check yourself.
+          Most of it is deployed and open source, so you can try it yourself.
         </p>
 
         <div data-tech className="hero-description" data-motion="rise" data-motion-delay="260">

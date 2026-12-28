@@ -14,7 +14,7 @@ const QUESTION_GROUPS = [
     items: [
       {
         q: "Are you available for new work?",
-        a: "Yes. I am looking for full-stack product engineering work: web apps, payments and protocols, shipped end to end, as a contract or inside a team. The live shop and the merchant router at the top of this page are the current evidence. I reply to everything that looks like a real problem, usually within a day or two.",
+        a: "Yes. I am looking for full-stack product engineering work: web apps, payments and protocols, shipped end to end, as a contract or inside a team. I am a first-year radiography student, so I work alongside my studies and we agree weekly hours before we start. The live shop and the merchant router at the top of this page are the current evidence. I reply to everything that looks like a real problem, usually within a day or two.",
       },
       {
         q: "What does a project usually cost?",
@@ -31,7 +31,7 @@ const QUESTION_GROUPS = [
     items: [
       {
         q: "Do you work with non-technical teams?",
-        a: "That is most of the work. A clinic, a school, a small fund: I care about the problem and who it hurts, not which framework we land on. If a problem needs a spreadsheet and a process change rather than an app, I will say so.",
+        a: "Yes. ELARSAGE GADGETS is a phone shop, not a software team. I care about the problem and who it hurts, not which framework we land on. If a problem needs a spreadsheet and a process change rather than an app, I will say so.",
       },
       {
         q: "Can you work with an existing codebase?",

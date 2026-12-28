@@ -43,8 +43,7 @@ export default function Lab() {
             More work, <em>with the proof.</em>
           </SectionTitle>
           <p className="section-description" data-motion="rise" data-motion-delay="120">
-            Three more builds, each carrying proof a visitor can check.
-            Their testnet and signet status is stated on each row.
+            Three more builds, each with a live demo and public source.
           </p>
         </div>
       </div>
@@ -92,7 +91,7 @@ export default function Lab() {
                     pass. The live fixture states its limits.
                   </>
                 ) : (
-                  "Purpose-bound settlement vault for AI agents on NEAR. 41 receipts verified on the test vault."
+                  "Purpose-bound settlement vault for AI agents, on NEAR testnet. 41 receipts verified on the test vault."
                 )}
               </p>
             </div>

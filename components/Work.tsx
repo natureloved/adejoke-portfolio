@@ -89,8 +89,8 @@ export default function Work() {
           </SectionTitle>
           <p className="section-description hire-for" data-motion="rise" data-motion-delay="120">
             Hire me for full-stack product engineering: web apps, payments and
-            protocols, shipped end to end. The builds below are the evidence,
-            and every claim links to something you can check.
+            protocols, shipped end to end. Every project below has a live demo, and all but the client shop
+            have public source.
           </p>
         </div>
 
@@ -145,7 +145,7 @@ export default function Work() {
             </div>
 
             <div className="project-meta">
-              <span>{p.id === "elarsage" ? "Live client build" : p.role}</span>
+              <span>{p.id === "elarsage" ? "Live client build" : p.joint ? `Joint build · ${p.role}` : p.role}</span>
               <span>{p.year}</span>
             </div>
 

@@ -63,25 +63,19 @@ export default function Capabilities() {
               A process you can <em>hold me to.</em>
             </SectionTitle>
             <p className="section-description" data-motion="rise" data-motion-delay="120">
-              Four steps. No jargon, no mystery, and a written record of the decisions at each
-              one.
+              Four steps, with a written record of the decisions at each one.
             </p>
           </div>
         </div>
 
         <ol className="process-grid" data-motion-group>
-          {PROCESS.map((p, i) => (
+          {PROCESS.map((p) => (
             <li className="process-step" key={p.title} data-motion="rise">
               <span className="step-number" aria-hidden="true">
                 {p.step}
               </span>
               <h3>{p.title}</h3>
               <p>{p.body}</p>
-              {i === 2 ? (
-                <span className="step-footnote">
-                  Typed, tested, and deployed on infrastructure you can inspect.
-                </span>
-              ) : null}
             </li>
           ))}
         </ol>

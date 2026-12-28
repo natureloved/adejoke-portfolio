@@ -13,12 +13,12 @@ So the PDF is generated from the same source of truth the page uses:
   data/work.tsx   - projects, stacks, live URLs, repositories
   lib/site.ts     - name, contact, positioning, hero stats
 
-Nothing is hardcoded here that a reader could check against the page. If the
-page says 13 live demos, this PDF says 13. If a project is removed from
-data/work.tsx, it disappears from here too.
+Names, links and stacks are read from the site. If a
+project is added to or removed from data/work.tsx without updating the list
+here, the build fails.
 
 Layout follows the site's own design language: the same green accent, the
-same mono/sans pairing, and the same claim-first ordering. Two pages, A4.
+same mono/sans pairing. One page, A4.
 
 Usage:  /usr/bin/python3 scripts/build-resume.py
 """
@@ -90,7 +90,6 @@ def parse_flagships() -> list[dict]:
                 "stack": parse_string_array(chunk, "stack") or [],
                 "live": find(chunk, "live") or "",
                 "repo": find(chunk, "repo") or "",
-                "proof": parse_proof(chunk),
             }
         )
     return out
@@ -145,75 +144,6 @@ def parse_string_array(chunk: str, key: str) -> list[str]:
     if not m:
         return []
     return re.findall(r'"([^"]*)"', m.group(1))
-
-
-def parse_proof(chunk: str) -> list[tuple[str, str]]:
-    """The 'proof' array is { value, label } pairs."""
-    m = re.search(r"\bproof:\s*\[(.*?)\],\s*\n\s*tech:", chunk, re.S)
-    if not m:
-        return []
-    pairs = []
-    for entry in re.findall(r"\{\s*value:\s*\"([^\"]*)\",\s*label:\s*\"([^\"]*)\"\s*\}", m.group(1)):
-        pairs.append(entry)
-    return pairs
-
-
-def between(source: str, start_key: str, end_key: str) -> str:
-    """
-    The slice of a source file between two exports.
-
-    Everything here reads data out of TypeScript source with regexes, and a
-    regex run against a whole file will happily match across sections: the
-    `title:`/`body:` pattern that reads WHAT_I_DO also matches the STEP
-    titles in PROCESS, the drive block in STORY, and the chapter titles in
-    STORY.chapters. Scoping each read to its own export is what keeps the
-    five lists from bleeding into one another.
-    """
-    if start_key not in source or end_key not in source:
-        raise SystemExit(f"could not scope {start_key}..{end_key} in lib/site.ts")
-    return source[source.index(start_key) : source.index(end_key)]
-
-
-def parse_what_i_do() -> list[tuple[str, str]]:
-    """The three capability cards, read from their own export."""
-    block = between(read("lib/site.ts"), "export const WHAT_I_DO", "export const PROCESS")
-    return [
-        (unescape(t), unescape(b))
-        for t, b in re.findall(
-            r'title:\s*"([^"]*)",\s*\n\s*body:\s*"([^"]*)"', block
-        )
-    ]
-
-
-def parse_process() -> list[tuple[str, str, str]]:
-    """The four 'how I work' steps."""
-    block = between(read("lib/site.ts"), "export const PROCESS", "export const PROCESS_NOTE")
-    return [
-        (unescape(t), unescape(b))
-        for _, t, b in re.findall(
-            r'step:\s*"(\d+)",\s*\n\s*title:\s*"([^"]*)",\s*\n\s*body:\s*"([^"]*)"', block
-        )
-    ]
-
-
-def parse_story_drive() -> tuple[str, str, str]:
-    """The problem-solving block from the About section."""
-    block = between(read("lib/site.ts"), "export const STORY", "export const CONTACT")
-    title = re.search(r'title:\s*"([^"]*)"', block)
-    body = re.search(r'\n    body:\s*"([^"]*)"', block)
-    close = re.search(r'\n    close:\s*\n?\s*"([^"]*)"', block)
-    if not (title and body and close):
-        raise SystemExit("could not read the STORY drive block")
-    return unescape(title.group(1)), unescape(body.group(1)), unescape(close.group(1))
-
-
-def parse_hero_stats() -> list[tuple[str, str]]:
-    """The three numbers in the hero, which the page already verifies."""
-    block = between(read("lib/site.ts"), "export const HERO_PROOF", "export const WHAT_I_DO")
-    return [
-        (v, label)
-        for v, label in re.findall(r'value:\s*"([^"]*)",\s*label:\s*"([^"]*)"', block)
-    ]
 
 
 # ---------------------------------------------------------------------------
@@ -509,261 +439,152 @@ def verify(output: Path) -> None:
     print(f"verified {len(live_urls)} live deployments, {len(reader.pages)} pages")
 
 
+# Order, period and wording for the resume. Names, links and stacks still come
+# from data/work.tsx, and `build` fails if an id here is missing there or the
+# other way round. Periods come from each repository's own commit history.
+PROJECTS: list[tuple[str, str, str, list[str]]] = [
+    ("ELARSAGE GADGETS", "2026", "Client build, full-stack", [
+        "Built an online shop for a phone and gadget store: catalogue, guest cart, and checkout that hands the order to the shop on WhatsApp.",
+        "Added an admin side with a printable receipt that records the device IMEI, so the shop can match a handset to a sale.",
+    ]),
+    ("SatsLoom", "Aug - Dec 2026", "Self-initiated", [
+        "Built a merchant checkout for Bitcoin test coins: invoices, payment links, point of sale, API keys and a WooCommerce plugin.",
+        "Invoices are marked paid only on proof of settlement. 436 automated tests, with typecheck and browser tests in public CI.",
+    ]),
+    ("DrawBound", "Sep - Dec 2026", "Self-initiated", [
+        "Built a self-custodial Bitcoin credit demo on Tachi signet that checks loan health before every draw and repay. 311 tests.",
+    ]),
+    ("Acadex", "Sep - Nov 2026", "Self-initiated", [
+        "Built a university exam calendar with admin, staff and student roles, reminders, and a before/after record of every date change.",
+    ]),
+    ("Lighnib", "Nov 2026", "Dakar Bitcoin Hack", [
+        "Built a Lightning payment app for market traders where the wallet login sets the daily spending limit. 113 tests.",
+    ]),
+    ("Voz", "May 2026", "Self-initiated", [
+        "Built a voice remittance app: spoken English or Spanish becomes a transfer, routed across chains into Solana.",
+    ]),
+]
+JOINT: list[tuple[str, str, str]] = [
+    ("Cynex", "Nov 2026", "Payment vault for AI agents on NEAR testnet. Worked on the agent, CLI, verifier service and web interface."),
+    ("Verdict", "Nov 2026", "Escrow dispute court on Tari, with bonded jurors who vote in secret."),
+    ("NutCheck", "Nov 2026", "Pre-flight checker for Cashu ecash tokens. 293 tests."),
+]
+
+
 def build() -> None:
+    """One A4 page: client work first, then self-initiated work, then joint builds."""
     site = read("lib/site.ts")
     name = site_field(site, "name")
-    alias = site_field(site, "alias")
     email = site_field(site, "email")
-    github = site_field(site, "github").replace("https://", "")
-    x = site_field(site, "x").replace("https://", "")
-    linkedin = site_field(site, "linkedin").replace("https://", "")
+    urls = {k: site_field(site, k) for k in ("github", "linkedin", "x")}
 
-    flagships = parse_flagships()
-    lab = parse_lab()
-    if not flagships:
-        raise SystemExit("no flagships parsed from data/work.tsx")
-
-    # The site's own numbers: live demos, open-source projects, tests.
-    # Read from HERO_PROOF specifically - the same value/label pattern also
-    # appears in each flagship's `proof` array and in the SatsLoom case
-    # study, so an unscoped read would pull in the wrong figures.
-    hero_stats = parse_hero_stats()
-    drive_title, drive_body, drive_close = parse_story_drive()
+    data = {p["name"]: p for p in parse_flagships() + parse_lab()}
+    listed = {n for n, *_ in PROJECTS} | {n for n, *_ in JOINT}
+    if listed != set(data):
+        raise SystemExit(f"resume and data/work.tsx list different projects: {sorted(listed ^ set(data))}")
 
     doc = Resume(OUT)
+    c = doc.c
+
+    def right_link(url: str, size: float) -> None:
+        label = url.replace("https://", "").rstrip("/")
+        w = pdfmetrics.stringWidth(label, doc.mono, size)
+        c.setFont(doc.mono, size)
+        c.setFillColor(GREEN_SOFT)
+        c.drawRightString(PAGE_W - MARGIN, doc.y, label)
+        doc.add_link(url, PAGE_W - MARGIN - w, doc.y - 2, w, 11)
+
+    def title_line(title: str, detail: str, size: float) -> None:
+        c.setFont(doc.bold, size)
+        c.setFillColor(INK)
+        c.drawString(MARGIN, doc.y, title)
+        w = pdfmetrics.stringWidth(title, doc.bold, size)
+        if data[title]["repo"]:
+            doc.add_link(data[title]["repo"], MARGIN, doc.y - 2, w, 12)
+        c.setFont(doc.sans, 8.8)
+        c.setFillColor(MUTED)
+        c.drawString(MARGIN + w + 7, doc.y, detail)
+        right_link(data[title]["live"], 7.8)
 
     # -- masthead -----------------------------------------------------------
-    doc.c.setFont(doc.bold, 21)
-    doc.c.setFillColor(INK)
-    name_label = name.upper()
-    doc.c.drawString(MARGIN, doc.y, name_label)
-    doc.add_link(
-        "https://adejoke.my.id",
-        MARGIN,
-        doc.y - 2,
-        pdfmetrics.stringWidth(name_label, doc.bold, 21),
-        22,
-    )
-    doc.y -= 7.6 * mm
+    c.setFont(doc.bold, 20)
+    c.setFillColor(INK)
+    c.drawString(MARGIN, doc.y - 3 * mm, name)
+    doc.y -= 9.5 * mm
+    c.setFont(doc.bold, 10.6)
+    c.setFillColor(GREEN)
+    c.drawString(MARGIN, doc.y, "Full-stack & blockchain developer")
+    doc.y -= 5.6 * mm
 
-    doc.c.setFont(doc.bold, 10.6)
-    doc.c.setFillColor(GREEN)
-    doc.c.drawString(MARGIN, doc.y, "Full-stack & blockchain developer")
-    doc.y -= 4.6 * mm
-
-    doc.c.setFont(doc.mono, 8)
-    doc.c.setFillColor(MUTED)
-    # Laid out by measured width rather than fixed percentages. The LinkedIn
-    # slug is long enough to run into the X handle when the columns are
-    # placed by hand, and the gap has to survive a longer or shorter URL.
-    contacts = [
-        (email, f"mailto:{email}"),
-        (github, f"https://{github}"),
-        (linkedin, f"https://{linkedin}"),
-        (x, f"https://{x}"),
+    # Two rows, so the LinkedIn address is printed whole. It used to be cut
+    # to "linkedin.com/in/ak..." and could not be read off a printed copy.
+    rows = [
+        [(email, f"mailto:{email}"), ("adejoke.my.id", "https://adejoke.my.id"),
+         (urls["github"].replace("https://", ""), urls["github"])],
+        [(urls["linkedin"].replace("https://www.", ""), urls["linkedin"]),
+         (urls["x"].replace("https://", ""), urls["x"])],
     ]
-    contact_w = CONTENT_W / len(contacts)
-    for i, (value, href) in enumerate(contacts):
-        label = ellipsize(value, doc.mono, 8, contact_w - 4 * mm)
-        x0 = MARGIN + contact_w * i
-        doc.c.drawString(x0, doc.y, label)
-        doc.add_link(href, x0, doc.y - 2, pdfmetrics.stringWidth(label, doc.mono, 8), 11)
-    doc.y -= 3.6 * mm
-    doc.c.setStrokeColor(GREEN)
-    doc.c.setLineWidth(1.1)
-    doc.c.line(MARGIN, doc.y, PAGE_W - MARGIN, doc.y)
-    doc.y -= 7 * mm
+    for row in rows:
+        x0 = MARGIN
+        for label, href in row:
+            w = pdfmetrics.stringWidth(label, doc.mono, 8.4)
+            c.setFont(doc.mono, 8.4)
+            c.setFillColor(MUTED)
+            c.drawString(x0, doc.y, label)
+            doc.add_link(href, x0, doc.y - 2, w, 11)
+            x0 += w + 7 * mm
+        doc.y -= 4.5 * mm
+    c.setStrokeColor(GREEN)
+    c.setLineWidth(1.1)
+    c.line(MARGIN, doc.y, PAGE_W - MARGIN, doc.y)
+    doc.y -= 6 * mm
 
-    # -- summary ------------------------------------------------------------
     doc.text(
-        "Full-stack and protocol engineering across Bitcoin L2s, EVM, Starknet, Monad, Base and "
-        "Solana. TypeScript end to end: smart contracts, backends, and the interfaces that sit on "
-        "top of them.",
+        "I build web apps and payment tools in TypeScript, from the interface to the database. My work includes a "
+        "live shop for a gadget store and nine deployed projects in total, eight of them open source. I am a "
+        "first-year radiography student, available for contract work alongside my studies.",
         size=9.6,
-        color=MUTED,
-        leading=4.7 * mm,
+        leading=4.8 * mm,
     )
-    doc.space(2 * mm)
-    doc.text(
-        "Currently a first-year radiography student, and building alongside it. Both fields come down "
-        "to the same thing: understand the system properly and refuse to guess.",
-        size=9.6,
-        color=MUTED,
-        leading=4.7 * mm,
-    )
-    doc.space(2 * mm)
 
-    # -- the numbers, taken from the page's own hero stats ------------------
-    if hero_stats:
-        doc.ensure(16 * mm)
-        cells = [(v, l) for v, l in hero_stats][:4]
-        cell_w = CONTENT_W / len(cells)
-        top = doc.y
-        box_h = 13 * mm
-        doc.c.setFillColor(PANEL)
-        doc.c.setStrokeColor(RULE)
-        doc.c.setLineWidth(0.6)
-        doc.c.rect(MARGIN, top - box_h, CONTENT_W, box_h, stroke=1, fill=1)
-        for i, (value, label) in enumerate(cells):
-            cx = MARGIN + cell_w * i + 6 * mm
-            doc.c.setFont(doc.bold, 14)
-            doc.c.setFillColor(GREEN)
-            doc.c.drawString(cx, top - 6 * mm, value)
-            doc.c.setFont(doc.mono, 7)
-            doc.c.setFillColor(MUTED)
-            for j, line in enumerate(wrap(label, doc.mono, 7, cell_w - 11 * mm)[:2]):
-                doc.c.drawString(cx, top - 10 * mm - j * 3 * mm, line)
-        doc.y = top - box_h - 4 * mm
+    # -- projects -----------------------------------------------------------
+    doc.heading("Projects")
+    for title, period, role, points in PROJECTS:
+        title_line(title, f"{role}, {period}", 10.2)
+        doc.y -= 4.7 * mm
+        doc.bullets(points)
+        doc.y += 1.2 * mm
+        c.setFont(doc.sans, 8.4)
+        c.setFillColor(GREEN_SOFT)
+        c.drawString(MARGIN + 5.2 * mm, doc.y, ", ".join(data[title]["stack"]))
+        doc.y -= 5.8 * mm
 
-    # -- selected work ------------------------------------------------------
-    doc.heading("Selected work")
-    for f in flagships:
-        meta = (f["live"] or f["repo"]).replace("https://", "")
-        sub = f["headline"] or f["role"]
-        meta_y = doc.y
-        doc.entry(f["name"], unescape(sub), meta, None)
-        if meta:
-            meta_w = pdfmetrics.stringWidth(ellipsize(meta, doc.mono, 7.6, CONTENT_W * 0.52), doc.mono, 7.6)
-            live_url = f["live"] or f["repo"]
-            doc.add_link(live_url, PAGE_W - MARGIN - meta_w, meta_y - 2, meta_w, 11)
-        if f["repo"]:
-            # The project name is the source link, so the two-page layout stays intact.
-            doc.add_link(
-                f["repo"],
-                MARGIN,
-                meta_y - 2,
-                pdfmetrics.stringWidth(f["name"], doc.bold, 10.4),
-                12,
-            )
-        if f["stack"]:
-            doc.text("  " + " \u00b7 ".join(f["stack"]), size=8.2, color=FAINT, leading=4 * mm)
-        doc.space(1 * mm)
-
-    # -- the problem-solving reframe, from the About section -----------------
-    doc.ensure(34 * mm)
-    doc.space(2 * mm)
-    top = doc.y
-    # The box height is measured from the wrapped text, so the border sits
-    # exactly around the content instead of at a guessed constant.
-    inner_w = CONTENT_W - 12 * mm
-    t_lines = wrap(drive_title, doc.bold, 10.4, inner_w)
-    b_lines = wrap(drive_body, doc.sans, 8.8, inner_w)
-    c_lines = wrap(drive_close, doc.bold, 8.8, inner_w)
-    box_h = (
-        7 * mm
-        + len(t_lines) * 4.8 * mm
-        + 2 * mm
-        + len(b_lines) * 4.3 * mm
-        + 2 * mm
-        + len(c_lines) * 4.3 * mm
-    )
-    doc.c.setFillColor(PANEL)
-    doc.c.setStrokeColor(RULE)
-    doc.c.setLineWidth(0.6)
-    doc.c.rect(MARGIN, top - box_h, CONTENT_W, box_h, stroke=1, fill=1)
-
-    doc.y = top - 6.5 * mm
-    doc.c.setFont(doc.bold, 10.4)
-    doc.c.setFillColor(INK)
-    for line in t_lines:
-        doc.c.drawString(MARGIN + 6 * mm, doc.y, line)
-        doc.y -= 4.8 * mm
-    doc.y -= 2 * mm
-    doc.c.setFont(doc.sans, 8.8)
-    doc.c.setFillColor(MUTED)
-    for line in b_lines:
-        doc.c.drawString(MARGIN + 6 * mm, doc.y, line)
-        doc.y -= 4.3 * mm
-    doc.y -= 2 * mm
-    doc.c.setFont(doc.bold, 8.8)
-    doc.c.setFillColor(GREEN_SOFT)
-    for line in c_lines:
-        doc.c.drawString(MARGIN + 6 * mm, doc.y, line)
-        doc.y -= 4.3 * mm
-    doc.y = top - box_h - 5 * mm
-
-    # -- the rest of the portfolio -----------------------------------------
-    doc.heading("Also shipped")
-    for item in lab:
-        doc.ensure(10 * mm)
-        doc.c.setFont(doc.bold, 9.6)
-        doc.c.setFillColor(INK)
-        doc.c.drawString(MARGIN, doc.y, item["name"])
-        doc.c.setFont(doc.mono, 7.4)
-        doc.c.setFillColor(FAINT)
-        live_label = ellipsize((item["live"] or "").replace("https://", ""), doc.mono, 7.4, CONTENT_W * 0.5)
-        live_w = pdfmetrics.stringWidth(live_label, doc.mono, 7.4)
-        doc.c.drawRightString(PAGE_W - MARGIN, doc.y, live_label)
-        name_y = doc.y
-        if item["live"]:
-            doc.add_link(item["live"], PAGE_W - MARGIN - live_w, doc.y - 2, live_w, 11)
-        if item.get("repo"):
-            doc.add_link(
-                item["repo"],
-                MARGIN,
-                name_y - 2,
-                pdfmetrics.stringWidth(item["name"], doc.bold, 9.6),
-                12,
-            )
-        doc.y -= 4.2 * mm
-        doc.text(item["tagline"], size=8.6, leading=4.2 * mm)
-        if item["stack"]:
-            doc.text("  " + " \u00b7 ".join(item["stack"]), size=8, color=FAINT, leading=4 * mm)
-        doc.space(1.4 * mm)
-
-    # -- capabilities -------------------------------------------------------
-    what = parse_what_i_do()
-    if what:
-        doc.heading("What I do")
-        for title, body in what:
-            doc.entry(title, body, "", None)
-
-    # -- skills -------------------------------------------------------------
-    doc.heading("Technical skills")
-    groups = [
-        ("Languages", "TypeScript, JavaScript, Python, Clarity, Solidity"),
-        ("Chains", "Stacks (Bitcoin L2), EVM, Starknet, Monad, Base, Solana, TON, Nimiq"),
-        ("Frontend", "Next.js, React, TypeScript, Tailwind CSS, Recharts"),
-        ("Backend & data", "Node.js, Python, Supabase, SQLite, REST APIs, DeFiLlama"),
-        ("Web3 tooling", "Clarinet, Foundry, wagmi, Stacks Connect, WalletConnect, LI.FI, SIP-009"),
-        ("AI", "Claude-powered intent parsing, copilots, auditable agents"),
-    ]
-    for label, value in groups:
-        doc.ensure(7 * mm)
-        doc.c.setFont(doc.bold, 8.6)
-        doc.c.setFillColor(GREEN_SOFT)
-        doc.c.drawString(MARGIN, doc.y, label + ":")
-        doc.c.setFont(doc.sans, 8.6)
-        doc.c.setFillColor(MUTED)
-        doc.c.drawString(MARGIN + 26 * mm, doc.y, ellipsize(value, doc.sans, 8.6, CONTENT_W - 26 * mm))
+    doc.heading("Joint builds with Johnson (Jayanng)")
+    for title, period, line in JOINT:
+        title_line(title, period, 9.6)
         doc.y -= 4.4 * mm
-    doc.space(2 * mm)
+        doc.text(line, size=9, leading=4.3 * mm)
+        doc.space(0.8 * mm)
 
-    # -- education, corrected ----------------------------------------------
-    doc.heading("Education")
-    doc.entry(
-        "Radiography & radiation science",
-        "First year, currently enrolled",
-        "",
-        None,
-    )
-    doc.space(4 * mm)
+    # -- skills: only what the projects above use ---------------------------
+    doc.heading("Skills and education")
+    for label, value in [
+        ("Web", "TypeScript, Next.js, React, Tailwind CSS"),
+        ("Backend", "Node.js, Fastify, Prisma, Postgres, Supabase"),
+        ("Payments", "Lightning, Tachi signet, Solana, LI.FI"),
+        ("Testing", "Vitest, Playwright, GitHub Actions"),
+        ("Education", "Radiography and radiation science, first-year, currently enrolled"),
+    ]:
+        c.setFont(doc.bold, 9)
+        c.setFillColor(GREEN_SOFT)
+        c.drawString(MARGIN, doc.y, label)
+        c.setFont(doc.sans, 9)
+        c.setFillColor(MUTED)
+        c.drawString(MARGIN + 24 * mm, doc.y, value)
+        doc.y -= 4.6 * mm
 
-    # -- how I work ---------------------------------------------------------
-    process = parse_process()
-    if process:
-        doc.heading("How I work")
-        doc.bullets([f"{t} \u2014 {b}" for t, b in process])
-
-    doc.space(3 * mm)
-    doc.text(
-        "Every claim here links to something you can check: the repositories are public and the "
-        "deployments are live.",
-        size=8.6,
-        color=GREEN_SOFT,
-        leading=4.3 * mm,
-    )
-
+    if doc.page != 1:
+        raise SystemExit("resume runs past one page: shorten PROJECTS or JOINT")
     doc.save()
     verify(OUT)
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes)")

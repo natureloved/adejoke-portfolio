@@ -55,8 +55,7 @@ export default function Footer() {
         dev where there is no build to speak of.
       */}
       <p className="footer-colophon">
-        Last updated {SITE.lastUpdated}. Every claim on this page links to something you can
-        check.
+        Last updated {SITE.lastUpdated}. Every project links to a live demo.
       </p>
     </footer>
   );

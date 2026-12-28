@@ -47,6 +47,8 @@ export interface Flagship {
   /** Public URL slug for `/work/[slug]`. */
   slug: string;
   links: { live?: string; liveLabel?: string; repo?: string };
+  /** A joint build: the card says so instead of leaving it to the case study. */
+  joint?: boolean;
   accent: string;
   category: "Protocol" | "Product" | "Agent";
 }
@@ -98,27 +100,27 @@ export const FLAGSHIPS: Flagship[] = [
         A shop taking Bitcoin payments has a trust problem: a customer shows a screenshot, the
         merchant cannot tell a settled payment from a picture of one, and the money either
         arrived or it did not. <Gloss term="Settlement">Settlement</Gloss> is the moment money
-        actually lands and cannot be reversed. SatsLoom issues the invoice itself and credits a
-        payment only when settlement is proven, never when it is claimed.
+        actually lands and cannot be reversed. SatsLoom issues the invoice itself and marks it
+        paid only when settlement is proven, never when it is claimed.
       </>
     ),
     does: [
-      "A merchant creates an invoice and SatsLoom issues a real BOLT11 invoice from its own Lightning node.",
-      "A payment is credited only when the node reveals a preimage that hashes to the invoice's payment hash. A screenshot credits nothing.",
-      "Live mode splits real invoices from simulation-only routes, so a demo can never be mistaken for a settled payment.",
-      "Merchant accounts are live, and the whole flow runs on Tachi signet, labelled as such.",
+      "A merchant creates an invoice and shares a checkout link. The demo customer vault pays it, and the payment settles on the Tachi signet ledger in seconds.",
+      "An invoice is marked paid only when the payment is committed on the ledger, with an explorer link for every transaction. A screenshot credits nothing.",
+      "A second, Lightning rail credits only on a valid preimage. On the public site it runs on an in-process test node, not a networked one.",
+      "Merchant accounts are live, and everything runs on test coins with no monetary value, labelled as such.",
     ],
     proof: [
-      { value: "436", label: "unit and integration tests", href: "https://github.com/natureloved/SatsLoom" },
-      { value: "BOLT11", label: "real invoices issued on its own Lightning node" },
+      { value: "436", label: "unit and integration tests", href: "https://github.com/natureloved/SatsLoom/actions/workflows/ci.yml" },
+      { value: "Tachi signet", label: "ledger every live payment settles on" },
       { value: "0", label: "payments credited on a screenshot or a claim" },
     ],
     tech: {
-      stack: ["TypeScript", "Fastify", "LND", "Lightning", "Tachi signet"],
+      stack: ["TypeScript", "Fastify", "Postgres", "Tachi signet", "Lightning"],
       how: [
         {
-          title: "The preimage is the receipt",
-          body: "Every invoice carries a payment hash. The payment counts only when the Lightning node reveals the preimage that hashes to it, so crediting is a cryptographic check, not a status flag someone can flip.",
+          title: "Proof, not a status flag",
+          body: "On Tachi, an invoice is paid when an owner-signed transfer commits on the ledger. On Lightning, it is paid when the preimage hashes to the invoice's payment hash. A rail that reports paid without proof fails closed.",
         },
         {
           title: "Live and simulation never mix",
@@ -126,13 +128,13 @@ export const FLAGSHIPS: Flagship[] = [
         },
         {
           title: "Self-hosted, end to end",
-          body: "The router, the node and the merchant accounts are one self-hosted product rather than a wrapper around someone else's payment API, so the proof chain from invoice to credit stays inside one system.",
+          body: "The router, the merchant accounts and the checkout are one product you can host yourself rather than a wrapper around someone else's payment API, so the proof chain from invoice to credit stays inside one system.",
         },
       ],
       hard: [
         "Keeping the honest edges visible: merchant accounts have no verification or password reset yet, and the product says so instead of hiding it.",
         "Wallet paths that do not exist are not claimed: merchant Xverse was removed and customer Xverse is blocked upstream, so checkout does not pretend otherwise.",
-        "Signet, not mainnet: real invoices and real preimage checks on a practice network, labelled plainly until there is mainnet evidence to claim.",
+        "Signet, not mainnet: payments settle on a practice network, labelled plainly until there is mainnet evidence to claim.",
       ],
     },
     shot: {
@@ -362,7 +364,7 @@ export const FLAGSHIPS: Flagship[] = [
       "The ruling is executed by the escrow's own ownerless code, and the loser pays, including the jurors' fees.",
     ],
     proof: [
-      { value: "485,000", label: "micro-Tari refunded to the payer in the first mainnet dispute" },
+      { value: "485,000", label: "micro-Tari refunded in the first mainnet dispute, run by the team with test accounts" },
       { value: "5,000", label: "micro-Tari fee each of the three jurors claimed" },
       { value: "2", label: "escrow templates ship with the court built in: milestone and single-payment" },
     ],
@@ -399,6 +401,7 @@ export const FLAGSHIPS: Flagship[] = [
       liveLabel: "Open the court",
       repo: "https://github.com/Jayanng/verdict",
     },
+    joint: true,
     accent: "#bcff2f",
     category: "Protocol",
   },
@@ -410,7 +413,7 @@ export const LAB: LabItem[] = [
     name: "Cynex",
     year: "2026",
     tagline:
-      "Joint build with Jayanng (Johnson). I owned Lane B, he owned Lane A. A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
+      "Joint build with Jayanng (Johnson). I worked on the agent, the CLI, the verifier service and the web interface. A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
     stack: ["Rust", "NEAR", "TypeScript", "Intel TDX", "VRF"],
     proof: "41 receipts verified",
     proofHref: "https://cynex-nine.vercel.app",
