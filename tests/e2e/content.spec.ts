@@ -3,7 +3,7 @@ import { DESKTOP, expectNoHorizontalOverflow, gotoHomeFresh } from "./helpers";
 
 /**
  * Data integrity. The site claims "no project described without a live demo or
- * a repository" and states hard numbers (436 tests, 9 demos, 8 repos). Those
+ * a repository" and states hard numbers (453 tests, 9 demos, 8 repos). Those
  * are checkable against the content files and the rendered page, so they get
  * asserted rather than taken on trust.
  */
@@ -32,7 +32,7 @@ test.describe("flagship case studies", () => {
     // This asserts the label exists next to the value, which is what makes the
     // number checkable.
     await page.goto("/work/satsloom", { waitUntil: "domcontentloaded" });
-    await expect(page.locator(".case-page")).toContainText("436");
+    await expect(page.locator(".case-page")).toContainText("453");
     await expect(page.locator(".case-page")).toContainText("unit and integration tests");
     await expect(page.locator(".case-page a[href='https://github.com/natureloved/SatsLoom']").first()).toBeVisible();
   });
@@ -68,7 +68,7 @@ test.describe("lab builds", () => {
     // Source link. 9 live demos: every project on the page links to a
     // deployment that loads, DrawBound included since its public fixture
     // went up (verified 200 on 2026-12-21). The tests figure is the
-    // flagship merchant router's suite, 436, since SatsLoom was promoted
+    // flagship merchant router's suite, 453, since SatsLoom was promoted
     // over DrawBound on 2026-12-21. Deriving rather than hardcoding
     // keeps this honest - a project added or removed without touching the
     // hero stat fails here instead of the site quietly advertising a
@@ -84,7 +84,7 @@ test.describe("lab builds", () => {
           ),
         { timeout: 5_000 },
       )
-      .toEqual(["436", "9", "8"]);
+      .toEqual(["453", "9", "8"]);
     const heroStats = await page.locator(".hero-stats div").evaluateAll((els) =>
       els.map((el) => ({
         value: el.querySelector("dd")?.textContent ?? "",

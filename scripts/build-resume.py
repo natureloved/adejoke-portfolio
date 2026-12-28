@@ -453,7 +453,7 @@ PROJECTS: list[tuple[str, str, str, list[str]]] = [
     ]),
     ("SatsLoom", "Aug - Dec 2026", "Self-initiated", [
         "Built a merchant checkout for Bitcoin test coins: invoices, payment links, point of sale, API keys and a WooCommerce plugin.",
-        "Invoices are marked paid only on proof of settlement. 436 automated tests, with typecheck and browser tests in public CI.",
+        "Invoices are marked paid only on proof of settlement. 453 automated tests, with typecheck and browser tests in public CI.",
     ]),
     ("DrawBound", "Sep - Dec 2026", "Self-initiated", [
         "Built a self-custodial Bitcoin credit demo on Tachi signet that checks loan health before every draw and repay. 311 tests.",

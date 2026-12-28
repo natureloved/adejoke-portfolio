@@ -36,7 +36,7 @@ test.describe("motion system", () => {
           ),
         { timeout: 5_000 },
       )
-      .toEqual(["436", "9", "8"]);
+      .toEqual(["453", "9", "8"]);
 
     // Scrolling the lab into view settles its cards too.
     await page.locator("#lab").scrollIntoViewIfNeeded();
@@ -111,7 +111,7 @@ test.describe("motion system", () => {
     const values = await page
       .locator(".hero-stats dd[data-count]")
       .evaluateAll((els) => els.map((el) => el.textContent));
-    expect(values).toEqual(["436", "9", "8"]);
+    expect(values).toEqual(["453", "9", "8"]);
   });
 
   test("no JavaScript: content and proof are all present", async ({ browser }) => {
@@ -124,7 +124,7 @@ test.describe("motion system", () => {
     const values = await page
       .locator(".hero-stats dd[data-count]")
       .evaluateAll((els) => els.map((el) => el.textContent));
-    expect(values).toEqual(["436", "9", "8"]);
+    expect(values).toEqual(["453", "9", "8"]);
     await context.close();
   });
 

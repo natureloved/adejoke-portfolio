@@ -55,7 +55,7 @@ flash.
 | Project | Year | What it is |
 | --- | --- | --- |
 | **TipWall** | 2026 | Direct tipping on Nimiq: the creator keeps all of it, and every tip is checked on chain before it shows. |
-| **SatsLoom** | 2026 | Self-hosted merchant settlement router for Tachi: invoices settle on the signet ledger and are marked paid only on proof. The public Lightning rail is a test fixture. 436 tests. |
+| **SatsLoom** | 2026 | Self-hosted merchant settlement router for Tachi: invoices settle on the signet ledger and are marked paid only on proof. The public Lightning rail is a test fixture. 453 tests. |
 | **Acadex** | 2026 | Academic calendar system for Lagos State University, with an append-only revision trail. |
 | **Voz** | 2026 | Voice-to-voice cross-border remittance. The recipient never reads an address. |
 | **Lighnib** | 2026 | Lightning merchant payments for Lagos traders: the wallet login is the spending permission, every payment is a verifiable receipt. |

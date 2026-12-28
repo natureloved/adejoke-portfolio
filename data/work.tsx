@@ -113,7 +113,7 @@ export const FLAGSHIPS: Flagship[] = [
       "Merchant accounts are live, and everything runs on test coins with no monetary value, labelled as such.",
     ],
     proof: [
-      { value: "436", label: "unit and integration tests", href: "https://github.com/natureloved/SatsLoom/actions/workflows/ci.yml" },
+      { value: "453", label: "unit and integration tests", href: "https://github.com/natureloved/SatsLoom/actions/workflows/ci.yml" },
       { value: "Tachi signet", label: "ledger every live payment settles on" },
       { value: "0", label: "payments credited on a screenshot or a claim" },
     ],
@@ -134,7 +134,7 @@ export const FLAGSHIPS: Flagship[] = [
         },
       ],
       hard: [
-        "Keeping the honest edges visible: merchant accounts have no verification or password reset yet, and the product says so instead of hiding it.",
+        "Keeping the honest edges visible: merchant accounts have no email verification yet, and anything simulated is labelled as simulated.",
         "Wallet paths that do not exist are not claimed: merchant Xverse was removed and customer Xverse is blocked upstream, so checkout does not pretend otherwise.",
         "Signet, not mainnet: payments settle on a practice network, labelled plainly until there is mainnet evidence to claim.",
       ],

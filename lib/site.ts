@@ -46,7 +46,7 @@ export const POSITIONING = {
 
 export const HERO_PROOF = [
   {
-    value: "436",
+    value: "453",
     label: "automated tests",
     note: "in SatsLoom, run in public CI",
     href: "https://github.com/natureloved/SatsLoom/actions/workflows/ci.yml",
