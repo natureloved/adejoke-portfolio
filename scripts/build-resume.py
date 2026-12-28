@@ -573,7 +573,7 @@ def build() -> None:
         ("Backend", "Node.js, Fastify, Prisma, Postgres, Supabase"),
         ("Payments", "Lightning, Tachi signet, Solana, LI.FI"),
         ("Testing", "Vitest, Playwright, GitHub Actions"),
-        ("Education", "Radiography and radiation science, first-year, currently enrolled"),
+        ("Education", "Ajayi Crowther University: Radiography and radiation science, first-year, currently enrolled"),
     ]:
         c.setFont(doc.bold, 9)
         c.setFillColor(GREEN_SOFT)
