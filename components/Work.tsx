@@ -12,8 +12,8 @@ const FILTERS = [
   { key: "Product", label: "Product" },
 ] as const;
 
-const FEATURED_IDS = ["elarsage", "satsloom", "voz", "verdict"] as const;
-const COMPACT_IDS = ["acadex", "lighnib"] as const;
+const FEATURED_IDS = ["elarsage", "tipwall", "satsloom", "voz"] as const;
+const COMPACT_IDS = ["lighnib"] as const;
 
 const FEATURED: Flagship[] = FEATURED_IDS.map((id) =>
   id === "elarsage" ? ELARSAGE : FLAGSHIPS.find((p) => p.id === id)!,
@@ -25,7 +25,7 @@ const CARD_COPY: Record<string, string> = {
     "A live gadget shop in Computer Village, Ikeja. Guests check out without an account, and the order reaches the shop on WhatsApp.",
   satsloom: "A merchant till that only credits payments it can prove.",
   voz: "Send money by saying it out loud. The person receiving it never has to read a wallet address.",
-  verdict: "Three bonded strangers rule an escrow dispute. The loser pays.",
+  tipwall: "Tip someone directly and say why. They keep all of it, and every tip is checked on the blockchain.",
 };
 
 function CardActions({
@@ -89,8 +89,8 @@ export default function Work() {
           </SectionTitle>
           <p className="section-description hire-for" data-motion="rise" data-motion-delay="120">
             Hire me for full-stack product engineering: web apps, payments and
-            protocols, shipped end to end. The builds below are the evidence,
-            and every claim links to something you can check.
+            protocols, shipped end to end. Every project below has a live demo, and all but the client shop
+            have public source.
           </p>
         </div>
 
@@ -193,7 +193,7 @@ export default function Work() {
       ) : null}
 
       <div className="work-bottom">
-        <span>Three more builds with checkable proof are in the lab below.</span>
+        <span>Two more builds with checkable proof are in the lab below.</span>
         <a className="text-link" href="#lab">
           Browse the lab
           <Icon name="i-arrow-up-right" />

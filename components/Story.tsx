@@ -55,9 +55,9 @@ function FieldsBoard() {
  * It is now three horizontal bands, which is also how the copy is organised:
  *
  *   1. a header band spanning the full width - the headline on the left, the
- *      two opening paragraphs on the right, so neither runs long on its own
+ *      opening paragraph on the right
  *   2. a two-column body - the narrative and the problem-solving block on the
- *      left, the chapters and the closing on the right, each at a readable
+ *      left, the chapters on the right, each at a readable
  *      measure
  *   3. a footer band - the illustration alongside the facts and the
  *      signature, so the art carries weight instead of floating in a gap
@@ -75,7 +75,6 @@ export default function Story() {
         </div>
         <div className="about-head-copy">
           <p className="about-lead" data-motion="rise" data-motion-delay="120">{STORY.lead}</p>
-          <p>{STORY.middle}</p>
         </div>
       </div>
 
@@ -113,7 +112,6 @@ export default function Story() {
             ))}
           </ol>
 
-          <p className="about-closing" data-motion="fade" data-motion-delay="160">{STORY.closing}</p>
           <p className="about-also" data-motion="fade" data-motion-delay="200">{STORY.also}</p>
         </div>
       </div>

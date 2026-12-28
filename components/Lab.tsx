@@ -1,7 +1,7 @@
 import { LAB } from "@/data/work";
 import { Eyebrow, Icon, SectionTitle } from "./ui";
 
-const FEATURED_IDS = ["cynex", "nutcheck", "drawbound"] as const;
+const FEATURED_IDS = ["drawbound", "cynex"] as const;
 const FEATURED = FEATURED_IDS.map((id) => LAB.find((l) => l.id === id)!);
 
 function LabActions({ live, repo }: { live?: string; repo?: string }) {
@@ -43,8 +43,7 @@ export default function Lab() {
             More work, <em>with the proof.</em>
           </SectionTitle>
           <p className="section-description" data-motion="rise" data-motion-delay="120">
-            Three more builds, each carrying proof a visitor can check.
-            Their testnet and signet status is stated on each row.
+            Two more builds, each with a live demo and public source.
           </p>
         </div>
       </div>
@@ -71,19 +70,7 @@ export default function Lab() {
                 {l.live ? <span className="lab-live">Live</span> : null}
               </p>
               <p className="project-description">
-                {l.id === "nutcheck" ? (
-                  <>
-                    Pre-flight check for Cashu ecash.{" "}
-                    <a href="https://github.com/Jayanng/nutcheck" target="_blank" rel="noopener noreferrer">
-                      293 tests
-                    </a>{" "}
-                    pass, and a residue collision is filed as{" "}
-                    <a href="https://github.com/cashubtc/cashu.me/issues/629" target="_blank" rel="noopener noreferrer">
-                      cashu.me #629
-                    </a>
-                    .
-                  </>
-                ) : l.id === "drawbound" ? (
+                {l.id === "drawbound" ? (
                   <>
                     Self-custodial Bitcoin credit on Tachi signet.{" "}
                     <a href="https://github.com/natureloved/DrawBound" target="_blank" rel="noopener noreferrer">
@@ -92,7 +79,7 @@ export default function Lab() {
                     pass. The live fixture states its limits.
                   </>
                 ) : (
-                  "Purpose-bound settlement vault for AI agents on NEAR. 41 receipts verified on the test vault."
+                  l.short
                 )}
               </p>
             </div>

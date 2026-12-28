@@ -11,7 +11,7 @@ import { DESKTOP, MOBILE, SECTIONS, expectNoHorizontalOverflow, gotoHomeFresh } 
 const NARROWEST = 360;
 
 test.describe("layout: no horizontal overflow", () => {
-  for (const width of [360, 390, 480, 600, 768, 900, 1020, 1130, 1280, 1600]) {
+  for (const width of [360, 390, 480, 500, 540, 600, 768, 900, 1020, 1130, 1280, 1600]) {
     test(`no horizontal scroll at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await gotoHomeFresh(page);

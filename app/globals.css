@@ -4003,14 +4003,6 @@ h2 em {
   .contact-actions {
     width: 100%;
   }
-  .footer-top {
-    display: block;
-  }
-  .social-links {
-    margin-top: 23px;
-    gap: 25px;
-    flex-wrap: wrap;
-  }
   .footer-bottom {
     align-items: flex-start;
     flex-wrap: wrap;
@@ -4306,7 +4298,7 @@ body.splash-open {
 /*
  * Every project whose live site allows framing shows the site itself:
  * a live embed in a browser frame, ELARSAGE first, then the flagship
- * and lab cards. Acadex and DrawBound refuse embedding and keep real
+ * and lab cards. DrawBound refuses embedding and keep real
  * screenshots. The frame reserves its aspect box before the iframe
  * mounts, so nothing shifts when it loads. See
  * docs/satsloom-flagship-previews-design-contract.md.
@@ -5119,4 +5111,30 @@ a.lab-proof {
   .lab-row .project-actions {
     justify-content: flex-start;
   }
+}
+
+/*
+ * Footer stacking. These rules used to live in the 480px block, so from 481px
+ * to about 560px the row stayed on one line and pushed the contact button off
+ * the right edge.
+ */
+@media (max-width: 780px) {
+  .footer-top {
+    display: block;
+  }
+  .social-links {
+    margin: 23px 0;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+}
+
+/* The lead is short now, so it is centred against the title. */
+.about-head {
+  align-items: center;
+}
+
+/* Size the card to its copy instead of stretching it to the chapters column. */
+.about-drive {
+  align-self: start;
 }

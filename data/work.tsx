@@ -34,7 +34,7 @@ export interface Flagship {
   };
   /**
    * A real screenshot, for builds whose live site refuses framing
-   * (Acadex sends X-Frame-Options: DENY). Frameable builds set
+   * (they send X-Frame-Options: DENY). Frameable builds set
    * `preview` instead and show the live site itself.
    */
   shot?: { src: string; alt: string; caption: string };
@@ -79,7 +79,7 @@ export interface LabItem {
    * (DrawBound sends frame-ancestors 'none').
    */
   shot?: { src: string; alt: string; caption: string };
-  /** One-sentence line. Kept for the resume and the ELARSAGE callout. */
+  /** The line shown on the lab row. */
   short?: string;
 }
 
@@ -87,7 +87,7 @@ export const FLAGSHIPS: Flagship[] = [
   {
     id: "satsloom",
     slug: "satsloom",
-    number: "01",
+    number: "02",
     name: "SatsLoom",
     year: "2026",
     role: "Product & Lightning engineer",
@@ -98,27 +98,27 @@ export const FLAGSHIPS: Flagship[] = [
         A shop taking Bitcoin payments has a trust problem: a customer shows a screenshot, the
         merchant cannot tell a settled payment from a picture of one, and the money either
         arrived or it did not. <Gloss term="Settlement">Settlement</Gloss> is the moment money
-        actually lands and cannot be reversed. SatsLoom issues the invoice itself and credits a
-        payment only when settlement is proven, never when it is claimed.
+        actually lands and cannot be reversed. SatsLoom issues the invoice itself and marks it
+        paid only when settlement is proven, never when it is claimed.
       </>
     ),
     does: [
-      "A merchant creates an invoice and SatsLoom issues a real BOLT11 invoice from its own Lightning node.",
-      "A payment is credited only when the node reveals a preimage that hashes to the invoice's payment hash. A screenshot credits nothing.",
-      "Live mode splits real invoices from simulation-only routes, so a demo can never be mistaken for a settled payment.",
-      "Merchant accounts are live, and the whole flow runs on Tachi signet, labelled as such.",
+      "A merchant creates an invoice and shares a checkout link. The demo customer vault pays it, and the payment settles on the Tachi signet ledger in seconds.",
+      "An invoice is marked paid only when the payment is committed on the ledger, with an explorer link for every transaction. A screenshot credits nothing.",
+      "A second, Lightning rail credits only on a valid preimage. On the public site it runs on an in-process test node, not a networked one.",
+      "Merchant accounts are live, and everything runs on test coins with no monetary value, labelled as such.",
     ],
     proof: [
-      { value: "436", label: "unit and integration tests", href: "https://github.com/natureloved/SatsLoom" },
-      { value: "BOLT11", label: "real invoices issued on its own Lightning node" },
+      { value: "453", label: "unit and integration tests", href: "https://github.com/natureloved/SatsLoom/actions/workflows/ci.yml" },
+      { value: "Tachi signet", label: "ledger every live payment settles on" },
       { value: "0", label: "payments credited on a screenshot or a claim" },
     ],
     tech: {
-      stack: ["TypeScript", "Fastify", "LND", "Lightning", "Tachi signet"],
+      stack: ["TypeScript", "Fastify", "Postgres", "Tachi signet", "Lightning"],
       how: [
         {
-          title: "The preimage is the receipt",
-          body: "Every invoice carries a payment hash. The payment counts only when the Lightning node reveals the preimage that hashes to it, so crediting is a cryptographic check, not a status flag someone can flip.",
+          title: "Proof, not a status flag",
+          body: "On Tachi, an invoice is paid when an owner-signed transfer commits on the ledger. On Lightning, it is paid when the preimage hashes to the invoice's payment hash. A rail that reports paid without proof fails closed.",
         },
         {
           title: "Live and simulation never mix",
@@ -126,13 +126,13 @@ export const FLAGSHIPS: Flagship[] = [
         },
         {
           title: "Self-hosted, end to end",
-          body: "The router, the node and the merchant accounts are one self-hosted product rather than a wrapper around someone else's payment API, so the proof chain from invoice to credit stays inside one system.",
+          body: "The router, the merchant accounts and the checkout are one product you can host yourself rather than a wrapper around someone else's payment API, so the proof chain from invoice to credit stays inside one system.",
         },
       ],
       hard: [
-        "Keeping the honest edges visible: merchant accounts have no verification or password reset yet, and the product says so instead of hiding it.",
+        "Keeping the honest edges visible: merchant accounts have no email verification yet, and anything simulated is labelled as simulated.",
         "Wallet paths that do not exist are not claimed: merchant Xverse was removed and customer Xverse is blocked upstream, so checkout does not pretend otherwise.",
-        "Signet, not mainnet: real invoices and real preimage checks on a practice network, labelled plainly until there is mainnet evidence to claim.",
+        "Signet, not mainnet: payments settle on a practice network, labelled plainly until there is mainnet evidence to claim.",
       ],
     },
     shot: {
@@ -150,66 +150,62 @@ export const FLAGSHIPS: Flagship[] = [
     category: "Protocol",
   },
   {
-    id: "acadex",
-    slug: "acadex",
-    number: "02",
-    name: "Acadex",
+    id: "tipwall",
+    slug: "tipwall",
+    number: "01",
+    name: "TipWall",
     year: "2026",
     role: "Product & full-stack engineer",
-    context:
-      "Lagos State University. Built around a problem I watched happen, not one I was handed.",
-    headline: "A university exam calendar that can't quietly go out of date.",
+    context: "Self-initiated, for the Nimiq Mini Apps Competition.",
+    headline: "Tip someone directly, and say why. They keep all of it.",
     problem: (
       <>
-        LASU publishes its approved calendar as one static page. When the 2025/2026 session was
-        extended by a week, the correction went out in separate news posts, so students had to
-        reconcile a stale page against a rumour. Acadex makes the calendar the thing that changes, and
-        shows exactly what changed.
+        Most tip jars take a cut, or hold small amounts until a creator reaches a withdrawal
+        limit. They also lose the most useful part: why somebody paid. TipWall sends the money
+        straight to the creator&rsquo;s own wallet and puts the reason on a public wall they can
+        learn from.
       </>
     ),
     does: [
-      "One searchable calendar for sessions, semesters, exams, registration and breaks, with the registry that creates them.",
-      "Every date change leaves a permanent revision trail: badged as rescheduled, with a before/after diff.",
-      "Separate admin, staff and student roles, re-checked against the database on every request, plus reminders a week and a day before each event.",
+      "Anyone can set up a public wall and share one link. Supporters pick an amount, give a reason and leave a note.",
+      "The money goes from the supporter's wallet to the creator's. TipWall takes no cut and never holds it.",
+      "Every tip is checked against the Nimiq blockchain before it appears, so a claimed payment does not count.",
+      "The tipping flow works in ten languages.",
     ],
     proof: [
-      { value: "2025/26 + 2026/27", label: "real seeded sessions, not lorem ipsum" },
-      { value: "0", label: "client JavaScript needed to read the public calendar" },
-      { value: "Every", label: "date change keeps a before/after diff" },
+      { value: "Live totals", label: "walls and tips, early testing included", href: "https://tipwall.vercel.app/explore" },
+      { value: "0%", label: "platform cut on a tip" },
+      { value: "10", label: "languages in the tipping flow" },
     ],
     tech: {
-      stack: ["Next.js 16", "React Server Components", "TypeScript", "Prisma 7", "Tailwind 4"],
+      stack: ["TypeScript", "Next.js 16", "Nimiq", "Redis", "Vitest"],
       how: [
         {
-          title: "Server-rendered by default",
-          body: "The public calendar is finished on the server, so it works on a slow phone or a locked-down hospital network, and is shareable as a plain URL.",
+          title: "Verified on chain, not on trust",
+          body: "Only mined transactions count. If the first check cannot confirm a tip, a scheduled worker looks again rather than showing it early.",
         },
         {
-          title: "Auth re-verified per request",
-          body: "The JWT session cookie identifies the user; the role is re-read from the database on every request, so a permission change takes effect immediately rather than at next login.",
-        },
-        {
-          title: "Append-only revisions",
-          body: "Events keep a full revision trail instead of being overwritten, which is what makes a rescheduled exam auditable rather than arguable.",
+          title: "The wallet is the login",
+          body: "Creating or editing a wall needs a signature from the owner's wallet, so there are no passwords to store or leak.",
         },
       ],
       hard: [
-        "Keeping provisional data honest: the 2026/2027 session dates are explicitly marked provisional in-app because public sources conflict, and the seed provenance is documented in the repo.",
-        "Never exposing draft events publicly while still letting staff schedule them.",
-        "Reminders that respect an event's actual audience rather than blasting everyone.",
+        "Helping visitors who have no Nimiq wallet yet: a link or QR code keeps their tip details so they can finish later.",
+        "Letting owners hide unwanted notes without erasing the payment record behind them.",
+        "Letting an owner delete a wall without someone else taking the name and impersonating them.",
       ],
     },
     shot: {
-      src: "/shots/acadex.webp",
-      alt: "Acadex landing page showing the 2026/2027 academic year calendar for Harmattan and Rain semesters.",
-      caption: "The public calendar, server-rendered: upcoming sessions first, filterable and searchable.",
+      src: "/shots/tipwall.webp",
+      alt: "TipWall home page: 'Every supporter leaves a mark', with live totals for walls and tips and an example wall of notes.",
+      caption: "The TipWall home page, with its live totals.",
     },
     links: {
-      live: "https://acadex-gamma.vercel.app",
-      liveLabel: "Open the calendar",
-      repo: "https://github.com/natureloved/Acadex",
+      live: "https://tipwall.vercel.app",
+      liveLabel: "Open TipWall",
+      repo: "https://github.com/natureloved/TipWall",
     },
-    accent: "#5eead4",
+    accent: "#e4573d",
     category: "Product",
   },
   {
@@ -339,69 +335,6 @@ export const FLAGSHIPS: Flagship[] = [
     accent: "#eab308",
     category: "Product",
   },
-  {
-    id: "verdict",
-    slug: "verdict",
-    number: "05",
-    name: "Verdict",
-    year: "2026",
-    role: "Smart contract & full-stack engineer",
-    context: "Joint build with Jayanng (Johnson). I owned Track B, he owned Track A. Tari November Build Contest, submitted 30 Nov 2026.",
-    headline: "Three bonded strangers rule. The loser pays.",
-    problem: (
-      <>
-        When an escrow deal breaks, the money sits stuck while the two sides argue, and whoever
-        holds it decides the outcome. Verdict hands the decision to three strangers picked at
-        random, each bonded with their own money, who vote in secret. The court never touches the
-        money: the escrow itself carries out the ruling.
-      </>
-    ),
-    does: [
-      "A payer and a payee lock funds in an escrow that names Verdict as its court at creation.",
-      "Three jurors are drawn at random, each bonds 30,000 micro-Tari before they can sit, and they commit their votes in secret before revealing them.",
-      "The ruling is executed by the escrow's own ownerless code, and the loser pays, including the jurors' fees.",
-    ],
-    proof: [
-      { value: "485,000", label: "micro-Tari refunded to the payer in the first mainnet dispute" },
-      { value: "5,000", label: "micro-Tari fee each of the three jurors claimed" },
-      { value: "2", label: "escrow templates ship with the court built in: milestone and single-payment" },
-    ],
-    tech: {
-      stack: ["Rust", "Tari", "Ootle", "TypeScript", "Sapient wallet"],
-      how: [
-        {
-          title: "The court never touches the money",
-          body: "The court issues a ruling, and the escrow's own ownerless code executes it. Its settlement method accepts calls from exactly one component: the court.",
-        },
-        {
-          title: "Bonded, secret votes",
-          body: "Jurors bond 30,000 micro-Tari before they can sit, then commit their vote before revealing it, so nobody can copy the first vote they see.",
-        },
-        {
-          title: "Two escrows, one interface",
-          body: "A milestone escrow and a single-payment escrow both implement the same two-method adapter and name the court at creation, so any escrow can ship with a court built in.",
-        },
-      ],
-      hard: [
-        "Making every settlement path conserve micro-Tari exactly, so a ruling can never create or destroy value.",
-        "Fitting a full dispute, draw, commit, reveal, settle, into about five epochs on a chain where one epoch is about 20 minutes.",
-        "Building the court as an adapter any escrow can adopt, instead of a court that only works with one escrow.",
-      ],
-    },
-    shot: {
-      src: "/shots/verdict.webp",
-      alt: "Verdict home page: 'Three bonded strangers rule. The loser pays.', live on mainnet, with the settled first case file beside it.",
-      caption: "Verdict, live on Tari mainnet: the first ruling, settled, beside the pitch.",
-    },
-    preview: true,
-    links: {
-      live: "https://verdict-tari.vercel.app/",
-      liveLabel: "Open the court",
-      repo: "https://github.com/Jayanng/verdict",
-    },
-    accent: "#bcff2f",
-    category: "Protocol",
-  },
 ];
 
 export const LAB: LabItem[] = [
@@ -410,8 +343,10 @@ export const LAB: LabItem[] = [
     name: "Cynex",
     year: "2026",
     tagline:
-      "Joint build with Jayanng (Johnson). I owned Lane B, he owned Lane A. A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
+      "Joint build with Jayanng (Johnson). I worked on the agent, the CLI, the verifier service and the web interface. A purpose-bound settlement vault for AI agents on NEAR. A human authorizes one exact payment, recipient, token, amount, evidence and budget, and the vault pays only that payment and refuses everything else, even from a compromised agent. 41 receipts verified on the test vault, each one checkable on chain.",
     stack: ["Rust", "NEAR", "TypeScript", "Intel TDX", "VRF"],
+    short:
+      "Payment vault for AI agents, on NEAR testnet. I worked on the agent, the CLI, the verifier service and the web interface.",
     proof: "41 receipts verified",
     proofHref: "https://cynex-nine.vercel.app",
     joint: true,
@@ -425,27 +360,6 @@ export const LAB: LabItem[] = [
     live: "https://cynex-nine.vercel.app",
     repo: "https://github.com/Jayanng/Cynex",
     category: "Protocol",
-  },
-  {
-    id: "nutcheck",
-    name: "NutCheck",
-    year: "2026",
-    tagline:
-      "Joint build with Johnson (Jayanng). The pre-flight check for Cashu ecash. Paste a token and get a report of what can be verified before your wallet swaps it, with the limits printed on the label. 293 tests pass, and a real residue collision it catches is filed as cashu.me issue 629.",
-    stack: ["TypeScript", "Cashu", "Node"],
-    proof: "293 tests",
-    proofHref: "https://github.com/Jayanng/nutcheck",
-    joint: true,
-    preview: true,
-    shot: {
-      src: "/shots/nutcheck.webp",
-      alt: "NutCheck token checker: paste a Cashu token and read what can be verified before a wallet swaps it.",
-      caption: "NutCheck, the pre-flight check for Cashu ecash.",
-    },
-    note: "Nut November 2026 · submitted, winners pending",
-    live: "https://nutcheck.vercel.app",
-    repo: "https://github.com/Jayanng/nutcheck",
-    category: "Tooling",
   },
   {
     id: "drawbound",

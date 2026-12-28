@@ -32,10 +32,10 @@ const serif = Instrument_Serif({
 // of itself.
 const siteUrl = SITE_URL;
 
-const title = `${SITE.name}, Blockchain developer`;
+const title = `${SITE.name}, Full-stack & blockchain developer`;
 
 const description =
-  "Blockchain and full-stack developer building Bitcoin L2 lending, voice payments, on-chain agents, and the university software people actually use. Live demos and open source, no claims without a link.";
+  "Full-stack and blockchain developer in Lagos building web apps, Bitcoin payment tools, tipping and voice remittance. Live demos and open source.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -46,10 +46,8 @@ export const metadata: Metadata = {
     "full stack developer",
     "smart contract developer",
     "Bitcoin L2",
-    "Stacks",
-    "Clarity",
-    "Solidity",
-    "DeFi",
+    "Lightning",
+    "payments",
     "AI agents",
     "Next.js",
     "TypeScript",
@@ -97,7 +95,7 @@ export default function RootLayout({
     knowsAbout: [
       "Bitcoin Layer 2",
       "Smart Contracts",
-      "DeFi",
+      "Payments",
       "AI Agents",
       "TypeScript",
     ],

@@ -36,7 +36,7 @@ test.describe("motion system", () => {
           ),
         { timeout: 5_000 },
       )
-      .toEqual(["436", "9", "8"]);
+      .toEqual(["453", "7", "6"]);
 
     // Scrolling the lab into view settles its cards too.
     await page.locator("#lab").scrollIntoViewIfNeeded();
@@ -73,7 +73,7 @@ test.describe("motion system", () => {
     await page.setViewportSize(DESKTOP);
     await gotoHomeFresh(page);
 
-    const names = ["SatsLoom", "Voz", "Verdict"];
+    const names = ["TipWall", "SatsLoom", "Voz"];
     for (const name of names) {
       const preview = page.locator(`.card-preview[data-preview="${name}"]`);
       await preview.scrollIntoViewIfNeeded();
@@ -84,7 +84,6 @@ test.describe("motion system", () => {
     await expect(page.locator("#work .work-row img")).toHaveCount(0);
     await expect(page.locator("#lab .lab-row img")).toHaveCount(0);
     await expect(page.locator("#lab")).toContainText("311 tests");
-    await expect(page.locator("#lab a[href='https://github.com/cashubtc/cashu.me/issues/629']")).toBeVisible();
   });
 
   test("reduced motion: nothing is armed, everything is simply there", async ({ page }) => {
@@ -111,7 +110,7 @@ test.describe("motion system", () => {
     const values = await page
       .locator(".hero-stats dd[data-count]")
       .evaluateAll((els) => els.map((el) => el.textContent));
-    expect(values).toEqual(["436", "9", "8"]);
+    expect(values).toEqual(["453", "7", "6"]);
   });
 
   test("no JavaScript: content and proof are all present", async ({ browser }) => {
@@ -124,7 +123,7 @@ test.describe("motion system", () => {
     const values = await page
       .locator(".hero-stats dd[data-count]")
       .evaluateAll((els) => els.map((el) => el.textContent));
-    expect(values).toEqual(["436", "9", "8"]);
+    expect(values).toEqual(["453", "7", "6"]);
     await context.close();
   });
 
