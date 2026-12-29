@@ -396,6 +396,7 @@ def verify(output: Path) -> None:
         ("rastadev_", "the corrected social handle"),
         ("github.com/natureloved", "the repository link"),
         ("adejoke.my.id", "the portfolio link"),
+        ("adejoke.cv", "the CV domain"),
         ("satsloom", "a flagship project"),
         ("drawbound", "a lab project"),
         ("tipwall", "a featured project"),
@@ -422,6 +423,7 @@ def verify(output: Path) -> None:
         "https://www.linkedin.com/in/akinola-adejoke-0b7059324",
         "https://x.com/RastaDev_",
         "https://adejoke.my.id",
+        "https://adejoke.cv",
     ]
     missing_links = [u for u in needed if not any(u.rstrip("/") in got.rstrip("/") for got in uris)]
     if missing_links:
@@ -453,12 +455,12 @@ PROJECTS: list[tuple[str, str, str, list[str]]] = [
         "Built a tipping app that sends money straight to the creator's wallet with the supporter's reason. Takes no cut.",
         "Each tip is checked on the Nimiq blockchain before it shows. Tipping flow in ten languages, with tests in public CI.",
     ]),
-    ("SatsLoom", "Aug - Dec 2026", "Self-initiated", [
+    ("SatsLoom", "Aug - Dec 2026", "OP_FREEDOM Hackathon winner", [
         "Built a merchant checkout for Bitcoin test coins: invoices, payment links, point of sale, API keys and a WooCommerce plugin.",
         "Invoices are marked paid only on proof of settlement. 453 automated tests, with typecheck and browser tests in public CI.",
     ]),
     ("DrawBound", "Sep - Dec 2026", "Self-initiated", [
-        "Built a self-custodial Bitcoin credit demo on Tachi signet that checks loan health before every draw and repay. 311 tests.",
+        "Built a self-custodial Bitcoin credit demo on Tachi signet that checks loan health before every draw and repay. 363 tests.",
     ]),
     ("Lighnib", "Nov 2026", "Dakar Bitcoin Hack", [
         "Built a Lightning payment app for market traders where the wallet login sets the daily spending limit. 113 tests.",
@@ -523,7 +525,8 @@ def build() -> None:
         [(email, f"mailto:{email}"), ("adejoke.my.id", "https://adejoke.my.id"),
          (urls["github"].replace("https://", ""), urls["github"])],
         [(urls["linkedin"].replace("https://www.", ""), urls["linkedin"]),
-         (urls["x"].replace("https://", ""), urls["x"])],
+         (urls["x"].replace("https://", ""), urls["x"]),
+         ("adejoke.cv", "https://adejoke.cv")],
     ]
     for row in rows:
         x0 = MARGIN

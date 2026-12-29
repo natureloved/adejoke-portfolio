@@ -74,7 +74,7 @@ export default function Lab() {
                   <>
                     Self-custodial Bitcoin credit on Tachi signet.{" "}
                     <a href="https://github.com/natureloved/DrawBound" target="_blank" rel="noopener noreferrer">
-                      311 tests
+                      363 tests
                     </a>{" "}
                     pass. The live fixture states its limits.
                   </>

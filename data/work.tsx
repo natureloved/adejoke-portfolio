@@ -366,9 +366,9 @@ export const LAB: LabItem[] = [
     name: "DrawBound",
     year: "2026",
     tagline:
-      "Borrow against your Bitcoin without ever handing it over. A self-custodial credit protocol on Tachi signet where every draw, repay and unlock needs a fresh loan-health proof, and a draw pays out to your own key, never to a vault address nobody can spend from. 311 tests pass. Honest limits: the live fixture's DRAW is a proof-gated self-transfer, not lender credit, and live UNLOCK is unproven.",
+      "Borrow against your Bitcoin without ever handing it over. A self-custodial credit protocol on Tachi signet where every draw, repay and unlock needs a fresh loan-health proof, and a draw pays out to your own key, never to a vault address nobody can spend from. 363 tests pass. Honest limits: the live fixture's DRAW is a proof-gated self-transfer, not lender credit, and live UNLOCK is unproven.",
     stack: ["TypeScript", "Next.js", "SatVM", "Tachi signet", "BIP-340"],
-    proof: "311 tests",
+    proof: "363 tests",
     proofHref: "https://github.com/natureloved/DrawBound",
     note: "Tachi signet · live fixture",
     shot: {

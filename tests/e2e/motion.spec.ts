@@ -83,7 +83,7 @@ test.describe("motion system", () => {
 
     await expect(page.locator("#work .work-row img")).toHaveCount(0);
     await expect(page.locator("#lab .lab-row img")).toHaveCount(0);
-    await expect(page.locator("#lab")).toContainText("311 tests");
+    await expect(page.locator("#lab")).toContainText("363 tests");
   });
 
   test("reduced motion: nothing is armed, everything is simply there", async ({ page }) => {

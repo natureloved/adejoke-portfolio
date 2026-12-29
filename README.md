@@ -64,7 +64,7 @@ shop for a real storefront in Computer Village, Ikeja, with guest checkout,
 orders reaching the shop on WhatsApp, and a printable IMEI receipt behind the
 admin. Its repository is private, so the live shop is its only link. The lab
 below holds two more builds: DrawBound (self-custodial BTC credit on Tachi
-signet, 311 tests), and the joint build Cynex. Seven projects
+signet, 363 tests), and the joint build Cynex. Seven projects
 in total, each with a live demo, and all but ELARSAGE with a public
 repository.
 
